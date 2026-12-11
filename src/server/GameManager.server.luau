@@ -682,6 +682,17 @@ local function onPlayerAdded(player: Player)
 	end)
 end
 
+local function countOwnedWeapons(p: Player): number
+	local st = WeaponService.GetState(p)
+	local n = 0
+	for _, owned in pairs(st.OwnedWeapons) do
+		if owned then n += 1 end
+	end
+	return n
+end
+
+local playerMunitionsApplied: { [Player]: boolean } = {}
+
 local function onPlayerRemoving(player: Player)
 	-- Persist Black Coins & Mythicals BEFORE clearing in-memory player tables!
 	local savedBC = playerBlackCoins[player] or 0
@@ -705,6 +716,7 @@ local function onPlayerRemoving(player: Player)
 	playerWaveBC[player] = nil
 	playerDowned[player] = nil
 	playerSprinting[player] = nil
+	playerMunitionsApplied[player] = nil
 	WeaponService.RemovePlayer(player)
 	UpgradeChoiceService.RemovePlayer(player)
 	BlackMarketService.RemovePlayer(player)
@@ -751,7 +763,8 @@ buyItemRemote.OnServerInvoke = function(player: Player, itemId: any)
 		end
 		playerCoins[player] = coins - item.Price
 		WeaponService.GrantWeapon(player, item.Id)
-		if item.Id == "AutoShotgun" or item.Id == "HeavyLMG" then
+		AchievementService.SetMaxProgress(player, "WeaponsOwned", countOwnedWeapons(player))
+		if item.Id == "AutoShotgun" or item.Id == "HeavyLMG" or item.Id == "ScarHeavy" or item.Id == "BarrettM82" then
 			AchievementService.AddProgress(player, "HeavyWeaponsBought", 1)
 		end
 		sendFeed(string.format("%s bought %s!", player.Name, item.Name), item.Accent)
@@ -786,7 +799,9 @@ buyItemRemote.OnServerInvoke = function(player: Player, itemId: any)
 		end
 		playerCoins[player] = coins - item.Price
 		local mods = UpgradeChoiceService.GetPlayerModifiers(player)
-		local healAmt = math.floor((item.HealAmount or 60) * ((mods and mods.HealMult) or 1.0) + 0.5)
+		local perkB = PowerupService.GetPlayerPerkBonuses(player)
+		local healMult = ((mods and mods.HealMult) or 1.0) * ((perkB and perkB.HealMult) or 1.0)
+		local healAmt = math.floor((item.HealAmount or 60) * healMult + 0.5)
 		hum.Health = math.min(hum.MaxHealth, hum.Health + healAmt)
 		damageEffectRemote:FireClient(player, "Heal")
 		pushPlayerState(player)
@@ -1176,7 +1191,8 @@ WorldEventService.Init(remotesFolder, ZombieService, {
 		local hm = ch and ch:FindFirstChildOfClass("Humanoid")
 		if hm and hm.Health > 0 then
 			local mods = UpgradeChoiceService.GetPlayerModifiers(p)
-			local eff = math.floor(amount * ((mods and mods.HealMult) or 1.0) + 0.5)
+			local perkB = PowerupService.GetPlayerPerkBonuses(p)
+			local eff = math.floor(amount * ((mods and mods.HealMult) or 1.0) * ((perkB and perkB.HealMult) or 1.0) + 0.5)
 			hm.Health = math.min(hm.MaxHealth, hm.Health + eff)
 			damageEffectRemote:FireClient(p, "Heal")
 		end
@@ -1239,7 +1255,8 @@ BaseEvolutionService.Init(remotesFolder, ZombieService, {
 		local hm = ch and ch:FindFirstChildOfClass("Humanoid")
 		if hm and hm.Health > 0 then
 			local mods = UpgradeChoiceService.GetPlayerModifiers(p)
-			local eff = math.floor(amount * ((mods and mods.HealMult) or 1.0) + 0.5)
+			local perkB = PowerupService.GetPlayerPerkBonuses(p)
+			local eff = math.floor(amount * ((mods and mods.HealMult) or 1.0) * ((perkB and perkB.HealMult) or 1.0) + 0.5)
 			hm.Health = math.min(hm.MaxHealth, hm.Health + eff)
 			damageEffectRemote:FireClient(p, "Heal")
 		end
@@ -1272,7 +1289,8 @@ BlackMarketService.Init(remotesFolder, WeaponService, ZombieService, {
 		local hm = ch and ch:FindFirstChildOfClass("Humanoid")
 		if hm and hm.Health > 0 then
 			local mods = UpgradeChoiceService.GetPlayerModifiers(p)
-			local eff = math.floor(amount * ((mods and mods.HealMult) or 1.0) + 0.5)
+			local perkB = PowerupService.GetPlayerPerkBonuses(p)
+			local eff = math.floor(amount * ((mods and mods.HealMult) or 1.0) * ((perkB and perkB.HealMult) or 1.0) + 0.5)
 			hm.Health = math.min(hm.MaxHealth, hm.Health + eff)
 			damageEffectRemote:FireClient(p, "Heal")
 		end
@@ -1300,6 +1318,7 @@ BlackMarketService.Init(remotesFolder, WeaponService, ZombieService, {
 	end,
 	OnMythicalPurchased = function(p: Player, _weaponId: string)
 		AchievementService.AddProgress(p, "MythicalsBought", 1)
+		AchievementService.SetMaxProgress(p, "WeaponsOwned", countOwnedWeapons(p))
 	end,
 })
 
@@ -1366,6 +1385,10 @@ PowerupService.Init(remotesFolder, {
 				playerMaxArmor[p] = minArmor
 			end
 			playerArmor[p] = playerMaxArmor[p]
+		end
+		if perks and ((perks.MagMult or 1.0) > 1.0 or (perks.AmmoCapMult or 1.0) > 1.0) and not playerMunitionsApplied[p] then
+			playerMunitionsApplied[p] = true
+			WeaponService.OnAmmoModsUpdated(p)
 		end
 		applyPlayerSprint(p, playerSprinting[p] == true)
 		pushPlayerState(p)
@@ -1486,6 +1509,9 @@ DefenseUpgradeService.Init(remotesFolder, BaseExpansionService, ZombieService, {
 	OnBarricadeUpgraded = function(newLevel: number)
 		AchievementService.SetTeamMaxProgress("BarricadeLevel", newLevel)
 	end,
+	OnTurretUpgraded = function(newLevel: number)
+		AchievementService.SetTeamMaxProgress("TurretMaxLevel", newLevel)
+	end,
 })
 BaseExpansionService.SetDefenseService(DefenseUpgradeService)
 ZombieService.SetDefenseService(DefenseUpgradeService)
@@ -1572,6 +1598,7 @@ local function resetMatch()
 	MilestoneService.Reset()
 	WorldEventService.ClearEventObjects()
 	PowerupService.ResetMatch()
+	table.clear(playerMunitionsApplied)
 	lastExpansionNotice = ""
 	lastStageId = 0
 	Workspace:SetAttribute("ApocalypseStage", 1)
