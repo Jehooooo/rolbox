@@ -111,22 +111,26 @@ def simulate_campaign(
         25: "Boss_OmegaOverlord",
         28: "Boss_ApocalypseTitan",
         30: "Boss_SingularityEmperor",
-        35: "Boss_SingularityEmperor",
+        33: "Boss_OmegaOverlord",
+        35: "Boss_AbyssalSovereign",
+        40: "Boss_AbyssalSovereign",
     }
     rows: list[dict[str, float]] = []
 
-    for wave in range(1, 36):
+    for wave in range(1, 41):
         z_count = int(round((14 + wave * 5.2) * (1 + (player_count - 1) * 0.35)))
-        hp_mult = wave_hp_mults.get(wave, wave_hp_mults.get(30, 15.2) + max(0, wave - 30) * 1.05)
+        hp_mult = wave_hp_mults.get(wave, wave_hp_mults.get(35, 20.8) + max(0, wave - 35) * 1.25)
         boss_id = boss_map.get(wave)
 
-        # Realistic weapon progression across Stages 1-6 & Ascended Endless
+        # Realistic weapon progression across Stages 1-7 & Omega Endless
         if wave <= 2:
             active_w = "SMG"
         elif wave <= 4:
             active_w = "Rifle"
         elif wave <= 7:
             active_w = "KrissVector"
+        elif wave <= 9:
+            active_w = "ScarHeavy"
         elif wave <= 11:
             active_w = "HeavyLMG"
         elif wave <= 16:
@@ -135,8 +139,12 @@ def simulate_campaign(
             active_w = "HellfireMinigun"
         elif wave <= 26:
             active_w = "HyperionRailgun"
-        else:
+        elif wave <= 31:
             active_w = "SolarisLance"
+        elif wave <= 36:
+            active_w = "NemesisGauss"
+        else:
+            active_w = "AegisValkyrie"
 
         # Roguelike + DamageUpgrade + Compound Perk Station DPS scaling (with 62% combat uptime)
         draft_stacks = wave // 2
@@ -147,9 +155,9 @@ def simulate_campaign(
             perk_dps_mult *= 1.24  # Overcharge Tap (DoubleTap)
         dps_mult = (1.0 + (draft_stacks * 0.16) + min(5, wave // 3) * 0.15) * perk_dps_mult
         team_dps = weapons[active_w]["SustainedDPS"] * dps_mult * player_count * 0.62
-        # Add 4 Sentry Turrets DPS (~35% focus uptime on boss)
-        turret_lv = min(5, max(0, (wave + 1) // 3))
-        turret_dps = (4 * (28 + turret_lv * 24) * 0.35) if wave >= 2 else 0.0
+        # Add 4 Sentry Turrets DPS (up to Lv.6 Phalanx CIWS, ~35% focus uptime on boss)
+        turret_lv = min(6, max(0, (wave + 1) // 3))
+        turret_dps = (4 * (28 + turret_lv * 26) * 0.35) if wave >= 2 else 0.0
         total_team_dps = team_dps + turret_dps
 
         trial_coins: list[float] = []
@@ -178,7 +186,7 @@ def simulate_campaign(
         boss_ttk = 0.0
         if boss_id:
             b_cfg = zombies[boss_id]
-            pen = 0.80 if active_w == "HyperionRailgun" else (0.75 if active_w == "SolarisLance" else (0.55 if active_w == "VoidReaper" else 0.15))
+            pen = 0.85 if active_w == "NemesisGauss" else (0.80 if active_w == "HyperionRailgun" else (0.75 if active_w == "SolarisLance" else (0.55 if active_w in ("VoidReaper", "AegisValkyrie") else 0.15)))
             eff_res = max(0.0, b_cfg["Res"] * (1.0 - pen))
             # Exact GameConfig.GetZombieStatsForWave boss scaling + multiplayer player count scaling
             milestone_wave = int(b_cfg.get("BossTier", 1)) * 5
@@ -211,7 +219,7 @@ def main() -> int:
     milestones = parse_milestones(gc_text)
 
     print("=" * 94)
-    print("LAST LIGHT: ZOMBIE COURTYARD — MONTE CARLO WAVE 1-35 BALANCE REPORT (ROUND 4)")
+    print("LAST LIGHT: ZOMBIE COURTYARD — MONTE CARLO WAVE 1-40 BALANCE REPORT (ROUND 8)")
     print("=" * 94)
     print(f"Loaded {len(weapons)} weapons, {len(zombies)} zombie types, {len(wave_hp_mults)} wave tiers, {len(milestones)} milestones.\n")
 
@@ -239,7 +247,7 @@ def main() -> int:
                 w20_bc = cum_bc
             if r["BossID"] != "-":
                 boss_ttks.append((w, r["BossTTK"]))
-            if w in (1, 3, 5, 8, 10, 12, 15, 18, 20, 25, 28, 30, 35):
+            if w in (1, 3, 5, 8, 10, 12, 15, 18, 20, 25, 28, 30, 33, 35, 40):
                 boss_str = f"{r['BossID'].replace('Boss_', '')} ({r['BossTTK']:.1f}s)" if r["BossID"] != "-" else "-"
                 print(f"{w:>4} | {int(r['Zombies']):>8} | {r['ActiveWeapon']:<16} | {r['TeamDPS']:>8.0f} | {cum_coins:>9.0f} | {cum_bc:>6.0f} | {boss_str:<26}")
 
