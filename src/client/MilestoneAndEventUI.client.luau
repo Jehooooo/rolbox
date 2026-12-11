@@ -15,6 +15,7 @@ local remotes = ReplicatedStorage:WaitForChild("Remotes")
 local sharedFolder = ReplicatedStorage:WaitForChild("Shared")
 local GameConfig = require(sharedFolder:WaitForChild("GameConfig"))
 local WeaponAudio = require(sharedFolder:WaitForChild("WeaponAudio"))
+local TacticalUIKit = require(sharedFolder:WaitForChild("TacticalUIKit"))
 local milestoneRemote = remotes:WaitForChild("MilestoneUnlocked") :: RemoteEvent
 local claimMilestoneRemote = remotes:WaitForChild("ClaimMilestoneReward") :: RemoteFunction
 local worldEventRemote = remotes:WaitForChild("WorldEventUpdate") :: RemoteEvent
@@ -86,15 +87,13 @@ eventCard.BackgroundTransparency = 0.08
 eventCard.BorderSizePixel = 0
 eventCard.Visible = false
 eventCard.Parent = gui
-addCorner(eventCard, 7)
-local eventStroke = addStroke(eventCard, Color3.fromRGB(255, 186, 56), 1.8, 0.14)
-local eventTopAccent = Instance.new("Frame")
+addCorner(eventCard, 6)
+local eventChassis = TacticalUIKit.ApplyChassis(eventCard, {
+	Rivets = true, Diode = true, EtchLines = false, Stencil = "DISPATCH // EVENT", CornerRadius = 6,
+})
+local eventStroke = eventChassis.Stroke or addStroke(eventCard, Color3.fromRGB(168, 134, 68), 1.3, 0.18)
+local eventTopAccent = eventChassis.TopAccent or Instance.new("Frame")
 eventTopAccent.Name = "EventTopAccent"
-eventTopAccent.Position = UDim2.new(0, 10, 0, 0)
-eventTopAccent.Size = UDim2.new(1, -20, 0, 2)
-eventTopAccent.BackgroundColor3 = Color3.fromRGB(255, 186, 56)
-eventTopAccent.BorderSizePixel = 0
-eventTopAccent.Parent = eventCard
 
 Workspace:GetAttributeChangedSignal("OuterWorldUnlocked"):Connect(function()
 	eventCard.Position = UDim2.new(0, 16, 0, (Workspace:GetAttribute("OuterWorldUnlocked") == true) and 118 or 56)
@@ -150,15 +149,13 @@ mileCard.BackgroundTransparency = 0.05
 mileCard.BorderSizePixel = 0
 mileCard.Visible = false
 mileCard.Parent = gui
-addCorner(mileCard, 9)
-local mileStroke = addStroke(mileCard, Color3.fromRGB(255, 198, 56), 2, 0.1)
-local mileTopAccent = Instance.new("Frame")
+addCorner(mileCard, 7)
+local mileChassis = TacticalUIKit.ApplyChassis(mileCard, {
+	Rivets = true, Diode = false, EtchLines = true, Stencil = "COMMENDATION", CornerRadius = 7,
+})
+local mileStroke = mileChassis.Stroke or addStroke(mileCard, Color3.fromRGB(168, 134, 68), 1.4, 0.14)
+local mileTopAccent = mileChassis.TopAccent or Instance.new("Frame")
 mileTopAccent.Name = "MilestoneTopAccent"
-mileTopAccent.Position = UDim2.new(0, 12, 0, 0)
-mileTopAccent.Size = UDim2.new(1, -24, 0, 2)
-mileTopAccent.BackgroundColor3 = Color3.fromRGB(255, 198, 56)
-mileTopAccent.BorderSizePixel = 0
-mileTopAccent.Parent = mileCard
 
 local mileScale = Instance.new("UIScale")
 mileScale.Scale = 1
@@ -213,7 +210,8 @@ claimBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
 claimBtn.TextSize = 13
 claimBtn.AutoButtonColor = true
 claimBtn.Parent = mileCard
-addCorner(claimBtn, 6)
+addCorner(claimBtn, 5)
+TacticalUIKit.ApplyTacticalButton(claimBtn)
 
 local activeMilestoneWave = 0
 local mileQueue: { any } = {}
@@ -278,8 +276,11 @@ contractToast.BorderSizePixel = 0
 contractToast.Visible = false
 contractToast.ZIndex = 38
 contractToast.Parent = gui
-addCorner(contractToast, 8)
-local ctStroke = addStroke(contractToast, Color3.fromRGB(255, 206, 62), 2, 0.08)
+addCorner(contractToast, 6)
+local contractChassis = TacticalUIKit.ApplyChassis(contractToast, {
+	Rivets = false, Diode = false, EtchLines = false, Stencil = "CONTRACT // VERIFIED", CornerRadius = 6,
+})
+local ctStroke = contractChassis.Stroke or addStroke(contractToast, Color3.fromRGB(168, 134, 68), 1.4, 0.12)
 
 local ctScale = Instance.new("UIScale")
 ctScale.Scale = 1
@@ -370,17 +371,12 @@ contractRemote.OnClientEvent:Connect(function(payload)
 	end
 end)
 
--- Round 5: Live Military UI Theme integration for Event, Milestone & Contract Cards!
+-- Round 5/6: Live Military Hardware UI Theme integration for Event, Milestone & Contract Cards!
 local function applyNotificationUITheme(themeId: string)
-	local theme: any = nil
-	for _, t in ipairs(GameConfig.UIThemes or {}) do
-		if t.Id == themeId then theme = t break end
-	end
-	if not theme then return end
-	eventCard.BackgroundColor3 = theme.Surface
-	eventTopAccent.BackgroundColor3 = theme.Accent
-	mileCard.BackgroundColor3 = theme.Surface
-	mileTopAccent.BackgroundColor3 = theme.Accent
+	local theme = TacticalUIKit.GetTheme(themeId)
+	eventChassis:ApplyTheme(theme)
+	mileChassis:ApplyTheme(theme)
+	contractChassis:ApplyTheme(theme)
 	contractToast.BackgroundColor3 = theme.SurfaceDark
 	mileTitle.TextColor3 = theme.TextPrimary
 	ctTitle.TextColor3 = theme.TextPrimary
