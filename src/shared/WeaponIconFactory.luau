@@ -149,6 +149,45 @@ local function populateWeaponModel(model: Model, weaponId: string, skinId: strin
 		makePart(Vector3.new(0.28, 0.28, 0.42), CFrame.new(0, 0.18, -2.28), accentColor, Enum.Material.Neon, model)
 		makePart(Vector3.new(0.26, 0.56, 0.32), CFrame.new(0, -0.24, 0.62) * CFrame.Angles(math.rad(14), 0, 0), gripColor, Enum.Material.Metal, model)
 		makePart(Vector3.new(0.28, 0.44, 0.96), CFrame.new(0, 0.08, 1.48), bodyColor, Enum.Material.DiamondPlate, model)
+	elseif weaponId == "ScarHeavy" then
+		-- MK17 SCAR-H monolithic FDE upper/lower, 7.62 box mag, suppressor, ACOG optic, boot stock!
+		makePart(Vector3.new(0.32, 0.44, 2.02), CFrame.new(0, 0.16, -0.04), bodyColor, bodyMat, model)
+		makePart(Vector3.new(0.24, 0.56, 0.30), CFrame.new(0, -0.24, 0.54) * CFrame.Angles(math.rad(14), 0, 0), gripColor, Enum.Material.SmoothPlastic, model)
+		makePart(Vector3.new(0.22, 0.72, 0.36), CFrame.new(0, -0.36, -0.22), Color3.fromRGB(122, 106, 78), Enum.Material.Metal, model)
+		makePart(Vector3.new(0.20, 0.20, 1.26), CFrame.new(0, 0.18, -1.62), darkMetal, Enum.Material.Metal, model)
+		makePart(Vector3.new(0.22, 0.22, 0.72), CFrame.new(0, 0.46, -0.10), darkMetal, Enum.Material.Metal, model)
+		makePart(Vector3.new(0.18, 0.36, 0.22), CFrame.new(0, -0.16, -0.78) * CFrame.Angles(math.rad(-22), 0, 0), gripColor, Enum.Material.SmoothPlastic, model)
+		makePart(Vector3.new(0.26, 0.46, 0.96), CFrame.new(0, 0.08, 1.38), bodyColor, bodyMat, model)
+		makePart(Vector3.new(0.34, 0.08, 1.42), CFrame.new(0, 0.36, -0.06), accentColor, accentMat, model)
+	elseif weaponId == "NemesisGauss" then
+		-- Nemesis M99 twin-rail tungsten Gauss Cannon with 3 brass induction rings & heavy capacitor drum!
+		makePart(Vector3.new(0.40, 0.46, 1.85), CFrame.new(0, 0.14, 0.16), bodyColor, Enum.Material.DiamondPlate, model)
+		makePart(Vector3.new(0.16, 0.16, 2.38), CFrame.new(0, 0.30, -1.32), darkMetal, Enum.Material.Metal, model)
+		makePart(Vector3.new(0.16, 0.16, 2.38), CFrame.new(0, 0.00, -1.32), darkMetal, Enum.Material.Metal, model)
+		makePart(Vector3.new(0.38, 0.38, 0.16), CFrame.new(0, 0.15, -0.82), accentColor, Enum.Material.Metal, model)
+		makePart(Vector3.new(0.38, 0.38, 0.16), CFrame.new(0, 0.15, -1.42), accentColor, Enum.Material.Metal, model)
+		makePart(Vector3.new(0.38, 0.38, 0.16), CFrame.new(0, 0.15, -2.02), accentColor, Enum.Material.Metal, model)
+		makePart(Vector3.new(0.46, 0.42, 0.64), CFrame.new(0, -0.26, -0.08), Color3.fromRGB(48, 44, 38), Enum.Material.Metal, model)
+		makePart(Vector3.new(0.26, 0.56, 0.32), CFrame.new(0, -0.24, 0.68) * CFrame.Angles(math.rad(14), 0, 0), gripColor, Enum.Material.Metal, model)
+		makePart(Vector3.new(0.28, 0.48, 1.02), CFrame.new(0, 0.08, 1.48), bodyColor, Enum.Material.DiamondPlate, model)
+	elseif weaponId == "BarrettM82" then
+		-- M82A1 .50 BMG anti-materiel sniper: heavy box receiver, long fluted barrel, arrowhead muzzle brake, large scope & 10-rd .50 mag!
+		makePart(Vector3.new(0.32, 0.44, 2.38), CFrame.new(0, 0.14, 0.04), bodyColor, bodyMat, model)
+		makePart(Vector3.new(0.24, 0.56, 0.30), CFrame.new(0, -0.24, 0.56) * CFrame.Angles(math.rad(14), 0, 0), gripColor, Enum.Material.SmoothPlastic, model)
+		makePart(Vector3.new(0.24, 0.62, 0.54), CFrame.new(0, -0.32, -0.28), darkMetal, Enum.Material.Metal, model)
+		makePart(Vector3.new(0.18, 0.18, 1.88), CFrame.new(0, 0.18, -1.96), darkMetal, Enum.Material.Metal, model)
+		makePart(Vector3.new(0.46, 0.28, 0.42), CFrame.new(0, 0.18, -2.96), accentColor, Enum.Material.Metal, model)
+		makePart(Vector3.new(0.24, 0.24, 1.18), CFrame.new(0, 0.50, -0.22), darkMetal, Enum.Material.Metal, model)
+		makePart(Vector3.new(0.28, 0.48, 1.08), CFrame.new(0, 0.08, 1.54), bodyColor, bodyMat, model)
+		makePart(Vector3.new(0.34, 0.08, 1.65), CFrame.new(0, 0.36, -0.10), accentColor, accentMat, model)
+	elseif weaponId == "AegisValkyrie" then
+		-- M134 Vulcan Valkyrie 6-barrel titanium rotary autocannon with brass barrel clamps & heavy ammo drum!
+		makePart(Vector3.new(0.56, 0.54, 1.58), CFrame.new(0, 0.12, 0.18), bodyColor, Enum.Material.DiamondPlate, model)
+		makePart(Vector3.new(0.74, 0.72, 0.92), CFrame.new(0, -0.46, 0.04), Color3.fromRGB(48, 52, 46), Enum.Material.Metal, model)
+		makePart(Vector3.new(0.44, 0.44, 2.02), CFrame.new(0, 0.14, -1.46), darkMetal, Enum.Material.Metal, model)
+		makePart(Vector3.new(0.54, 0.54, 0.20), CFrame.new(0, 0.14, -1.02), accentColor, Enum.Material.Metal, model)
+		makePart(Vector3.new(0.54, 0.54, 0.20), CFrame.new(0, 0.14, -2.18), accentColor, Enum.Material.Metal, model)
+		makePart(Vector3.new(0.46, 0.16, 0.94), CFrame.new(0, 0.52, -0.18), darkMetal, Enum.Material.Metal, model)
 	else -- Rifle
 		makePart(Vector3.new(0.32, 0.42, 1.90), CFrame.new(0, 0.16, 0), bodyColor, bodyMat, model)
 		makePart(Vector3.new(0.24, 0.56, 0.30), CFrame.new(0, -0.24, 0.56) * CFrame.Angles(math.rad(14), 0, 0), gripColor, Enum.Material.SmoothPlastic, model)
