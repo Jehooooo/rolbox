@@ -38,7 +38,7 @@ local mouseHeld = false
 local lastLocalFire = 0
 local lastEmptyTrigger = 0
 
-local MYTHICAL_ORDER = { "VoidReaper", "HellfireMinigun", "Thunderstrike", "ShadowExecutioner", "ApocalypseLauncher", "HyperionRailgun", "CryoCannon", "SolarisLance" }
+local MYTHICAL_ORDER = { "VoidReaper", "HellfireMinigun", "Thunderstrike", "ShadowExecutioner", "ApocalypseLauncher", "HyperionRailgun", "CryoCannon", "SolarisLance", "NemesisGauss", "AegisValkyrie" }
 local MODAL_ATTRIBUTES = { "ShopOpen", "DefenseUIOpen", "BlackMarketOpen", "UpgradeDraftOpen", "LoadoutOpen", "NoteOpen" }
 
 local function isAnyModalOpen(): boolean
@@ -708,6 +708,8 @@ local slotKeys: { [Enum.KeyCode]: string } = {
 	[Enum.KeyCode.Six] = "KrissVector",
 	[Enum.KeyCode.Seven] = "AutoShotgun",
 	[Enum.KeyCode.Eight] = "HeavyLMG",
+	[Enum.KeyCode.Nine] = "ScarHeavy",
+	[Enum.KeyCode.Minus] = "BarrettM82",
 }
 
 local function getNextOwnedMythical(): string?
@@ -741,12 +743,12 @@ UserInputService.InputBegan:Connect(function(input, gameProcessed)
 		attemptFire(true)
 	elseif input.KeyCode == Enum.KeyCode.R then
 		reloadWeaponRemote:FireServer()
-	elseif input.KeyCode == Enum.KeyCode.Nine then
+	elseif input.KeyCode == Enum.KeyCode.Zero then
 		local nextMyth = getNextOwnedMythical()
 		if nextMyth and nextMyth ~= activeWeapon then
 			equipWeaponRemote:FireServer(nextMyth)
 		end
-	elseif input.KeyCode == Enum.KeyCode.Six or input.KeyCode == Enum.KeyCode.Seven or input.KeyCode == Enum.KeyCode.Eight then
+	elseif input.KeyCode == Enum.KeyCode.Six or input.KeyCode == Enum.KeyCode.Seven or input.KeyCode == Enum.KeyCode.Eight or input.KeyCode == Enum.KeyCode.Nine or input.KeyCode == Enum.KeyCode.Minus then
 		local targetHeavy = slotKeys[input.KeyCode]
 		if targetHeavy and ownedWeaponsMap[targetHeavy] then
 			if targetHeavy ~= activeWeapon then
