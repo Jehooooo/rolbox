@@ -15,6 +15,7 @@ local playerGui = localPlayer:WaitForChild("PlayerGui")
 local shared = ReplicatedStorage:WaitForChild("Shared")
 local GameConfig = require(shared:WaitForChild("GameConfig"))
 local WeaponIconFactory = require(shared:WaitForChild("WeaponIconFactory"))
+local TacticalUIKit = require(shared:WaitForChild("TacticalUIKit"))
 
 local remotes = ReplicatedStorage:WaitForChild("Remotes")
 local equipWeaponRemote = remotes:WaitForChild("EquipWeapon") :: RemoteEvent
@@ -25,8 +26,8 @@ local cosmeticRemote = remotes:WaitForChild("CosmeticUpdate") :: RemoteEvent
 local cosmeticActionRemote = remotes:WaitForChild("CosmeticAction") :: RemoteFunction
 
 local ALL_WEAPON_IDS = {
-	"Pistol", "SMG", "Shotgun", "Rifle", "Marksman", "KrissVector", "AutoShotgun", "HeavyLMG",
-	"VoidReaper", "HellfireMinigun", "Thunderstrike", "ShadowExecutioner", "ApocalypseLauncher", "HyperionRailgun", "CryoCannon", "SolarisLance",
+	"Pistol", "SMG", "Shotgun", "Rifle", "Marksman", "KrissVector", "AutoShotgun", "HeavyLMG", "ScarHeavy", "BarrettM82",
+	"VoidReaper", "HellfireMinigun", "Thunderstrike", "ShadowExecutioner", "ApocalypseLauncher", "HyperionRailgun", "CryoCannon", "SolarisLance", "NemesisGauss", "AegisValkyrie",
 }
 
 local ownedWeaponsMap: { [string]: boolean } = { Pistol = true }
@@ -91,28 +92,19 @@ local modal = Instance.new("Frame")
 modal.Name = "LoadoutModal"
 modal.AnchorPoint = Vector2.new(0.5, 0.5)
 modal.Position = UDim2.new(0.5, 0, 0.5, 0)
-modal.Size = UDim2.fromOffset(760, 470)
-modal.BackgroundColor3 = Color3.fromRGB(18, 21, 26)
-modal.BackgroundTransparency = 0.04
+modal.Size = UDim2.fromOffset(764, 480)
+modal.BackgroundColor3 = Color3.fromRGB(26, 29, 33)
+modal.BackgroundTransparency = 0.03
 modal.BorderSizePixel = 0
 modal.Visible = false
 modal.Parent = gui
-addCorner(modal, 10)
-local modalStroke = addStroke(modal, Color3.fromRGB(82, 198, 255), 1.8, 0.16)
-local modalGrad = Instance.new("UIGradient")
-modalGrad.Rotation = 90
-modalGrad.Color = ColorSequence.new({
-	ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 255, 255)),
-	ColorSequenceKeypoint.new(1, Color3.fromRGB(202, 210, 220)),
+addCorner(modal, 7)
+local loadoutChassis = TacticalUIKit.ApplyChassis(modal, {
+	Rivets = true, Diode = true, EtchLines = true, Stencil = "LOADOUT // SEC-09", CornerRadius = 7,
 })
-modalGrad.Parent = modal
-local modalTopBar = Instance.new("Frame")
+local modalStroke = loadoutChassis.Stroke or addStroke(modal, Color3.fromRGB(84, 91, 100), 1.2, 0.14)
+local modalTopBar = loadoutChassis.TopAccent or Instance.new("Frame")
 modalTopBar.Name = "LoadoutTopAccent"
-modalTopBar.Position = UDim2.new(0, 12, 0, 0)
-modalTopBar.Size = UDim2.new(1, -24, 0, 2)
-modalTopBar.BackgroundColor3 = Color3.fromRGB(82, 198, 255)
-modalTopBar.BorderSizePixel = 0
-modalTopBar.Parent = modal
 
 local titleLbl = Instance.new("TextLabel")
 titleLbl.Position = UDim2.new(0, 22, 0, 14)
@@ -170,7 +162,7 @@ tabArsenalBtn.Size = UDim2.fromOffset(172, 26)
 tabArsenalBtn.BackgroundColor3 = Color3.fromRGB(36, 98, 152)
 tabArsenalBtn.BorderSizePixel = 0
 tabArsenalBtn.Font = Enum.Font.GothamBlack
-tabArsenalBtn.Text = "ARSENAL (16 WEAPONS)"
+tabArsenalBtn.Text = "ARSENAL (20 WEAPONS)"
 tabArsenalBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
 tabArsenalBtn.TextSize = 11
 tabArsenalBtn.Parent = tabRow
@@ -183,7 +175,7 @@ tabContractsBtn.Size = UDim2.fromOffset(196, 26)
 tabContractsBtn.BackgroundColor3 = Color3.fromRGB(32, 36, 44)
 tabContractsBtn.BorderSizePixel = 0
 tabContractsBtn.Font = Enum.Font.GothamBlack
-tabContractsBtn.Text = "TACTICAL CONTRACTS (0/22)"
+tabContractsBtn.Text = "TACTICAL CONTRACTS (0/28)"
 tabContractsBtn.TextColor3 = Color3.fromRGB(186, 196, 210)
 tabContractsBtn.TextSize = 11
 tabContractsBtn.Parent = tabRow
@@ -196,11 +188,15 @@ tabSkinsBtn.Size = UDim2.fromOffset(204, 26)
 tabSkinsBtn.BackgroundColor3 = Color3.fromRGB(32, 36, 44)
 tabSkinsBtn.BorderSizePixel = 0
 tabSkinsBtn.Font = Enum.Font.GothamBlack
-tabSkinsBtn.Text = "SKINS & UI THEMES (30)"
+tabSkinsBtn.Text = "SKINS & UI THEMES (46)"
 tabSkinsBtn.TextColor3 = Color3.fromRGB(186, 196, 210)
 tabSkinsBtn.TextSize = 11
 tabSkinsBtn.Parent = tabRow
 addCorner(tabSkinsBtn, 5)
+TacticalUIKit.ApplyTacticalButton(tabArsenalBtn)
+TacticalUIKit.ApplyTacticalButton(tabContractsBtn)
+TacticalUIKit.ApplyTacticalButton(tabSkinsBtn)
+TacticalUIKit.ApplyTacticalButton(closeBtn)
 
 -- Round 5: Live 3D Rotating Gun Skin Showcase & Filter Bar (visible exclusively inside Skins tab!)
 local skinsStage = Instance.new("Frame")
@@ -271,9 +267,9 @@ local function makeFilterBtn(name: string, xOff: number, w: number, text: string
 	return b
 end
 
-local filterAllBtn = makeFilterBtn("FilterAll", 0, 96, "ALL (30)")
+local filterAllBtn = makeFilterBtn("FilterAll", 0, 96, "ALL (34)")
 local filterWeaponsBtn = makeFilterBtn("FilterWeapons", 104, 150, "3D GUN SKINS (18)")
-local filterThemesBtn = makeFilterBtn("FilterThemes", 262, 160, "MILITARY UI THEMES (12)")
+local filterThemesBtn = makeFilterBtn("FilterThemes", 262, 160, "MILITARY UI THEMES (16)")
 
 local stageActiveViewport: ViewportFrame? = nil
 local stageSpinAngle = 0
@@ -507,34 +503,52 @@ local function renderLoadout()
 		local function addCosmeticCard(kind: string, entry: any, isOwned: boolean, isEquipped: boolean, swatchCol: Color3)
 			local card = Instance.new("Frame")
 			card.Name = kind .. "_" .. tostring(entry.Id)
-			card.BackgroundColor3 = isEquipped and Color3.fromRGB(30, 38, 52) or Color3.fromRGB(22, 26, 34)
+			card.BackgroundColor3 = isEquipped and Color3.fromRGB(36, 41, 48) or Color3.fromRGB(28, 31, 36)
 			card.BorderSizePixel = 0
 			card.Parent = scroll
-			addCorner(card, 7)
-			addStroke(card, isEquipped and Color3.fromRGB(255, 224, 96) or swatchCol, isEquipped and 2 or 1.2, isEquipped and 0.05 or 0.32)
+			addCorner(card, 6)
+			local mutedSw = swatchCol:Lerp(Color3.fromRGB(172, 178, 186), 0.25)
+			addStroke(card, isEquipped and Color3.fromRGB(212, 178, 92) or mutedSw, isEquipped and 1.6 or 1.0, isEquipped and 0.08 or 0.42)
+			TacticalUIKit.ApplyCardPlate(card, isEquipped and Color3.fromRGB(212, 178, 92) or mutedSw)
 
 			local sw = Instance.new("Frame")
 			sw.Position = UDim2.new(0, 10, 0, 10)
-			sw.Size = UDim2.fromOffset(34, 30)
+			sw.Size = UDim2.fromOffset(36, 32)
 			sw.BackgroundColor3 = (kind == "UITheme" and entry.Surface) or (entry.BodyColor or swatchCol)
 			sw.BorderSizePixel = 0
 			sw.ClipsDescendants = true
 			sw.Parent = card
-			addCorner(sw, 5)
-			addStroke(sw, (kind == "UITheme" and entry.Border) or swatchCol, 1.4, 0.15)
+			addCorner(sw, 4)
+			addStroke(sw, (kind == "UITheme" and entry.Border) or swatchCol, 1.2, 0.15)
+			TacticalUIKit.ApplyBrushedMetal(sw, 0.85)
 			if kind == "UITheme" then
-				-- Miniature 3-band Military HUD hardware bezel preview!
+				-- Realistic 4-layer beveled military hardware bezel miniature!
 				local topStrip = Instance.new("Frame")
-				topStrip.Size = UDim2.new(1, 0, 0, 5)
+				topStrip.Size = UDim2.new(1, -6, 0, 2)
+				topStrip.Position = UDim2.new(0, 3, 0, 2)
 				topStrip.BackgroundColor3 = entry.Accent or swatchCol
+				topStrip.BackgroundTransparency = 0.22
 				topStrip.BorderSizePixel = 0
 				topStrip.Parent = sw
+				for _, rx in ipairs({ 3, 31 }) do
+					local rv = Instance.new("Frame")
+					rv.Position = UDim2.fromOffset(rx, 26)
+					rv.Size = UDim2.fromOffset(2, 2)
+					rv.BackgroundColor3 = entry.Border or swatchCol
+					rv.BorderSizePixel = 0
+					rv.Parent = sw
+				end
 				local barMock = Instance.new("Frame")
-				barMock.Position = UDim2.new(0, 4, 1, -9)
-				barMock.Size = UDim2.new(1, -8, 0, 4)
-				barMock.BackgroundColor3 = entry.Border or swatchCol
+				barMock.Position = UDim2.new(0, 5, 0, 12)
+				barMock.Size = UDim2.new(1, -10, 0, 6)
+				barMock.BackgroundColor3 = entry.SurfaceDark or Color3.fromRGB(14, 16, 19)
 				barMock.BorderSizePixel = 0
 				barMock.Parent = sw
+				local barIn = Instance.new("Frame")
+				barIn.Size = UDim2.fromScale(0.72, 1)
+				barIn.BackgroundColor3 = entry.Accent or swatchCol
+				barIn.BorderSizePixel = 0
+				barIn.Parent = barMock
 			else
 				-- Dual-tone Weapon Skin Body + Accent coating preview chip!
 				local accentHalf = Instance.new("Frame")
@@ -772,15 +786,13 @@ filterThemesBtn.MouseButton1Click:Connect(function()
 end)
 
 local function applyLoadoutTheme(themeId: string)
-	for _, t in ipairs(GameConfig.UIThemes or {}) do
-		if t.Id == themeId then
-			modal.BackgroundColor3 = t.Surface
-			modalStroke.Color = t.Border
-			titleLbl.TextColor3 = t.Accent
-			modalTopBar.BackgroundColor3 = t.Accent
-			return
-		end
-	end
+	local t = TacticalUIKit.GetTheme(themeId)
+	loadoutChassis:ApplyTheme(t)
+	titleLbl.TextColor3 = t.Accent
+	statsBar.BackgroundColor3 = t.SurfaceDark
+	scroll.BackgroundColor3 = t.SurfaceDark
+	skinsStage.BackgroundColor3 = t.SurfaceDark
+	stageStroke.Color = t.Border
 end
 
 cosmeticRemote.OnClientEvent:Connect(function(payload)
