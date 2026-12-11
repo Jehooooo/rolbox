@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Secrets & Environment
+.env
+.env.*
+
+# OS / Editor / Roblox Studio locks
+.DS_Store
+Thumbs.db
+*.rbxl.lock
+*.rbxlx.lock
