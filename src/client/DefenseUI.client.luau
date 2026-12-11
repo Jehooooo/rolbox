@@ -18,6 +18,7 @@ local localPlayer = Players.LocalPlayer
 local playerGui = localPlayer:WaitForChild("PlayerGui")
 local sharedFolder = ReplicatedStorage:WaitForChild("Shared")
 local GameConfig = require(sharedFolder:WaitForChild("GameConfig"))
+local TacticalUIKit = require(sharedFolder:WaitForChild("TacticalUIKit"))
 
 local remotes = ReplicatedStorage:WaitForChild("Remotes")
 local defenseActionRemote = remotes:WaitForChild("DefenseAction") :: RemoteFunction
@@ -25,23 +26,23 @@ local defenseStateRemote = remotes:WaitForChild("DefenseStateUpdate") :: RemoteE
 local playerStateRemote = remotes:WaitForChild("PlayerStateUpdate") :: RemoteEvent
 local gameStateRemote = remotes:WaitForChild("GameStateUpdate") :: RemoteEvent
 
--- Cohesive Roblox-native palette matching HUDController & ShopUI
-local COLOR_BG = Color3.fromRGB(25, 27, 29)
-local COLOR_HEADER = Color3.fromRGB(31, 34, 38)
-local COLOR_CARD = Color3.fromRGB(35, 38, 42)
-local COLOR_BORDER = Color3.fromRGB(64, 68, 74)
-local COLOR_BORDER_SUBTLE = Color3.fromRGB(54, 58, 64)
-local COLOR_TEXT_PRIMARY = Color3.fromRGB(242, 244, 247)
-local COLOR_TEXT_SECONDARY = Color3.fromRGB(168, 174, 182)
-local COLOR_TEXT_MUTED = Color3.fromRGB(122, 128, 136)
-local COLOR_REPAIR = Color3.fromRGB(0, 168, 98)
-local COLOR_UPGRADE = Color3.fromRGB(0, 118, 224)
-local COLOR_LASER = Color3.fromRGB(224, 52, 82)
-local COLOR_DISABLED = Color3.fromRGB(48, 52, 58)
-local COLOR_GOLD = Color3.fromRGB(242, 201, 76)
-local COLOR_AMBER = Color3.fromRGB(244, 182, 58)
-local COLOR_ERROR = Color3.fromRGB(228, 88, 88)
-local COLOR_OK = Color3.fromRGB(82, 214, 130)
+-- Realistic Military Engineering Terminal Palette (anodized steel, matte OD green & iron)
+local COLOR_BG = Color3.fromRGB(26, 29, 33)
+local COLOR_HEADER = Color3.fromRGB(18, 20, 23)
+local COLOR_CARD = Color3.fromRGB(32, 36, 41)
+local COLOR_BORDER = Color3.fromRGB(84, 91, 100)
+local COLOR_BORDER_SUBTLE = Color3.fromRGB(58, 63, 70)
+local COLOR_TEXT_PRIMARY = Color3.fromRGB(232, 236, 240)
+local COLOR_TEXT_SECONDARY = Color3.fromRGB(164, 170, 178)
+local COLOR_TEXT_MUTED = Color3.fromRGB(118, 124, 132)
+local COLOR_REPAIR = Color3.fromRGB(48, 122, 78)
+local COLOR_UPGRADE = Color3.fromRGB(52, 98, 140)
+local COLOR_LASER = Color3.fromRGB(168, 58, 66)
+local COLOR_DISABLED = Color3.fromRGB(44, 48, 54)
+local COLOR_GOLD = Color3.fromRGB(212, 178, 92)
+local COLOR_AMBER = Color3.fromRGB(206, 154, 58)
+local COLOR_ERROR = Color3.fromRGB(196, 82, 82)
+local COLOR_OK = Color3.fromRGB(92, 178, 118)
 
 -- Live synced state
 local playerCoins = GameConfig.Match.StartingCoins
@@ -129,23 +130,13 @@ modal.BackgroundTransparency = 0.03
 modal.BorderSizePixel = 0
 modal.ClipsDescendants = true
 modal.Parent = backdrop
-addCorner(modal, 8)
-local modalStroke = addStroke(modal, COLOR_BORDER, 1, 0.15)
-local modalGrad = Instance.new("UIGradient")
-modalGrad.Rotation = 90
-modalGrad.Color = ColorSequence.new({
-	ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 255, 255)),
-	ColorSequenceKeypoint.new(1, Color3.fromRGB(205, 212, 220)),
+addCorner(modal, 7)
+local defChassis = TacticalUIKit.ApplyChassis(modal, {
+	Rivets = true, Diode = true, EtchLines = true, Stencil = "FORT-CMD // GRID", CornerRadius = 7,
 })
-modalGrad.Parent = modal
-local defTopAccent = Instance.new("Frame")
+local modalStroke = defChassis.Stroke or addStroke(modal, COLOR_BORDER, 1.2, 0.14)
+local defTopAccent = defChassis.TopAccent or Instance.new("Frame")
 defTopAccent.Name = "DefenseTopAccent"
-defTopAccent.Position = UDim2.new(0, 12, 0, 0)
-defTopAccent.Size = UDim2.new(1, -24, 0, 2)
-defTopAccent.BackgroundColor3 = COLOR_UPGRADE
-defTopAccent.BorderSizePixel = 0
-defTopAccent.ZIndex = 6
-defTopAccent.Parent = modal
 
 -- Header
 local header = Instance.new("Frame")
@@ -950,15 +941,11 @@ end)
 
 -- Realistic Military UI Theme live sync
 local function applyDefenseTheme(themeId: string)
-	for _, t in ipairs(GameConfig.UIThemes or {}) do
-		if t.Id == themeId then
-			modal.BackgroundColor3 = t.Surface
-			header.BackgroundColor3 = t.SurfaceDark
-			modalStroke.Color = t.Border
-			defTopAccent.BackgroundColor3 = t.Accent
-			return
-		end
-	end
+	local t = TacticalUIKit.GetTheme(themeId)
+	defChassis:ApplyTheme(t)
+	header.BackgroundColor3 = t.SurfaceDark
+	titleLabel.TextColor3 = t.Accent
+	headerDivider.BackgroundColor3 = t.Border
 end
 localPlayer:GetAttributeChangedSignal("EquippedUITheme"):Connect(function()
 	local tid = localPlayer:GetAttribute("EquippedUITheme")
