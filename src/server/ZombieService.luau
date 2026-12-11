@@ -534,6 +534,8 @@ local function applyZombieCostume(
 		costumeId = "OmegaOverlordBoss"
 	elseif zombieType == "Boss_SingularityEmperor" then
 		costumeId = "SingularityEmperorBoss"
+	elseif zombieType == "Boss_AbyssalSovereign" then
+		costumeId = "AbyssalSovereignBoss"
 	elseif zombieType == "FrostStalker" then
 		costumeId = "CryoStalker"
 	elseif zombieType == "VoidWraith" then
@@ -1527,6 +1529,56 @@ local function applyZombieCostume(
 			local spire = makePart("CrownSpire", Vector3.new(0.28 * s, 1.48 * s, 0.28 * s), (side > 0) and cyan or crimson, Enum.Material.Neon, model)
 			spire:SetAttribute("TitanEnragePart", true)
 			weldDetail(head, spire, CFrame.new(side * 0.72 * s, 1.08 * s, -0.14 * s) * CFrame.Angles(math.rad(-20), 0, math.rad(-side * 24)))
+		end
+		skipHeadgear = true
+
+	elseif costumeId == "AbyssalSovereignBoss" then
+		-- WAVE 35 OMEGA HORIZON BOSS: THE ABYSSAL SOVEREIGN — Forged obsidian-steel siege colossus, twin shoulder artillery pods, molten-brass siege armor, spiked iron crown & dual gauntlets!
+		local obsidianIron = Color3.fromRGB(22, 20, 24)
+		local forgedBronze = Color3.fromRGB(162, 118, 56)
+		local emberAmber = Color3.fromRGB(238, 152, 54)
+		local oxidizedCrimson = Color3.fromRGB(186, 56, 52)
+		setOutfitColors(obsidianIron, Enum.Material.DiamondPlate, Color3.fromRGB(18, 16, 20), Enum.Material.DiamondPlate, obsidianIron, Enum.Material.Metal)
+		finalShirtColor = obsidianIron
+		addBoots(obsidianIron, Enum.Material.DiamondPlate, forgedBronze)
+
+		-- Armored Siege Furnace Reactor on Chest
+		local furnaceFrame = makePart("SovereignChestFrame", Vector3.new(2.08 * s, 1.62 * s, 1.24 * s), forgedBronze, Enum.Material.DiamondPlate, model)
+		weldDetail(torso, furnaceFrame, CFrame.new(0, 0.08 * s, 0))
+		local reactor = makePart("AbyssalCore", Vector3.new(1.16 * s, 1.16 * s, 0.48 * s), emberAmber, Enum.Material.Neon, model)
+		reactor.Shape = Enum.PartType.Ball
+		reactor:SetAttribute("TitanEnragePart", true)
+		weldDetail(torso, reactor, CFrame.new(0, 0.16 * s, -0.58 * s))
+		local pl = Instance.new("PointLight")
+		pl.Color = emberAmber; pl.Brightness = 3.6; pl.Range = 36; pl.Parent = reactor
+
+		-- Twin Shoulder Siege Pods + Armored Pauldrons + Heavy Siege Gauntlets
+		for _, side in ipairs({ -1, 1 }) do
+			local ua = (side < 0) and lUA or rUA
+			local la = (side < 0) and lLA or rLA
+			local pauldron = makePart("SovereignPauldron", Vector3.new(1.24 * s, 0.68 * s, 1.28 * s), forgedBronze, Enum.Material.DiamondPlate, model)
+			weldDetail(ua, pauldron, CFrame.new(side * 0.12 * s, 0.34 * s, 0))
+			local pod = makePart("ArtilleryPod", Vector3.new(0.76 * s, 0.92 * s, 1.38 * s), obsidianIron, Enum.Material.Metal, model)
+			weldDetail(torso, pod, CFrame.new(side * 1.18 * s, 1.12 * s, 0.34 * s))
+			local podVents = makePart("ArtilleryVent", Vector3.new(0.54 * s, 0.54 * s, 0.24 * s), (side > 0) and emberAmber or oxidizedCrimson, Enum.Material.Neon, model)
+			podVents:SetAttribute("TitanEnragePart", true)
+			weldDetail(pod, podVents, CFrame.new(0, 0, -0.70 * s))
+			local gauntlet = makePart("SiegeGauntlet", Vector3.new(1.06 * s, 1.18 * s, 1.12 * s), forgedBronze, Enum.Material.DiamondPlate, model)
+			weldDetail(la, gauntlet, CFrame.new(0, -0.20 * s, -0.08 * s))
+			local edge = makePart("GauntletEdge", Vector3.new(0.28 * s, 0.48 * s, 2.75 * s), emberAmber, Enum.Material.Neon, model)
+			edge:SetAttribute("TitanEnragePart", true)
+			weldDetail(la, edge, CFrame.new(0, -0.44 * s, -1.72 * s))
+		end
+
+		-- Forged Iron War-Helm + Spiked Sovereign Crown + Glowing Amber Visor
+		local helm = makePart("SovereignHelm", Vector3.new(1.62 * s, 1.34 * s, 1.64 * s), obsidianIron, Enum.Material.DiamondPlate, model)
+		weldDetail(head, helm, CFrame.new(0, 0.14 * s, 0.04 * s))
+		local visor = makePart("SovereignVisor", Vector3.new(1.28 * s, 0.24 * s, 0.14 * s), emberAmber, Enum.Material.Neon, model)
+		visor:SetAttribute("TitanEnragePart", true)
+		weldDetail(head, visor, CFrame.new(0, 0.16 * s, -0.80 * s))
+		for _, sx in ipairs({ -0.66, 0, 0.66 }) do
+			local spike = makePart("IronCrownSpike", Vector3.new(0.24 * s, (sx == 0 and 1.36 or 1.08) * s, 0.24 * s), forgedBronze, Enum.Material.Metal, model)
+			weldDetail(head, spike, CFrame.new(sx * s, 0.98 * s, -0.10 * s) * CFrame.Angles(math.rad(-14), 0, math.rad(-sx * 22)))
 		end
 		skipHeadgear = true
 
@@ -2854,6 +2906,54 @@ local function stepSpecialAndBossAbilities(z: ActiveZombie, now: number, targetR
 				spawnShockwaveRing(pos, 16, Color3.fromRGB(255, 196, 56), 0.50, 1.05)
 				spawnBossMinionNear("PyroJuggernaut", z.Wave, pos)
 				spawnBossMinionNear("AetherSentinel", z.Wave, pos)
+			end
+		end
+
+	-- 11. WAVE 35 OMEGA HORIZON BOSS: THE ABYSSAL SOVEREIGN (Tectonic Collapse, Armored Vanguard Rift & Ironclad Overdrive!)
+	elseif z.ZombieType == "Boss_AbyssalSovereign" then
+		if not z.Phase2Triggered and hpRatio <= 0.50 then
+			z.Phase2Triggered = true
+			z.WalkSpeed *= 1.30
+			z.ChaseSpeed *= 1.30
+			z.AbilityWarning = "PHASE 2 — IRONCLAD OVERDRIVE ENGAGED!"
+			z.AbilityWarningUntil = now + 5.5
+			playZombieGroan(z, true)
+			spawnShockwaveRing(pos, 38, Color3.fromRGB(238, 152, 54), 0.88, 0.38)
+			spawnShockwaveRing(pos, 26, Color3.fromRGB(186, 56, 52), 0.66, 0.60)
+			if z.EnrageParts then
+				for _, ep in ipairs(z.EnrageParts) do
+					if ep.Parent then ep.Color = Color3.fromRGB(255, 198, 92) end
+				end
+			end
+			spawnBossMinionNear("PyroJuggernaut", z.Wave, pos)
+			spawnBossMinionNear("PyroJuggernaut", z.Wave, pos)
+			spawnBossMinionNear("AetherSentinel", z.Wave, pos)
+		elseif now >= z.NextAbilityAt then
+			z.NextAbilityAt = now + (z.Phase2Triggered and 5.4 or 7.6)
+			if math.random() < 0.56 then
+				z.AbilityWarning = "INCOMING: TECTONIC COLLAPSE — CLEAR 30 STUDS!"
+				z.AbilityWarningUntil = now + 2.8
+				playZombieGroan(z, true)
+				spawnShockwaveRing(pos, 30, Color3.fromRGB(238, 152, 54), 0.74, 0.45)
+				spawnShockwaveRing(pos, 22, Color3.fromRGB(186, 56, 52), 0.54, 0.78)
+				for _, pl in ipairs(Players:GetPlayers()) do
+					local rt, hm = getLivingPlayerInfo(pl)
+					if rt and hm and (rt.Position - pos).Magnitude <= 30 then
+						dealDamageToPlayer(pl, hm, math.max(9, hm.MaxHealth * 0.12))
+					end
+				end
+				if coreDist <= 30 and callbacks then
+					callbacks.OnCoreDamaged(math.floor(z.StructureDamage * 1.40), "Abyssal Sovereign Tectonic Collapse")
+				end
+			else
+				z.ShieldPhaseUntil = now + 4.0
+				z.AbilityWarning = "ARMORED VANGUARD RIFT — HEAVY ASSAULT COLUMN DEPLOYED!"
+				z.AbilityWarningUntil = now + 4.0
+				playZombieGroan(z, true)
+				spawnShockwaveRing(pos, 18, Color3.fromRGB(218, 146, 56), 0.52, 1.00)
+				spawnBossMinionNear("PyroJuggernaut", z.Wave, pos)
+				spawnBossMinionNear("AetherSentinel", z.Wave, pos)
+				spawnBossMinionNear("VoidWraith", z.Wave, pos)
 			end
 		end
 	end
