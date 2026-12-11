@@ -13548,7 +13548,7 @@
 
 </Item>
 </Item>
-<Item class="Players" referent="RBX000999">
+<Item class="Players" referent="RBX001000">
 <Properties>
 <string name="Name">Players</string>
 </Properties>
@@ -13568,11 +13568,11 @@
 </Properties>
 
 </Item>
-<Item class="ReplicatedStorage" referent="RBX000965">
+<Item class="ReplicatedStorage" referent="RBX000966">
 <Properties>
 <string name="Name">ReplicatedStorage</string>
 </Properties>
-<Item class="Folder" referent="RBX000963">
+<Item class="Folder" referent="RBX000964">
 <Properties>
 <string name="Name">Shared</string>
 </Properties>
@@ -13659,8 +13659,8 @@ GameConfig.Movement = {
 	SprintFOV = 78,            -- Smooth widened FOV while sprinting
 }
 
--- Weapon Definitions (ordered by hotbar slot; Slot 5 Marksman is rare outer-world loot, Slot 6 Viper-45 is high-RPM Armory PDW!)
-GameConfig.WeaponOrder = { "Pistol", "SMG", "Shotgun", "Rifle", "Marksman", "KrissVector", "AutoShotgun", "HeavyLMG" }
+-- Weapon Definitions (ordered by hotbar slot; Slot 5 Marksman is rare outer-world loot, Slots 6-9 are expanded Armory tier!)
+GameConfig.WeaponOrder = { "Pistol", "SMG", "Shotgun", "Rifle", "Marksman", "KrissVector", "AutoShotgun", "HeavyLMG", "ScarHeavy", "BarrettM82" }
 
 GameConfig.Weapons = {
 	Pistol = {
@@ -14411,6 +14411,141 @@ GameConfig.Weapons = {
 			Unequip = { SoundId = "rbxassetid://132464034", Volume = 0.46, PlaybackSpeed = 0.74, Duration = 0.22, RollOffMin = 6, RollOffMax = 26 },
 		},
 	},
+	ScarHeavy = {
+		Id = "ScarHeavy",
+		Name = "MK17 SCAR-H Battle Rifle",
+		ShortName = "SCAR-H",
+		Slot = 9,
+		Price = 840,
+		Damage = 58,
+		HeadshotMultiplier = 2.25,
+		FireRate = 0.145,
+		Automatic = true,
+		MagSize = 28,
+		MaxReserve = 224,
+		ReloadTime = 1.9,
+		Pellets = 1,
+		SpreadDeg = 0.35,
+		Range = 290,
+		HoldStyle = "Rifle",
+		RecoilKickDeg = 12.5,
+		CameraKickDeg = 0.0,
+		CasingColor = Color3.fromRGB(224, 192, 102),
+		TracerColor = Color3.fromRGB(238, 198, 114),
+		ModelColor = Color3.fromRGB(142, 124, 92),
+		AccentColor = Color3.fromRGB(192, 152, 82),
+		Description = "7.62mm NATO suppressed battle rifle with ACOG precision & heavy armor-stopping punch.",
+		Sounds = {
+			Fire = { SoundId = "rbxassetid://9118174271", Volume = 0.92, PlaybackSpeed = 0.86, Duration = 0.42, RollOffMin = 18, RollOffMax = 185, LowGain = 4, MidGain = 3, HighGain = 1, Distortion = 0.09 },
+			Reload = { SoundId = "rbxassetid://4604186785", Volume = 0.82, PlaybackSpeed = 0.96, Duration = 1.75, RollOffMin = 8, RollOffMax = 42, LowGain = 2, MidGain = 2 },
+			Empty = { SoundId = "rbxassetid://132464034", Volume = 0.76, PlaybackSpeed = 0.94, Duration = 0.22, RollOffMin = 6, RollOffMax = 30 },
+			Equip = { SoundId = "rbxassetid://4604186785", Volume = 0.66, PlaybackSpeed = 1.08, Duration = 0.32, RollOffMin = 8, RollOffMax = 34 },
+			Unequip = { SoundId = "rbxassetid://132464034", Volume = 0.44, PlaybackSpeed = 0.72, Duration = 0.20, RollOffMin = 6, RollOffMax = 26 },
+		},
+	},
+	NemesisGauss = {
+		Id = "NemesisGauss",
+		Name = "Nemesis M99 Gauss Cannon",
+		ShortName = "GAUSS",
+		Slot = 14,
+		Price = 0,
+		BlackMarketOnly = true,
+		BlackCoinPrice = 170,
+		SpecialEffect = "GaussPenetrator",
+		Damage = 265,
+		HeadshotMultiplier = 2.65,
+		FireRate = 0.62,
+		Automatic = false,
+		MagSize = 8,
+		MaxReserve = 80,
+		ReloadTime = 2.2,
+		Pellets = 1,
+		SpreadDeg = 0.0,
+		Range = 400,
+		HoldStyle = "Rifle",
+		RecoilKickDeg = 19.5,
+		CameraKickDeg = 0.0,
+		CasingColor = Color3.fromRGB(204, 174, 108),
+		TracerColor = Color3.fromRGB(224, 186, 104),
+		ModelColor = Color3.fromRGB(36, 38, 42),
+		AccentColor = Color3.fromRGB(214, 174, 92),
+		Description = "Twin-rail tungsten electromagnetic cannon piercing 5 targets in a line (85% armor shred + shockwave)!",
+		Sounds = {
+			Fire = { SoundId = "rbxassetid://5656322299", Volume = 1.0, PlaybackSpeed = 0.78, Duration = 0.68, RollOffMin = 24, RollOffMax = 250, LowGain = 6, MidGain = 4, HighGain = 3, Distortion = 0.14 },
+			Reload = { SoundId = "rbxassetid://4604186785", Volume = 0.86, PlaybackSpeed = 0.80, Duration = 2.0, RollOffMin = 8, RollOffMax = 44, LowGain = 2, MidGain = 3 },
+			Empty = { SoundId = "rbxassetid://132464034", Volume = 0.78, PlaybackSpeed = 0.86, Duration = 0.24, RollOffMin = 6, RollOffMax = 28 },
+			Equip = { SoundId = "rbxassetid://4604186785", Volume = 0.72, PlaybackSpeed = 0.84, Duration = 0.36, RollOffMin = 8, RollOffMax = 36 },
+			Unequip = { SoundId = "rbxassetid://132464034", Volume = 0.46, PlaybackSpeed = 0.66, Duration = 0.22, RollOffMin = 6, RollOffMax = 26 },
+		},
+	},
+	BarrettM82 = {
+		Id = "BarrettM82",
+		Name = "M82A1 .50 BMG Anti-Materiel",
+		ShortName = "M82 .50",
+		Slot = 10,
+		Price = 1280,
+		SpecialEffect = "HeavyCaliber50",
+		Damage = 185,
+		HeadshotMultiplier = 2.55,
+		FireRate = 0.88,
+		Automatic = false,
+		MagSize = 6,
+		MaxReserve = 48,
+		ReloadTime = 2.45,
+		Pellets = 1,
+		SpreadDeg = 0.0,
+		Range = 420,
+		HoldStyle = "Rifle",
+		RecoilKickDeg = 23.0,
+		CameraKickDeg = 0.0,
+		CasingColor = Color3.fromRGB(224, 186, 86),
+		TracerColor = Color3.fromRGB(238, 206, 128),
+		ModelColor = Color3.fromRGB(48, 52, 56),
+		AccentColor = Color3.fromRGB(186, 152, 92),
+		Description = "Heavy .50 BMG anti-materiel sniper rifle (65% Armor Shred + 2-target collateral pierce)!",
+		Sounds = {
+			Fire = { SoundId = "rbxassetid://5656322299", Volume = 1.0, PlaybackSpeed = 0.68, Duration = 0.78, RollOffMin = 26, RollOffMax = 260, LowGain = 7, MidGain = 3, HighGain = 1, Distortion = 0.14 },
+			Reload = { SoundId = "rbxassetid://4604186785", Volume = 0.86, PlaybackSpeed = 0.72, Duration = 2.2, RollOffMin = 8, RollOffMax = 44, LowGain = 3, MidGain = 2 },
+			Empty = { SoundId = "rbxassetid://132464034", Volume = 0.78, PlaybackSpeed = 0.74, Duration = 0.24, RollOffMin = 6, RollOffMax = 30 },
+			Equip = { SoundId = "rbxassetid://4604186785", Volume = 0.72, PlaybackSpeed = 0.78, Duration = 0.40, RollOffMin = 8, RollOffMax = 36 },
+			Unequip = { SoundId = "rbxassetid://132464034", Volume = 0.48, PlaybackSpeed = 0.62, Duration = 0.22, RollOffMin = 6, RollOffMax = 26 },
+		},
+	},
+	AegisValkyrie = {
+		Id = "AegisValkyrie",
+		Name = "M134 Vulcan Valkyrie",
+		ShortName = "VULCAN",
+		Slot = 15,
+		Price = 0,
+		BlackMarketOnly = true,
+		BlackCoinPrice = 190,
+		SpecialEffect = "VulcanShredder",
+		Damage = 46,
+		HeadshotMultiplier = 1.95,
+		FireRate = 0.052,
+		Automatic = true,
+		MagSize = 140,
+		MaxReserve = 840,
+		ReloadTime = 2.55,
+		Pellets = 1,
+		SpreadDeg = 1.45,
+		Range = 260,
+		HoldStyle = "Rifle",
+		RecoilKickDeg = 7.2,
+		CameraKickDeg = 0.0,
+		CasingColor = Color3.fromRGB(224, 194, 96),
+		TracerColor = Color3.fromRGB(238, 196, 98),
+		ModelColor = Color3.fromRGB(54, 58, 64),
+		AccentColor = Color3.fromRGB(214, 174, 88),
+		Description = "Six-barrel 140-round titanium M134 Vulcan autocannon (55% armor shred + incendiary ricochet)!",
+		Sounds = {
+			Fire = { SoundId = "rbxassetid://9114727327", Volume = 0.88, PlaybackSpeed = 1.38, Duration = 0.20, RollOffMin = 22, RollOffMax = 235, LowGain = 4, MidGain = 3, HighGain = 2, Distortion = 0.11 },
+			Reload = { SoundId = "rbxassetid://4604186785", Volume = 0.86, PlaybackSpeed = 0.74, Duration = 2.30, RollOffMin = 8, RollOffMax = 44, LowGain = 2, MidGain = 2 },
+			Empty = { SoundId = "rbxassetid://132464034", Volume = 0.76, PlaybackSpeed = 0.82, Duration = 0.22, RollOffMin = 6, RollOffMax = 28 },
+			Equip = { SoundId = "rbxassetid://4604186785", Volume = 0.74, PlaybackSpeed = 0.76, Duration = 0.38, RollOffMin = 8, RollOffMax = 36 },
+			Unequip = { SoundId = "rbxassetid://132464034", Volume = 0.48, PlaybackSpeed = 0.64, Duration = 0.22, RollOffMin = 6, RollOffMax = 26 },
+		},
+	},
 }
 
 -- Shop Catalog (weapons + utilities + upgrades)
@@ -14472,6 +14607,22 @@ GameConfig.ShopItems = {
 		Accent = Color3.fromRGB(242, 194, 72),
 	},
 	{
+		Id = "ScarHeavy",
+		Category = "Weapon",
+		Name = "MK17 SCAR-H Battle Rifle",
+		Price = 840,
+		Description = "Suppressed 7.62mm NATO battle rifle with 2.25x headshots and flat recoil.",
+		Accent = Color3.fromRGB(196, 164, 96),
+	},
+	{
+		Id = "BarrettM82",
+		Category = "Weapon",
+		Name = "M82A1 .50 BMG Anti-Materiel",
+		Price = 1280,
+		Description = "Semi-auto .50 BMG anti-materiel sniper rifle piercing armor & 2 targets in line.",
+		Accent = Color3.fromRGB(186, 152, 92),
+	},
+	{
 		Id = "AmmoRefill",
 		Category = "Utility",
 		Name = "Ammo Resupply",
@@ -14524,7 +14675,7 @@ GameConfig.Turret = {
 	Damage = 19,
 	FireRate = 0.34,
 	TracerColor = Color3.fromRGB(255, 215, 75),
-	MaxLevel = 5,
+	MaxLevel = 6,
 	Levels = {
 		[1] = {
 			Name = "Standard Tactical Sentry",
@@ -14590,6 +14741,19 @@ GameConfig.Turret = {
 			VisorColor = Color3.fromRGB(255, 58, 86),
 			TracerColor = Color3.fromRGB(255, 68, 92),
 			Description = "Quad-barrel obsidian-gold plasma cannon with crimson reactor fins & crown radar (82 DMG, 0.14s, 152 range).",
+		},
+		[6] = {
+			Name = "Aegis Phalanx CIWS Autocannon",
+			Damage = 115,
+			FireRate = 0.11,
+			Range = 170,
+			Cost = 880,
+			RequiredWave = 10,
+			BodyColor = Color3.fromRGB(66, 74, 84),
+			AccentColor = Color3.fromRGB(198, 168, 96),
+			VisorColor = Color3.fromRGB(218, 178, 86),
+			TracerColor = Color3.fromRGB(242, 204, 108),
+			Description = "6-barrel naval Phalanx CIWS titanium autocannon with armored tracking radome (115 DMG, 0.11s, 170 range).",
 		},
 	},
 	FireSound = {
@@ -15138,6 +15302,32 @@ GameConfig.Zombies = {
 		PantsPalette = { Color3.fromRGB(14, 10, 20) },
 		EyeColor = Color3.fromRGB(255, 212, 68),
 	},
+	Boss_AbyssalSovereign = {
+		Name = "The Abyssal Sovereign",
+		Subtitle = "Omega Horizon Siege Colossus",
+		RoleLabel = "Boss",
+		IsBoss = true,
+		BossTier = 7,
+		MaxHealth = 29000,
+		WalkSpeed = 10.6,
+		ChaseSpeed = 16.0,
+		CoreDamage = 215,
+		StructureDamageMult = 3.10,
+		DamageResistance = 0.38,
+		StaggerResist = 0.04,
+		AggroBonus = 80,
+		AttackRange = 9.8,
+		AttackCooldown = 1.00,
+		AttackDurationScale = 1.00,
+		CoinReward = 5200,
+		BlackCoinReward = 480,
+		Scale = 2.55,
+		AccentColor = Color3.fromRGB(218, 146, 56),
+		SkinPalette = { Color3.fromRGB(38, 32, 34) },
+		ShirtPalette = { Color3.fromRGB(22, 20, 22) },
+		PantsPalette = { Color3.fromRGB(16, 15, 18) },
+		EyeColor = Color3.fromRGB(244, 152, 54),
+	},
 }
 
 -- Progressive Base Defense, Repair & Upgrade Configuration (Wave 1-5 balanced economy)
@@ -15606,7 +15796,7 @@ GameConfig.ApocalypseStages = {
 		Id = 6,
 		Name = "SINGULARITY ENDGAME",
 		ShortName = "Stage 6 • Singularity",
-		WaveRange = "Waves 26–30+",
+		WaveRange = "Waves 26–30",
 		AccentColor = Color3.fromRGB(255, 198, 56),
 		ClockTime = 17.58,
 		BrightnessOffset = -0.12,
@@ -15616,6 +15806,21 @@ GameConfig.ApocalypseStages = {
 		AtmoDecay = Color3.fromRGB(46, 24, 62),
 		CloudColor = Color3.fromRGB(128, 94, 142),
 		GradeTint = Color3.fromRGB(255, 242, 232),
+	},
+	[7] = {
+		Id = 7,
+		Name = "OMEGA HORIZON",
+		ShortName = "Stage 7 • Omega Horizon",
+		WaveRange = "Waves 31–35+",
+		AccentColor = Color3.fromRGB(218, 154, 68),
+		ClockTime = 17.64,
+		BrightnessOffset = -0.10,
+		AmbientTint = Color3.fromRGB(118, 104, 96),
+		OutdoorTint = Color3.fromRGB(142, 122, 108),
+		AtmoColor = Color3.fromRGB(116, 86, 68),
+		AtmoDecay = Color3.fromRGB(56, 36, 28),
+		CloudColor = Color3.fromRGB(134, 104, 86),
+		GradeTint = Color3.fromRGB(255, 242, 228),
 	},
 }
 
@@ -15631,8 +15836,10 @@ function GameConfig.GetApocalypseStage(wave: number): any
 		return GameConfig.ApocalypseStages[4]
 	elseif w <= 25 then
 		return GameConfig.ApocalypseStages[5]
+	elseif w <= 30 then
+		return GameConfig.ApocalypseStages[6]
 	end
-	return GameConfig.ApocalypseStages[6]
+	return GameConfig.ApocalypseStages[7]
 end
 
 -- =========================================================================
@@ -15980,48 +16187,105 @@ GameConfig.WaveDifficulty = {
 		NewTypeName = nil, GuaranteedNewCount = 0, BossType = "Boss_SingularityEmperor",
 		Weights = { FrostStalker = 0.18, VoidWraith = 0.24, PyroJuggernaut = 0.29, AetherSentinel = 0.29 },
 	},
+
+	-- STAGE 7: OMEGA HORIZON (Waves 31-35)
+	[31] = {
+		Tier = 31, Stage = 7, TierLabel = "S7 • Ashfall Siege",
+		ThreatAlert = "STAGE 7: OMEGA HORIZON — Scorched sky eclipse! Combined Inferno, Aether & Void legions advancing!",
+		ThreatColor = Color3.fromRGB(224, 156, 68),
+		BaseCount = 174, MaxActive = 42, SpawnInterval = 0.31,
+		HealthMult = 16.20, SpeedMult = 1.59, StructureDamageMult = 7.30, AttackCooldownMult = 0.52,
+		DetectRange = 128, LoseRange = 152, ResistanceBonus = 0.28,
+		CoinRewardMult = 11.20, WaveClearBonus = 9100, BlackCoinBonus = 110,
+		NewTypeName = nil, GuaranteedNewCount = 0, BossType = nil,
+		Weights = { Elite = 0.12, FrostStalker = 0.16, VoidWraith = 0.22, PyroJuggernaut = 0.26, AetherSentinel = 0.24 },
+	},
+	[32] = {
+		Tier = 32, Stage = 7, TierLabel = "S7 • Ironclad Vanguard",
+		ThreatAlert = "WAVE 32: Heavy Armored Pyro Juggernauts & Aether Sentinels pushing all four sectors!",
+		ThreatColor = Color3.fromRGB(232, 138, 62),
+		BaseCount = 182, MaxActive = 43, SpawnInterval = 0.30,
+		HealthMult = 17.25, SpeedMult = 1.60, StructureDamageMult = 7.65, AttackCooldownMult = 0.51,
+		DetectRange = 130, LoseRange = 154, ResistanceBonus = 0.29,
+		CoinRewardMult = 12.10, WaveClearBonus = 10000, BlackCoinBonus = 122,
+		NewTypeName = nil, GuaranteedNewCount = 0, BossType = nil,
+		Weights = { FrostStalker = 0.14, VoidWraith = 0.20, PyroJuggernaut = 0.33, AetherSentinel = 0.33 },
+	},
+	[33] = {
+		Tier = 33, Stage = 7, TierLabel = "S7 • Omega Echo",
+		ThreatAlert = "WAVE 33 MINI-BOSS: The Omega Overlord leads an Omega Horizon strike column!",
+		ThreatColor = Color3.fromRGB(196, 112, 232),
+		BaseCount = 190, MaxActive = 43, SpawnInterval = 0.30,
+		HealthMult = 18.35, SpeedMult = 1.61, StructureDamageMult = 8.05, AttackCooldownMult = 0.51,
+		DetectRange = 132, LoseRange = 156, ResistanceBonus = 0.29,
+		CoinRewardMult = 13.00, WaveClearBonus = 11000, BlackCoinBonus = 138,
+		NewTypeName = nil, GuaranteedNewCount = 0, BossType = "Boss_OmegaOverlord",
+		Weights = { FrostStalker = 0.14, VoidWraith = 0.22, PyroJuggernaut = 0.32, AetherSentinel = 0.32 },
+	},
+	[34] = {
+		Tier = 34, Stage = 7, TierLabel = "S7 • Horizon Collapse",
+		ThreatAlert = "WAVE 34: HORIZON COLLAPSE — Hold the citadel perimeter before THE ABYSSAL SOVEREIGN arrives!",
+		ThreatColor = Color3.fromRGB(218, 128, 66),
+		BaseCount = 198, MaxActive = 44, SpawnInterval = 0.29,
+		HealthMult = 19.50, SpeedMult = 1.62, StructureDamageMult = 8.45, AttackCooldownMult = 0.50,
+		DetectRange = 134, LoseRange = 158, ResistanceBonus = 0.30,
+		CoinRewardMult = 14.00, WaveClearBonus = 12200, BlackCoinBonus = 155,
+		NewTypeName = nil, GuaranteedNewCount = 0, BossType = nil,
+		Weights = { VoidWraith = 0.24, PyroJuggernaut = 0.38, AetherSentinel = 0.38 },
+	},
+	[35] = {
+		Tier = 35, Stage = 7, TierLabel = "S7 • SOVEREIGN BOSS",
+		ThreatAlert = "OMEGA HORIZON FINAL BOSS: THE ABYSSAL SOVEREIGN HAS BREACHED THE SECTOR!",
+		ThreatColor = Color3.fromRGB(236, 152, 58),
+		BaseCount = 206, MaxActive = 44, SpawnInterval = 0.28,
+		HealthMult = 20.80, SpeedMult = 1.63, StructureDamageMult = 8.90, AttackCooldownMult = 0.49,
+		DetectRange = 136, LoseRange = 160, ResistanceBonus = 0.30,
+		CoinRewardMult = 15.20, WaveClearBonus = 14500, BlackCoinBonus = 240,
+		NewTypeName = nil, GuaranteedNewCount = 0, BossType = "Boss_AbyssalSovereign",
+		Weights = { VoidWraith = 0.24, PyroJuggernaut = 0.38, AetherSentinel = 0.38 },
+	},
 }
 
--- Returns the authoritative difficulty profile for any wave (Waves 1-30 Campaign + Endless Wave 31+)
+-- Returns the authoritative difficulty profile for any wave (Waves 1-35 Campaign + Endless Wave 36+)
 function GameConfig.GetWaveDifficulty(wave: number): any
 	local safeWave = math.max(1, math.floor(wave))
 	local preset = GameConfig.WaveDifficulty[safeWave]
 	if preset then
 		return preset
 	end
-	local extra = safeWave - 30
-	local endlessBosses = { "Boss_Warlord", "Boss_ApocalypseTitan", "Boss_OmegaOverlord", "Boss_SingularityEmperor" }
+	local extra = safeWave - 35
+	local endlessBosses = { "Boss_ApocalypseTitan", "Boss_OmegaOverlord", "Boss_SingularityEmperor", "Boss_AbyssalSovereign" }
 	local bossType: string? = nil
 	if safeWave % 5 == 0 then
-		bossType = "Boss_SingularityEmperor"
+		bossType = "Boss_AbyssalSovereign"
 	elseif safeWave % 3 == 0 then
 		bossType = endlessBosses[((math.floor(math.max(0, extra) / 3)) % #endlessBosses) + 1]
 	end
 	return {
 		Tier = safeWave,
-		Stage = 6,
+		Stage = 7,
 		TierLabel = string.format("Endless • Wave %d", safeWave),
 		ThreatAlert = bossType
-			and string.format("ENDLESS WAVE %d BOSS — %s leads a Singularity Swarm!", safeWave, (GameConfig.Zombies[bossType] and GameConfig.Zombies[bossType].Name) or "Emperor")
-			or string.format("ENDLESS SINGULARITY WAVE %d — Inferno, Aether & Void Overdrive!", safeWave),
-		ThreatColor = bossType and Color3.fromRGB(255, 206, 56) or Color3.fromRGB(215, 86, 255),
-		BaseCount = 168 + math.max(0, extra) * 10,
-		MaxActive = math.min(44, 42 + math.floor(math.max(0, extra) / 4)),
-		SpawnInterval = math.max(0.28, 0.32 - math.max(0, extra) * 0.01),
-		HealthMult = 15.20 + math.max(0, extra) * 1.05,
-		SpeedMult = math.min(1.64, 1.58 + math.max(0, extra) * 0.01),
-		StructureDamageMult = 6.95 + math.max(0, extra) * 0.36,
-		AttackCooldownMult = math.max(0.48, 0.53 - math.max(0, extra) * 0.008),
-		DetectRange = 128,
-		LoseRange = 152,
-		ResistanceBonus = 0.28,
-		CoinRewardMult = 10.40 + math.max(0, extra) * 0.55,
-		WaveClearBonus = 8200 + math.max(0, extra) * 450,
-		BlackCoinBonus = 90 + math.max(0, extra) * 8,
+			and string.format("ENDLESS WAVE %d BOSS — %s leads an Omega Horizon Legion!", safeWave, (GameConfig.Zombies[bossType] and GameConfig.Zombies[bossType].Name) or "Sovereign")
+			or string.format("ENDLESS OMEGA HORIZON WAVE %d — Maximum Siege Overdrive!", safeWave),
+		ThreatColor = bossType and Color3.fromRGB(236, 152, 58) or Color3.fromRGB(214, 146, 86),
+		BaseCount = 208 + math.max(0, extra) * 10,
+		MaxActive = math.min(46, 44 + math.floor(math.max(0, extra) / 4)),
+		SpawnInterval = math.max(0.26, 0.28 - math.max(0, extra) * 0.008),
+		HealthMult = 20.80 + math.max(0, extra) * 1.25,
+		SpeedMult = math.min(1.66, 1.63 + math.max(0, extra) * 0.008),
+		StructureDamageMult = 8.90 + math.max(0, extra) * 0.42,
+		AttackCooldownMult = math.max(0.46, 0.49 - math.max(0, extra) * 0.006),
+		DetectRange = 138,
+		LoseRange = 162,
+		ResistanceBonus = 0.30,
+		CoinRewardMult = 15.20 + math.max(0, extra) * 0.65,
+		WaveClearBonus = 14500 + math.max(0, extra) * 600,
+		BlackCoinBonus = 135 + math.max(0, extra) * 10,
 		NewTypeName = nil,
 		GuaranteedNewCount = 0,
 		BossType = bossType,
-		Weights = { Elite = 0.14, FrostStalker = 0.18, VoidWraith = 0.22, PyroJuggernaut = 0.23, AetherSentinel = 0.23 },
+		Weights = { Elite = 0.10, FrostStalker = 0.14, VoidWraith = 0.22, PyroJuggernaut = 0.27, AetherSentinel = 0.27 },
 	}
 end
 
@@ -16085,8 +16349,8 @@ function GameConfig.BuildWaveQueue(wave: number, playerCount: number): { string 
 		end
 	end
 
-	-- Build cumulative distribution from diff.Weights (all 10 regular + special infected archetypes!)
-	local order = { "Walker", "Runner", "Strong", "Brute", "Explosive", "Toxic", "Mutant", "Elite", "FrostStalker", "VoidWraith" }
+	-- Build cumulative distribution from diff.Weights (all 12 regular + special infected archetypes!)
+	local order = { "Walker", "Runner", "Strong", "Brute", "Explosive", "Toxic", "Mutant", "Elite", "FrostStalker", "VoidWraith", "PyroJuggernaut", "AetherSentinel" }
 	local totalWeight = 0
 	for _, zType in ipairs(order) do
 		totalWeight += (diff.Weights[zType] or 0)
@@ -16559,6 +16823,46 @@ GameConfig.RoguelikeUpgrades = {
 		{ Id = "ValkyrieProtocol", Name = "Valkyrie Second Wind", Category = "ABILITY", Rarity = "Mythical", MaxStacks = 1, Tag = "VALKYR",
 			Desc = "Once per wave, prevents a fatal blow — restores 60% HP & blasts nearby infected!", StatDelta = "Cheat-Death Nova", IconShape = "Shield",
 			Effect = { ValkyrieProtocol = 1, MaxHPBonus = 25 } },
+
+		-- ROUND 7 EXPANSION: 6 NEW OMEGA HORIZON ROGUELIKE CARDS (54 TOTAL!)
+		{ Id = "BallisticTrauma", Name = "Ballistic Trauma Core", Category = "WEAPON", Rarity = "Rare", MaxStacks = 3, Tag = "TRAUMA",
+			Desc = "+20% Weapon Damage & +20% Armor Penetration against heavy infected!", StatDelta = "+20% DMG/+20% PEN", IconShape = "Bullet",
+			Effect = { DamageBonus = 0.20, ArmorPen = 0.20 } },
+		{ Id = "TacticalTriage", Name = "Combat Field Triage", Category = "PLAYER", Rarity = "Uncommon", MaxStacks = 3, Tag = "TRIAGE",
+			Desc = "+35% stronger medical healing & +30 Max Health immediately!", StatDelta = "+35% Heal/+30 HP", IconShape = "Cross",
+			Effect = { HealBonus = 0.35, MaxHPBonus = 30 } },
+		{ Id = "CounterBattery", Name = "Counter-Battery Grid", Category = "BASE", Rarity = "Epic", MaxStacks = 3, Tag = "GRID+",
+			Desc = "+30% Turret DMG, +15% Turret Range & +200 Power Core Max HP!", StatDelta = "+30% Turret/+200Core", IconShape = "Tower",
+			Effect = { TurretDmgBonus = 0.30, TurretRangeBonus = 0.15, CoreHPBonus = 200 } },
+		{ Id = "HollowCoreAP", Name = "Depleted Tungsten AP", Category = "WEAPON", Rarity = "Epic", MaxStacks = 3, Tag = "AP-BOSS",
+			Desc = "+45% Armor Penetration & +25% bonus damage to Elites and Bosses!", StatDelta = "+45% PEN/+25% Boss", IconShape = "Bullet",
+			Effect = { ArmorPen = 0.45, BossDamageBonus = 0.25 } },
+		{ Id = "FieldReserves", Name = "Ordnance Logistics", Category = "PLAYER", Rarity = "Rare", MaxStacks = 3, Tag = "RESUP",
+			Desc = "+35% Max Reserve Ammo & kills automatically load +20% magazine!", StatDelta = "+35% Ammo/+MagKill", IconShape = "Ammo",
+			Effect = { AmmoCapBonus = 0.35, AmmoScavenger = 1 } },
+		{ Id = "ApexDiscipline", Name = "Apex Spec-Ops Mastery", Category = "WEAPON", Rarity = "Mythical", MaxStacks = 2, Tag = "APEX",
+			Desc = "+22% Crit Chance, +45% Headshot Bonus, -15% Reload & +12% Speed!", StatDelta = "Elite Spec-Ops Suite", IconShape = "Crosshair",
+			Effect = { CritChance = 0.22, HeadshotBonus = 0.45, ReloadSpeedBonus = 0.15, MoveSpeedBonus = 0.12 } },
+
+		-- ROUND 8 EXPANSION: 6 NEW IRONCLAD VANGUARD ROGUELIKE CARDS (60 TOTAL!)
+		{ Id = "BallisticCompensator", Name = "Muzzle Brake Compensator", Category = "WEAPON", Rarity = "Uncommon", MaxStacks = 3, Tag = "COMP",
+			Desc = "-30% Bullet Spread & +14% Weapon Fire Rate for tight sustained bursts!", StatDelta = "-30% Spr/+14% ROF", IconShape = "Crosshair",
+			Effect = { SpreadReduce = 0.30, FireRateBonus = 0.14 } },
+		{ Id = "FortressLogistics", Name = "Citadel Structural Armor", Category = "BASE", Rarity = "Rare", MaxStacks = 4, Tag = "CITADEL",
+			Desc = "+280 Power Core Max HP, +75 Core Regen/wave & -8% Core damage taken!", StatDelta = "+280 Core/-8% DR", IconShape = "Tower",
+			Effect = { CoreHPBonus = 280, CoreRegenBonus = 75, CoreDRBonus = 0.08 } },
+		{ Id = "TacticalVanguard", Name = "Ballistic Plate Harness", Category = "PLAYER", Rarity = "Epic", MaxStacks = 3, Tag = "HARNESS",
+			Desc = "+45 Max Armor Shield, +4 Armor/sec regen & -8% incoming damage!", StatDelta = "+45 AR/+4s/-8%DR", IconShape = "Shield",
+			Effect = { MaxArmorBonus = 45, ArmorRegenRate = 4, IncomingDR = 0.08 } },
+		{ Id = "PredatorPrecision", Name = "Match-Grade Ballistics", Category = "WEAPON", Rarity = "Epic", MaxStacks = 3, Tag = "MATCH",
+			Desc = "+18% Crit Chance, +35% Crit Multiplier & +30% Execute DMG below 35% HP!", StatDelta = "+18% Crit/+30%Exec", IconShape = "Crosshair",
+			Effect = { CritChance = 0.18, CritMultBonus = 0.35, ExecuteBonus = 0.30 } },
+		{ Id = "ShockwaveOrdnance", Name = "Fragmentation Ordnance", Category = "ABILITY", Rarity = "Legendary", MaxStacks = 2, Tag = "FRAG",
+			Desc = "Adds High-Explosive blast rounds, On-Kill Shrapnel & +14% Weapon Damage!", StatDelta = "HE + Shrapnel +14%", IconShape = "Blast",
+			Effect = { ExplosiveRounds = 1, ExplosiveDeath = 1, DamageBonus = 0.14 } },
+		{ Id = "CitadelOverlord", Name = "Ironclad Command Doctrine", Category = "BASE", Rarity = "Mythical", MaxStacks = 2, Tag = "CMD+",
+			Desc = "Command Mastery: +25% DMG, +30% Armor Pen, +28% Turret DMG & +40 Max HP!", StatDelta = "Full Command Suite", IconShape = "Tower",
+			Effect = { DamageBonus = 0.25, ArmorPen = 0.30, TurretDmgBonus = 0.28, MaxHPBonus = 40 } },
 	},
 }
 
@@ -16643,6 +16947,10 @@ GameConfig.BlackMarket = {
 			Desc = "Liquid-nitrogen cannon freezing hordes solid & shattering frozen kills into ice novas!" },
 		{ Id = "SolarisLance", Name = "Solaris Plasma Lance", Cost = 155, Rarity = "Mythical", Accent = Color3.fromRGB(255, 196, 56),
 			Desc = "Solar-fusion plasma lance shredding 75% armor while detonating scorching thermal waves!" },
+		{ Id = "NemesisGauss", Name = "Nemesis M99 Gauss Cannon", Cost = 170, Rarity = "Mythical", Accent = Color3.fromRGB(214, 174, 92),
+			Desc = "Twin-rail tungsten electromagnetic cannon piercing 5 infected in one line (85% armor shred + shockwave)!" },
+		{ Id = "AegisValkyrie", Name = "M134 Vulcan Valkyrie", Cost = 190, Rarity = "Mythical", Accent = Color3.fromRGB(214, 174, 88),
+			Desc = "Six-barrel 140-round titanium M134 rotary autocannon (55% armor shred + incendiary ricochet)!" },
 	},
 	LegendaryEquipment = {
 		{ Id = "JuggernautArmor", Name = "Juggernaut Exo-Armor", Cost = 40, Rarity = "Legendary", Hotkey = "PASSIVE", Accent = Color3.fromRGB(72, 196, 255),
@@ -16735,6 +17043,18 @@ GameConfig.Milestones = {
 		Accent = Color3.fromRGB(255, 206, 56),
 		Coins = 12000, BlackCoins = 400, ArmorBonus = 80, FreeItem = "EmergencyAirSupport",
 		RewardSummary = "+$12,000 Coins, +400 BC, +80 Armor & Free Air Strike!",
+	},
+	[35] = {
+		Wave = 35, Rarity = "Mythical", Title = "Abyssal Sovereign Eliminated — Omega Horizon!",
+		Accent = Color3.fromRGB(236, 152, 58),
+		Coins = 18000, BlackCoins = 550, ArmorBonus = 100, FreeItem = "EmergencyAirSupport",
+		RewardSummary = "+$18,000 Coins, +550 BC, +100 Armor & Free Air Strike!",
+	},
+	[40] = {
+		Wave = 40, Rarity = "Mythical", Title = "Ironclad Legend — Wave 40 Endless Master!",
+		Accent = Color3.fromRGB(214, 174, 88),
+		Coins = 25000, BlackCoins = 750, ArmorBonus = 120, FreeItem = "EmergencyAirSupport",
+		RewardSummary = "+$25,000 Coins, +750 BC, +120 Armor & Free Air Strike!",
 	},
 }
 
@@ -16873,6 +17193,42 @@ GameConfig.Contracts = {
 		StatKey = "WorldEventsTriggered", Target = 3, Coins = 950, BlackCoins = 18,
 		Accent = Color3.fromRGB(82, 224, 255),
 		Desc = "Endure 3 Dynamic World Events across waves in the compound.",
+	},
+	{
+		Id = "FullPerkOverlord", Title = "Full Compound Bio-Suite", Rarity = "Legendary",
+		StatKey = "PerksOwned", Target = 8, Coins = 2200, BlackCoins = 45,
+		Accent = Color3.fromRGB(214, 174, 92),
+		Desc = "Activate all 8 physical Compound Perk Stations in a single match.",
+	},
+	{
+		Id = "MasterArmorer", Title = "Master Quartermaster", Rarity = "Epic",
+		StatKey = "WeaponsOwned", Target = 10, Coins = 1800, BlackCoins = 38,
+		Accent = Color3.fromRGB(196, 164, 96),
+		Desc = "Own at least 10 different weapons across the Armory and Black Market.",
+	},
+	{
+		Id = "HorizonConqueror", Title = "Abyssal Sovereign Bane", Rarity = "Mythical",
+		StatKey = "WaveCleared", Target = 35, Coins = 14000, BlackCoins = 320,
+		Accent = Color3.fromRGB(236, 152, 58),
+		Desc = "Conquer Stage 7 Wave 35 and defeat The Abyssal Sovereign.",
+	},
+	{
+		Id = "TurretMasterCIWS", Title = "Phalanx CIWS Engineer", Rarity = "Legendary",
+		StatKey = "TurretMaxLevel", Target = 6, Coins = 2600, BlackCoins = 55,
+		Accent = Color3.fromRGB(198, 168, 96),
+		Desc = "Upgrade any perimeter Sentry Turret to Lv.6 Aegis Phalanx CIWS.",
+	},
+	{
+		Id = "FullArsenalVeteran", Title = "Ordnance Collector", Rarity = "Legendary",
+		StatKey = "WeaponsOwned", Target = 14, Coins = 3200, BlackCoins = 70,
+		Accent = Color3.fromRGB(186, 152, 92),
+		Desc = "Collect 14 distinct firearms across the Armory, Outer Town, and Black Market.",
+	},
+	{
+		Id = "CosmeticCurator", Title = "Master Armorer Finish", Rarity = "Epic",
+		StatKey = "CosmeticsUnlocked", Target = 15, Coins = 2400, BlackCoins = 48,
+		Accent = Color3.fromRGB(204, 174, 108),
+		Desc = "Unlock 15 realistic 3D Weapon Finishes or Military Hardware UI Skins.",
 	},
 }
 
@@ -17023,131 +17379,275 @@ GameConfig.WeaponSkins = {
 		Swatch = Color3.fromRGB(246, 186, 255),
 		Desc = "Crystalline dark-matter nebula housing lined with starlight-gold energy rails.",
 	},
+	{
+		Id = "MatteParkSteel", Name = "Parkerized M16 Phosphate", Rarity = "Common",
+		Currency = "Coins", Price = 300,
+		BodyColor = Color3.fromRGB(54, 58, 62), AccentColor = Color3.fromRGB(112, 118, 124),
+		Material = Enum.Material.Metal, TrimMaterial = Enum.Material.Metal,
+		Swatch = Color3.fromRGB(86, 92, 98),
+		Desc = "Military manganese-phosphate parkerized steel finish with dull matte hardware.",
+	},
+	{
+		Id = "BurntBronzeCerakote", Name = "Burnt Bronze Cerakote", Rarity = "Rare",
+		Currency = "Coins", Price = 620,
+		BodyColor = Color3.fromRGB(108, 80, 56), AccentColor = Color3.fromRGB(48, 46, 44),
+		Material = Enum.Material.SmoothPlastic, TrimMaterial = Enum.Material.Metal,
+		Swatch = Color3.fromRGB(142, 106, 72),
+		Desc = "Oven-cured H-148 Burnt Bronze ceramic receiver paired with anodized black rails.",
+	},
+	{
+		Id = "AlpineMulticam", Name = "Alpine Winter Multicam", Rarity = "Rare",
+		Currency = "Coins", Price = 740,
+		BodyColor = Color3.fromRGB(204, 210, 214), AccentColor = Color3.fromRGB(92, 102, 108),
+		Material = Enum.Material.Fabric, TrimMaterial = Enum.Material.Metal,
+		Swatch = Color3.fromRGB(208, 216, 222),
+		Desc = "Matte snow-recon cordura field wrap over bead-blasted cold-weather steel.",
+	},
+	{
+		Id = "DamascusForged", Name = "Forged Damascus Gunmetal", Rarity = "Legendary",
+		Currency = "BlackCoins", Price = 30,
+		BodyColor = Color3.fromRGB(42, 44, 48), AccentColor = Color3.fromRGB(198, 166, 102),
+		Material = Enum.Material.Slate, TrimMaterial = Enum.Material.Metal,
+		Swatch = Color3.fromRGB(198, 166, 102),
+		Desc = "Hand-folded dark Damascus steel barrel assembly trimmed with brushed antique brass.",
+	},
+	{
+		Id = "AnodizedFDE", Name = "SOCOM Anodized FDE & Black", Rarity = "Uncommon",
+		Currency = "Coins", Price = 420,
+		BodyColor = Color3.fromRGB(148, 128, 96), AccentColor = Color3.fromRGB(34, 36, 38),
+		Material = Enum.Material.Metal, TrimMaterial = Enum.Material.Metal,
+		Swatch = Color3.fromRGB(154, 134, 100),
+		Desc = "Two-tone flat-dark-earth anodized upper receiver paired with matte black steel controls.",
+	},
+	{
+		Id = "TungstenCerakote", Name = "H-237 Tungsten Cerakote", Rarity = "Rare",
+		Currency = "Coins", Price = 580,
+		BodyColor = Color3.fromRGB(78, 82, 86), AccentColor = Color3.fromRGB(42, 44, 48),
+		Material = Enum.Material.SmoothPlastic, TrimMaterial = Enum.Material.Metal,
+		Swatch = Color3.fromRGB(98, 102, 108),
+		Desc = "Kiln-cured matte H-237 Tungsten ceramic coating engineered for zero-glare precision.",
+	},
+	{
+		Id = "WoodlandM81", Name = "M81 Woodland Field Wrap", Rarity = "Rare",
+		Currency = "Coins", Price = 640,
+		BodyColor = Color3.fromRGB(58, 68, 48), AccentColor = Color3.fromRGB(96, 84, 62),
+		Material = Enum.Material.Fabric, TrimMaterial = Enum.Material.Metal,
+		Swatch = Color3.fromRGB(78, 92, 64),
+		Desc = "Classic M81 woodland heavy canvas shroud wrapped over bead-blasted field iron.",
+	},
+	{
+		Id = "NickelEngraved", Name = "Brushed Nickel & Walnut", Rarity = "Legendary",
+		Currency = "BlackCoins", Price = 28,
+		BodyColor = Color3.fromRGB(172, 174, 176), AccentColor = Color3.fromRGB(98, 68, 44),
+		Material = Enum.Material.Metal, TrimMaterial = Enum.Material.WoodPlanks,
+		Swatch = Color3.fromRGB(182, 184, 188),
+		Desc = "Satin brushed nickel-steel receiver matched with oiled dark American walnut furniture.",
+	},
 }
 
 -- =========================================================================
--- 12 REALISTIC MILITARY UI SKINS / HUD THEMES (Live-restyles ALL UI!)
+-- 16 ULTRA-REALISTIC MILITARY HARDWARE UI THEMES (Matte Steel, Anodized, Zero Neon!)
 -- =========================================================================
 GameConfig.UIThemes = {
 	{
-		Id = "TacticalCharcoal", Name = "Tactical Charcoal (Default)", Rarity = "Common",
+		Id = "TacticalCharcoal", Name = "Milled Gunmetal Steel (Default)", Rarity = "Common",
 		Currency = "Coins", Price = 0,
-		Surface = Color3.fromRGB(22, 25, 29),
-		SurfaceDark = Color3.fromRGB(15, 17, 20),
-		Border = Color3.fromRGB(68, 76, 86),
-		Accent = Color3.fromRGB(78, 206, 255),
-		TextPrimary = Color3.fromRGB(242, 246, 250),
-		Desc = "Standard brushed gunmetal glass HUD with crisp tactical cyan accents.",
+		Surface = Color3.fromRGB(26, 29, 33),
+		SurfaceDark = Color3.fromRGB(18, 20, 23),
+		Border = Color3.fromRGB(84, 91, 100),
+		Accent = Color3.fromRGB(204, 168, 92),
+		TextPrimary = Color3.fromRGB(232, 236, 240),
+		Desc = "Anodized charcoal gunmetal casing with machined steel edges and muted brass trim.",
 	},
 	{
-		Id = "NightOpsNVG", Name = "Night Ops NVG Phosphor", Rarity = "Uncommon",
+		Id = "NightOpsNVG", Name = "AN/PVS-31 Military NVG", Rarity = "Uncommon",
 		Currency = "Coins", Price = 300,
-		Surface = Color3.fromRGB(12, 24, 18),
-		SurfaceDark = Color3.fromRGB(8, 16, 12),
-		Border = Color3.fromRGB(58, 196, 118),
-		Accent = Color3.fromRGB(82, 255, 148),
-		TextPrimary = Color3.fromRGB(218, 255, 232),
-		Desc = "Military night-vision phosphor green visor optics and dark matte backing.",
+		Surface = Color3.fromRGB(16, 22, 18),
+		SurfaceDark = Color3.fromRGB(11, 15, 12),
+		Border = Color3.fromRGB(72, 108, 82),
+		Accent = Color3.fromRGB(122, 192, 134),
+		TextPrimary = Color3.fromRGB(214, 234, 218),
+		Desc = "Authentic low-glare military night-vision phosphor reticle optics on matte olive plate.",
 	},
 	{
-		Id = "HazardAmber", Name = "Quarantine Hazard Amber", Rarity = "Rare",
+		Id = "HazardAmber", Name = "Industrial Iron & Tungsten", Rarity = "Rare",
 		Currency = "Coins", Price = 420,
-		Surface = Color3.fromRGB(26, 22, 16),
-		SurfaceDark = Color3.fromRGB(18, 14, 10),
-		Border = Color3.fromRGB(226, 162, 48),
-		Accent = Color3.fromRGB(255, 198, 62),
-		TextPrimary = Color3.fromRGB(255, 246, 224),
-		Desc = "Bio-containment industrial charcoal plate with tungsten warning trim.",
+		Surface = Color3.fromRGB(29, 26, 22),
+		SurfaceDark = Color3.fromRGB(20, 17, 14),
+		Border = Color3.fromRGB(142, 112, 62),
+		Accent = Color3.fromRGB(212, 164, 72),
+		TextPrimary = Color3.fromRGB(240, 234, 220),
+		Desc = "Weathered bio-containment iron casing trimmed with warm industrial tungsten amber.",
 	},
 	{
-		Id = "SpecOpsCobalt", Name = "Naval Spec-Ops Cobalt", Rarity = "Rare",
+		Id = "SpecOpsCobalt", Name = "SEAL Matte Titanium", Rarity = "Rare",
 		Currency = "Coins", Price = 520,
-		Surface = Color3.fromRGB(14, 22, 34),
-		SurfaceDark = Color3.fromRGB(10, 15, 24),
-		Border = Color3.fromRGB(62, 148, 228),
-		Accent = Color3.fromRGB(92, 224, 255),
-		TextPrimary = Color3.fromRGB(232, 246, 255),
-		Desc = "High-contrast deep naval steel frames with orbital telemetry highlights.",
+		Surface = Color3.fromRGB(20, 26, 35),
+		SurfaceDark = Color3.fromRGB(14, 18, 25),
+		Border = Color3.fromRGB(78, 108, 136),
+		Accent = Color3.fromRGB(122, 174, 210),
+		TextPrimary = Color3.fromRGB(228, 238, 246),
+		Desc = "High-durability naval titanium slate with low-glare tactical telemetry steel-blue.",
 	},
 	{
-		Id = "CrimsonOutbreak", Name = "Crimson Extinction HUD", Rarity = "Epic",
+		Id = "CrimsonOutbreak", Name = "Black-Ops Oxidized Slate", Rarity = "Epic",
 		Currency = "BlackCoins", Price = 15,
-		Surface = Color3.fromRGB(26, 14, 18),
-		SurfaceDark = Color3.fromRGB(18, 10, 12),
-		Border = Color3.fromRGB(214, 52, 74),
-		Accent = Color3.fromRGB(255, 78, 98),
-		TextPrimary = Color3.fromRGB(255, 234, 238),
-		Desc = "Obsidian-crimson war-room interface forged for Wave 20+ survivors.",
+		Surface = Color3.fromRGB(27, 21, 23),
+		SurfaceDark = Color3.fromRGB(18, 14, 15),
+		Border = Color3.fromRGB(138, 64, 70),
+		Accent = Color3.fromRGB(198, 82, 86),
+		TextPrimary = Color3.fromRGB(242, 230, 232),
+		Desc = "Dark graphite command console with oxidized crimson armor edging.",
 	},
 	{
-		Id = "DesertHUD", Name = "Sandstorm Armored Plate", Rarity = "Uncommon",
+		Id = "DesertHUD", Name = "Coyote FDE Ballistic Plate", Rarity = "Uncommon",
 		Currency = "Coins", Price = 360,
-		Surface = Color3.fromRGB(34, 29, 22),
-		SurfaceDark = Color3.fromRGB(24, 20, 15),
-		Border = Color3.fromRGB(186, 154, 98),
-		Accent = Color3.fromRGB(242, 202, 112),
-		TextPrimary = Color3.fromRGB(252, 246, 232),
-		Desc = "Flat Dark Earth ballistic aluminum chassis with coyote-gold telemetry.",
+		Surface = Color3.fromRGB(38, 33, 26),
+		SurfaceDark = Color3.fromRGB(27, 23, 18),
+		Border = Color3.fromRGB(134, 114, 80),
+		Accent = Color3.fromRGB(198, 170, 112),
+		TextPrimary = Color3.fromRGB(244, 238, 226),
+		Desc = "Flat Dark Earth ceramic-coated ballistic aluminum with coyote brass markings.",
 	},
 	{
-		Id = "ArcticVisor", Name = "Cryo Recon Visor", Rarity = "Rare",
+		Id = "ArcticVisor", Name = "Alpine Matte Ceramic", Rarity = "Rare",
 		Currency = "Coins", Price = 460,
-		Surface = Color3.fromRGB(20, 28, 36),
-		SurfaceDark = Color3.fromRGB(13, 19, 26),
-		Border = Color3.fromRGB(142, 208, 236),
-		Accent = Color3.fromRGB(122, 244, 255),
-		TextPrimary = Color3.fromRGB(238, 250, 255),
-		Desc = "Frosted arctic helmet glass with crisp crystalline cyan HUD reticles.",
+		Surface = Color3.fromRGB(26, 32, 38),
+		SurfaceDark = Color3.fromRGB(18, 23, 28),
+		Border = Color3.fromRGB(114, 136, 152),
+		Accent = Color3.fromRGB(164, 200, 218),
+		TextPrimary = Color3.fromRGB(234, 242, 248),
+		Desc = "Frosted alpine steel-grey visor frame with muted cold-weather ice-steel readouts.",
 	},
 	{
-		Id = "StealthObsidian", Name = "Stealth Ops Matte Black", Rarity = "Rare",
+		Id = "StealthObsidian", Name = "Forged Carbon Stealth", Rarity = "Rare",
 		Currency = "Coins", Price = 620,
-		Surface = Color3.fromRGB(14, 15, 18),
-		SurfaceDark = Color3.fromRGB(9, 10, 12),
-		Border = Color3.fromRGB(98, 106, 118),
-		Accent = Color3.fromRGB(228, 236, 248),
-		TextPrimary = Color3.fromRGB(244, 248, 255),
-		Desc = "Ultra-low-glare stealth carbon fiber plate with surgical white LEDs.",
+		Surface = Color3.fromRGB(17, 18, 21),
+		SurfaceDark = Color3.fromRGB(11, 12, 14),
+		Border = Color3.fromRGB(78, 84, 94),
+		Accent = Color3.fromRGB(188, 196, 208),
+		TextPrimary = Color3.fromRGB(236, 240, 246),
+		Desc = "Zero-glare matte carbon weave hardware with brushed surgical titanium indices.",
 	},
 	{
-		Id = "BunkerOlive", Name = "NATO Field Command Olive", Rarity = "Rare",
+		Id = "BunkerOlive", Name = "NATO OD-Green Terminal", Rarity = "Rare",
 		Currency = "Coins", Price = 580,
-		Surface = Color3.fromRGB(22, 28, 20),
-		SurfaceDark = Color3.fromRGB(15, 20, 14),
-		Border = Color3.fromRGB(118, 146, 86),
-		Accent = Color3.fromRGB(218, 226, 98),
-		TextPrimary = Color3.fromRGB(238, 246, 224),
-		Desc = "Anodized military olive-drab bunker terminal with phosphor-amber dials.",
+		Surface = Color3.fromRGB(26, 31, 23),
+		SurfaceDark = Color3.fromRGB(18, 22, 16),
+		Border = Color3.fromRGB(96, 114, 78),
+		Accent = Color3.fromRGB(186, 190, 118),
+		TextPrimary = Color3.fromRGB(234, 240, 224),
+		Desc = "Stamped NATO olive-drab bunker field console with weathered khaki-gold stencils.",
 	},
 	{
-		Id = "OmegaAether", Name = "Omega Sovereign HUD", Rarity = "Mythical",
+		Id = "OmegaAether", Name = "Sovereign Tungsten & Brass", Rarity = "Mythical",
 		Currency = "BlackCoins", Price = 28,
-		Surface = Color3.fromRGB(22, 16, 34),
-		SurfaceDark = Color3.fromRGB(14, 10, 24),
-		Border = Color3.fromRGB(224, 174, 58),
-		Accent = Color3.fromRGB(196, 106, 255),
-		TextPrimary = Color3.fromRGB(248, 242, 255),
-		Desc = "Prestige obsidian-violet sovereign interface trimmed in 24K orbital gold.",
+		Surface = Color3.fromRGB(25, 23, 30),
+		SurfaceDark = Color3.fromRGB(17, 15, 21),
+		Border = Color3.fromRGB(148, 124, 78),
+		Accent = Color3.fromRGB(210, 178, 98),
+		TextPrimary = Color3.fromRGB(244, 238, 226),
+		Desc = "Prestige milled tungsten-obsidian command console inlaid with antique brushed brass.",
 	},
 	{
-		Id = "NavyTactical", Name = "USS Naval CIC Combat", Rarity = "Rare",
+		Id = "NavyTactical", Name = "USS Carrier CIC Console", Rarity = "Rare",
 		Currency = "Coins", Price = 740,
-		Surface = Color3.fromRGB(12, 20, 34),
-		SurfaceDark = Color3.fromRGB(8, 14, 24),
-		Border = Color3.fromRGB(66, 162, 218),
-		Accent = Color3.fromRGB(82, 214, 255),
-		TextPrimary = Color3.fromRGB(228, 246, 255),
-		Desc = "Carrier Combat Information Center dark sonar-blue deck with crisp radar cyan.",
+		Surface = Color3.fromRGB(18, 24, 32),
+		SurfaceDark = Color3.fromRGB(12, 17, 23),
+		Border = Color3.fromRGB(76, 102, 124),
+		Accent = Color3.fromRGB(114, 178, 206),
+		TextPrimary = Color3.fromRGB(228, 238, 246),
+		Desc = "Aircraft carrier Combat Information Center deck steel with authentic sonar-blue dials.",
 	},
 	{
-		Id = "BiohazardCBRN", Name = "CBRN Quarantine HUD", Rarity = "Epic",
+		Id = "BiohazardCBRN", Name = "CBRN Field Pelicase", Rarity = "Epic",
 		Currency = "BlackCoins", Price = 22,
-		Surface = Color3.fromRGB(22, 22, 16),
-		SurfaceDark = Color3.fromRGB(14, 14, 10),
-		Border = Color3.fromRGB(214, 186, 46),
-		Accent = Color3.fromRGB(246, 214, 52),
-		TextPrimary = Color3.fromRGB(250, 248, 220),
-		Desc = "Hazmat bio-response steel faceplate with high-visibility radiation caution gold.",
+		Surface = Color3.fromRGB(26, 26, 21),
+		SurfaceDark = Color3.fromRGB(18, 18, 14),
+		Border = Color3.fromRGB(138, 126, 58),
+		Accent = Color3.fromRGB(208, 184, 74),
+		TextPrimary = Color3.fromRGB(242, 240, 222),
+		Desc = "Ruggedized hazmat quarantine case in drab iron with matte caution ochre trim.",
+	},
+	{
+		Id = "RangerKevlar", Name = "Kevlar Weave & Coyote", Rarity = "Uncommon",
+		Currency = "Coins", Price = 490,
+		Surface = Color3.fromRGB(28, 27, 24),
+		SurfaceDark = Color3.fromRGB(19, 18, 16),
+		Border = Color3.fromRGB(146, 124, 88),
+		Accent = Color3.fromRGB(204, 174, 108),
+		TextPrimary = Color3.fromRGB(238, 234, 224),
+		Desc = "Woven ballistic kevlar backing with reinforced coyote tan stitching and brass tabs.",
+	},
+	{
+		Id = "TarkovTitanium", Name = "PMC Ballistic Titanium", Rarity = "Rare",
+		Currency = "Coins", Price = 660,
+		Surface = Color3.fromRGB(30, 32, 34),
+		SurfaceDark = Color3.fromRGB(21, 22, 24),
+		Border = Color3.fromRGB(106, 110, 116),
+		Accent = Color3.fromRGB(214, 166, 74),
+		TextPrimary = Color3.fromRGB(236, 238, 240),
+		Desc = "Raw brushed ballistic titanium steel plate paired with warm tritium ochre gauges.",
+	},
+	{
+		Id = "WoodlandBDU", Name = "M81 Woodland Field Plate", Rarity = "Uncommon",
+		Currency = "Coins", Price = 440,
+		Surface = Color3.fromRGB(23, 28, 22),
+		SurfaceDark = Color3.fromRGB(15, 19, 15),
+		Border = Color3.fromRGB(88, 106, 74),
+		Accent = Color3.fromRGB(178, 174, 126),
+		TextPrimary = Color3.fromRGB(232, 236, 224),
+		Desc = "Classic M81 woodland patrol steel housing with muted canvas-khaki markings.",
+	},
+	{
+		Id = "BrassChronograph", Name = "Officer Field Chronograph", Rarity = "Legendary",
+		Currency = "BlackCoins", Price = 24,
+		Surface = Color3.fromRGB(24, 21, 19),
+		SurfaceDark = Color3.fromRGB(16, 14, 12),
+		Border = Color3.fromRGB(156, 126, 74),
+		Accent = Color3.fromRGB(218, 188, 124),
+		TextPrimary = Color3.fromRGB(244, 236, 222),
+		Desc = "Matte espresso gunmetal case finished with brushed antique officer brass bezels.",
+	},
+	{
+		Id = "USMC_MARPAT", Name = "USMC MARPAT Field Steel", Rarity = "Rare",
+		Currency = "Coins", Price = 540,
+		Surface = Color3.fromRGB(30, 31, 25),
+		SurfaceDark = Color3.fromRGB(21, 22, 17),
+		Border = Color3.fromRGB(114, 106, 82),
+		Accent = Color3.fromRGB(194, 174, 118),
+		TextPrimary = Color3.fromRGB(238, 236, 226),
+		Desc = "Ruggedized Marine expeditionary plate in olive-coyote matte with stamped khaki indices.",
+	},
+	{
+		Id = "SpetsnazAltyn", Name = "Altyn Visor Olive Titanium", Rarity = "Rare",
+		Currency = "Coins", Price = 680,
+		Surface = Color3.fromRGB(25, 30, 27),
+		SurfaceDark = Color3.fromRGB(17, 21, 18),
+		Border = Color3.fromRGB(102, 114, 96),
+		Accent = Color3.fromRGB(204, 166, 88),
+		TextPrimary = Color3.fromRGB(234, 238, 232),
+		Desc = "Ballistic titanium Altyn visor finish with weathered brass dial hardware and hex bolts.",
+	},
+	{
+		Id = "AegisNavalGrey", Name = "Aegis Destroyer Haze Grey", Rarity = "Rare",
+		Currency = "Coins", Price = 720,
+		Surface = Color3.fromRGB(28, 32, 36),
+		SurfaceDark = Color3.fromRGB(20, 23, 27),
+		Border = Color3.fromRGB(106, 118, 130),
+		Accent = Color3.fromRGB(212, 174, 94),
+		TextPrimary = Color3.fromRGB(234, 240, 244),
+		Desc = "Battleship haze-grey steel hull console with authentic brass naval azimuth gauges.",
+	},
+	{
+		Id = "OperatorBlackout", Name = "Tier-1 Matte Anodized Carbon", Rarity = "Epic",
+		Currency = "BlackCoins", Price = 26,
+		Surface = Color3.fromRGB(16, 17, 19),
+		SurfaceDark = Color3.fromRGB(10, 11, 13),
+		Border = Color3.fromRGB(82, 86, 92),
+		Accent = Color3.fromRGB(196, 200, 206),
+		TextPrimary = Color3.fromRGB(238, 240, 244),
+		Desc = "Zero-reflection bead-blasted stealth aluminum housing with dull titanium-silver numerals.",
 	},
 }
 
@@ -17190,6 +17690,18 @@ GameConfig.Perks = {
 		Price = 400, Accent = Color3.fromRGB(255, 224, 72),
 		Position = Vector3.new(8, 0.4, 18),
 		Desc = "+22% Movement & Sprint Speed across the entire compound and outer town!",
+	},
+	{
+		Id = "TraumaKit", Name = "Bio-Med Stabilizer", Short = "MEDIC",
+		Price = 460, Accent = Color3.fromRGB(98, 198, 134),
+		Position = Vector3.new(8, 0.4, -18),
+		Desc = "Continuously regenerates +3.5 HP/sec and boosts all medical heals by +30%!",
+	},
+	{
+		Id = "MunitionsPack", Name = "Bandolier Munitions", Short = "AMMO+",
+		Price = 440, Accent = Color3.fromRGB(204, 168, 92),
+		Position = Vector3.new(-8, 0.4, 18),
+		Desc = "+40% Max Reserve Ammo, +20% Magazine Capacity & instant full weapon resupply!",
 	},
 }
 
@@ -17817,6 +18329,45 @@ local function populateWeaponModel(model: Model, weaponId: string, skinId: strin
 		makePart(Vector3.new(0.28, 0.28, 0.42), CFrame.new(0, 0.18, -2.28), accentColor, Enum.Material.Neon, model)
 		makePart(Vector3.new(0.26, 0.56, 0.32), CFrame.new(0, -0.24, 0.62) * CFrame.Angles(math.rad(14), 0, 0), gripColor, Enum.Material.Metal, model)
 		makePart(Vector3.new(0.28, 0.44, 0.96), CFrame.new(0, 0.08, 1.48), bodyColor, Enum.Material.DiamondPlate, model)
+	elseif weaponId == "ScarHeavy" then
+		-- MK17 SCAR-H monolithic FDE upper/lower, 7.62 box mag, suppressor, ACOG optic, boot stock!
+		makePart(Vector3.new(0.32, 0.44, 2.02), CFrame.new(0, 0.16, -0.04), bodyColor, bodyMat, model)
+		makePart(Vector3.new(0.24, 0.56, 0.30), CFrame.new(0, -0.24, 0.54) * CFrame.Angles(math.rad(14), 0, 0), gripColor, Enum.Material.SmoothPlastic, model)
+		makePart(Vector3.new(0.22, 0.72, 0.36), CFrame.new(0, -0.36, -0.22), Color3.fromRGB(122, 106, 78), Enum.Material.Metal, model)
+		makePart(Vector3.new(0.20, 0.20, 1.26), CFrame.new(0, 0.18, -1.62), darkMetal, Enum.Material.Metal, model)
+		makePart(Vector3.new(0.22, 0.22, 0.72), CFrame.new(0, 0.46, -0.10), darkMetal, Enum.Material.Metal, model)
+		makePart(Vector3.new(0.18, 0.36, 0.22), CFrame.new(0, -0.16, -0.78) * CFrame.Angles(math.rad(-22), 0, 0), gripColor, Enum.Material.SmoothPlastic, model)
+		makePart(Vector3.new(0.26, 0.46, 0.96), CFrame.new(0, 0.08, 1.38), bodyColor, bodyMat, model)
+		makePart(Vector3.new(0.34, 0.08, 1.42), CFrame.new(0, 0.36, -0.06), accentColor, accentMat, model)
+	elseif weaponId == "NemesisGauss" then
+		-- Nemesis M99 twin-rail tungsten Gauss Cannon with 3 brass induction rings & heavy capacitor drum!
+		makePart(Vector3.new(0.40, 0.46, 1.85), CFrame.new(0, 0.14, 0.16), bodyColor, Enum.Material.DiamondPlate, model)
+		makePart(Vector3.new(0.16, 0.16, 2.38), CFrame.new(0, 0.30, -1.32), darkMetal, Enum.Material.Metal, model)
+		makePart(Vector3.new(0.16, 0.16, 2.38), CFrame.new(0, 0.00, -1.32), darkMetal, Enum.Material.Metal, model)
+		makePart(Vector3.new(0.38, 0.38, 0.16), CFrame.new(0, 0.15, -0.82), accentColor, Enum.Material.Metal, model)
+		makePart(Vector3.new(0.38, 0.38, 0.16), CFrame.new(0, 0.15, -1.42), accentColor, Enum.Material.Metal, model)
+		makePart(Vector3.new(0.38, 0.38, 0.16), CFrame.new(0, 0.15, -2.02), accentColor, Enum.Material.Metal, model)
+		makePart(Vector3.new(0.46, 0.42, 0.64), CFrame.new(0, -0.26, -0.08), Color3.fromRGB(48, 44, 38), Enum.Material.Metal, model)
+		makePart(Vector3.new(0.26, 0.56, 0.32), CFrame.new(0, -0.24, 0.68) * CFrame.Angles(math.rad(14), 0, 0), gripColor, Enum.Material.Metal, model)
+		makePart(Vector3.new(0.28, 0.48, 1.02), CFrame.new(0, 0.08, 1.48), bodyColor, Enum.Material.DiamondPlate, model)
+	elseif weaponId == "BarrettM82" then
+		-- M82A1 .50 BMG anti-materiel sniper: heavy box receiver, long fluted barrel, arrowhead muzzle brake, large scope & 10-rd .50 mag!
+		makePart(Vector3.new(0.32, 0.44, 2.38), CFrame.new(0, 0.14, 0.04), bodyColor, bodyMat, model)
+		makePart(Vector3.new(0.24, 0.56, 0.30), CFrame.new(0, -0.24, 0.56) * CFrame.Angles(math.rad(14), 0, 0), gripColor, Enum.Material.SmoothPlastic, model)
+		makePart(Vector3.new(0.24, 0.62, 0.54), CFrame.new(0, -0.32, -0.28), darkMetal, Enum.Material.Metal, model)
+		makePart(Vector3.new(0.18, 0.18, 1.88), CFrame.new(0, 0.18, -1.96), darkMetal, Enum.Material.Metal, model)
+		makePart(Vector3.new(0.46, 0.28, 0.42), CFrame.new(0, 0.18, -2.96), accentColor, Enum.Material.Metal, model)
+		makePart(Vector3.new(0.24, 0.24, 1.18), CFrame.new(0, 0.50, -0.22), darkMetal, Enum.Material.Metal, model)
+		makePart(Vector3.new(0.28, 0.48, 1.08), CFrame.new(0, 0.08, 1.54), bodyColor, bodyMat, model)
+		makePart(Vector3.new(0.34, 0.08, 1.65), CFrame.new(0, 0.36, -0.10), accentColor, accentMat, model)
+	elseif weaponId == "AegisValkyrie" then
+		-- M134 Vulcan Valkyrie 6-barrel titanium rotary autocannon with brass barrel clamps & heavy ammo drum!
+		makePart(Vector3.new(0.56, 0.54, 1.58), CFrame.new(0, 0.12, 0.18), bodyColor, Enum.Material.DiamondPlate, model)
+		makePart(Vector3.new(0.74, 0.72, 0.92), CFrame.new(0, -0.46, 0.04), Color3.fromRGB(48, 52, 46), Enum.Material.Metal, model)
+		makePart(Vector3.new(0.44, 0.44, 2.02), CFrame.new(0, 0.14, -1.46), darkMetal, Enum.Material.Metal, model)
+		makePart(Vector3.new(0.54, 0.54, 0.20), CFrame.new(0, 0.14, -1.02), accentColor, Enum.Material.Metal, model)
+		makePart(Vector3.new(0.54, 0.54, 0.20), CFrame.new(0, 0.14, -2.18), accentColor, Enum.Material.Metal, model)
+		makePart(Vector3.new(0.46, 0.16, 0.94), CFrame.new(0, 0.52, -0.18), darkMetal, Enum.Material.Metal, model)
 	else -- Rifle
 		makePart(Vector3.new(0.32, 0.42, 1.90), CFrame.new(0, 0.16, 0), bodyColor, bodyMat, model)
 		makePart(Vector3.new(0.24, 0.56, 0.30), CFrame.new(0, -0.24, 0.56) * CFrame.Angles(math.rad(14), 0, 0), gripColor, Enum.Material.SmoothPlastic, model)
@@ -17910,8 +18461,477 @@ return WeaponIconFactory
 </Properties>
 
 </Item>
+<Item class="ModuleScript" referent="RBX000963">
+<Properties>
+<string name="Name">TacticalUIKit</string>
+<ProtectedString name="Source"><![CDATA[--!strict
+-- TacticalUIKit.luau
+-- Realistic AAA Military Hardware UI Kit (100% native Roblox UI, zero neon-slop styling).
+-- Builds machined anodized steel plates, recessed 3D bevel borders, corner hex-rivets,
+-- stamped MIL-STD serial stencils, segmented recessed progress gauges, and physical push-switches.
+
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local GameConfig = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("GameConfig"))
+
+local TacticalUIKit = {}
+
+export type UITheme = {
+	Id: string,
+	Name: string,
+	Rarity: string,
+	Surface: Color3,
+	SurfaceDark: Color3,
+	Border: Color3,
+	Accent: Color3,
+	TextPrimary: Color3,
+}
+
+export type ChassisOptions = {
+	Rivets: boolean?,
+	Diode: boolean?,
+	EtchLines: boolean?,
+	Stencil: string?,
+	AccentTrim: boolean?,
+	CornerRadius: number?,
+}
+
+export type ChassisHandle = {
+	Panel: GuiObject,
+	Stroke: UIStroke?,
+	TopAccent: Frame?,
+	DiodeCore: Frame?,
+	StencilLabel: TextLabel?,
+	Rivets: { Frame },
+	InnerStroke: UIStroke?,
+	ApplyTheme: (self: ChassisHandle, theme: UITheme) -> (),
+}
+
+local DEFAULT_THEME: UITheme = {
+	Id = "TacticalCharcoal",
+	Name = "Milled Gunmetal Steel",
+	Rarity = "Common",
+	Surface = Color3.fromRGB(26, 29, 33),
+	SurfaceDark = Color3.fromRGB(18, 20, 23),
+	Border = Color3.fromRGB(84, 91, 100),
+	Accent = Color3.fromRGB(204, 168, 92),
+	TextPrimary = Color3.fromRGB(232, 236, 240),
+}
+
+function TacticalUIKit.GetTheme(themeId: string?): UITheme
+	if typeof(themeId) == "string" and themeId ~= "" then
+		for _, t in ipairs(GameConfig.UIThemes or {}) do
+			if t.Id == themeId then
+				return t
+			end
+		end
+	end
+	if GameConfig.UIThemes and GameConfig.UIThemes[1] then
+		return GameConfig.UIThemes[1]
+	end
+	return DEFAULT_THEME
+end
+
+local function lerpColor(a: Color3, b: Color3, t: number): Color3
+	return a:Lerp(b, math.clamp(t, 0, 1))
+end
+
+-- Ensures brushed directional metallic sheen on any panel (never flat solid color!)
+function TacticalUIKit.ApplyBrushedMetal(inst: GuiObject, strength: number?)
+	local existing = inst:FindFirstChild("TacticalMetalGrad")
+	if existing and existing:IsA("UIGradient") then
+		existing:Destroy()
+	end
+	local s = strength or 1.0
+	local hi = Color3.fromRGB(255, 255, 255)
+	local mid = Color3.fromRGB(math.floor(236 - 10 * s), math.floor(239 - 10 * s), math.floor(243 - 10 * s))
+	local lo = Color3.fromRGB(math.floor(194 - 16 * s), math.floor(198 - 16 * s), math.floor(204 - 16 * s))
+
+	local grad = Instance.new("UIGradient")
+	grad.Name = "TacticalMetalGrad"
+	grad.Rotation = 90
+	grad.Color = ColorSequence.new({
+		ColorSequenceKeypoint.new(0.0, hi),
+		ColorSequenceKeypoint.new(0.42, mid),
+		ColorSequenceKeypoint.new(1.0, lo),
+	})
+	grad.Parent = inst
+end
+
+-- Adds machined 3D anodized steel chassis with recessed bevel, corner hex-rivets,
+-- etched panel seam, muted metallic accent inlay, and optional MIL-STD stencil + diode.
+function TacticalUIKit.ApplyChassis(panel: GuiObject, opts: ChassisOptions?): ChassisHandle
+	local cfg: ChassisOptions = opts or {}
+	local radius = cfg.CornerRadius or 5
+	local baseZ = math.max(1, panel.ZIndex)
+
+	-- Clean any legacy neon brackets or old accents
+	for _, oldName in ipairs({ "HardwareTopAccent", "TelemetryLED", "TacticalInnerBevel", "TacticalTopCatchlight", "TacticalStencil" }) do
+		local old = panel:FindFirstChild(oldName)
+		if old then old:Destroy() end
+	end
+	for i = 1, 4 do
+		local oh = panel:FindFirstChild("TacBracketH_" .. tostring(i))
+		if oh then oh:Destroy() end
+		local ov = panel:FindFirstChild("TacBracketV_" .. tostring(i))
+		if ov then ov:Destroy() end
+		local orv = panel:FindFirstChild("TacticalRivet_" .. tostring(i))
+		if orv then orv:Destroy() end
+	end
+
+	-- 1. Directional brushed gunmetal gradient
+	TacticalUIKit.ApplyBrushedMetal(panel, 1.0)
+
+	-- 2. Primary machined outer border
+	local outerStroke = panel:FindFirstChildOfClass("UIStroke")
+	if not outerStroke then
+		outerStroke = Instance.new("UIStroke")
+		outerStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+		outerStroke.Parent = panel
+	end
+	outerStroke.Thickness = 1.2
+	outerStroke.Transparency = 0.14
+
+	-- 3. Recessed 3D Inner Bevel (top highlight fading into bottom milled shadow!)
+	local innerBevel = Instance.new("Frame")
+	innerBevel.Name = "TacticalInnerBevel"
+	innerBevel.Position = UDim2.fromOffset(1, 1)
+	innerBevel.Size = UDim2.new(1, -2, 1, -2)
+	innerBevel.BackgroundTransparency = 1
+	innerBevel.BorderSizePixel = 0
+	innerBevel.ZIndex = baseZ + 2
+	innerBevel.Parent = panel
+	local ibCorner = Instance.new("UICorner")
+	ibCorner.CornerRadius = UDim.new(0, math.max(2, radius - 1))
+	ibCorner.Parent = innerBevel
+
+	local innerStroke = Instance.new("UIStroke")
+	innerStroke.Name = "BevelStroke"
+	innerStroke.Color = Color3.fromRGB(220, 226, 234)
+	innerStroke.Thickness = 1
+	innerStroke.Transparency = 0.78
+	innerStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	innerStroke.Parent = innerBevel
+
+	local bevelGrad = Instance.new("UIGradient")
+	bevelGrad.Rotation = 90
+	bevelGrad.Color = ColorSequence.new({
+		ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 255, 255)),
+		ColorSequenceKeypoint.new(0.45, Color3.fromRGB(110, 116, 124)),
+		ColorSequenceKeypoint.new(1, Color3.fromRGB(14, 16, 20)),
+	})
+	bevelGrad.Parent = innerStroke
+
+	-- 4. Subtle top edge catchlight (physical aluminum edge reflection)
+	local catchlight = Instance.new("Frame")
+	catchlight.Name = "TacticalTopCatchlight"
+	catchlight.Position = UDim2.new(0, 6, 0, 0)
+	catchlight.Size = UDim2.new(1, -12, 0, 1)
+	catchlight.BackgroundColor3 = Color3.fromRGB(238, 242, 248)
+	catchlight.BackgroundTransparency = 0.80
+	catchlight.BorderSizePixel = 0
+	catchlight.ZIndex = baseZ + 3
+	catchlight.Parent = panel
+
+	-- 5. Muted metallic top inlay trim (replaces bright neon strip with subtle matte anodized band!)
+	local topAccent: Frame? = nil
+	if cfg.AccentTrim ~= false then
+		local bar = Instance.new("Frame")
+		bar.Name = "HardwareTopAccent"
+		bar.Position = UDim2.new(0, 12, 0, 1)
+		bar.Size = UDim2.new(1, -24, 0, 2)
+		bar.BackgroundColor3 = DEFAULT_THEME.Accent
+		bar.BackgroundTransparency = 0.30
+		bar.BorderSizePixel = 0
+		bar.ZIndex = baseZ + 4
+		bar.Parent = panel
+		local barGrad = Instance.new("UIGradient")
+		barGrad.Transparency = NumberSequence.new({
+			NumberSequenceKeypoint.new(0, 0.85),
+			NumberSequenceKeypoint.new(0.18, 0.10),
+			NumberSequenceKeypoint.new(0.82, 0.10),
+			NumberSequenceKeypoint.new(1, 0.85),
+		})
+		barGrad.Parent = bar
+		topAccent = bar
+	end
+
+	-- 6. Machined 4-Corner Hex-Screws / Steel Rivets (tactile military hardware, NOT neon brackets!)
+	local rivets: { Frame } = {}
+	if cfg.Rivets then
+		local corners = {
+			{ ax = 0, ay = 0, x = 0, ox = 4, y = 0, oy = 4 },
+			{ ax = 1, ay = 0, x = 1, ox = -4, y = 0, oy = 4 },
+			{ ax = 0, ay = 1, x = 0, ox = 4, y = 1, oy = -4 },
+			{ ax = 1, ay = 1, x = 1, ox = -4, y = 1, oy = -4 },
+		}
+		for idx, c in ipairs(corners) do
+			local sock = Instance.new("Frame")
+			sock.Name = "TacticalRivet_" .. tostring(idx)
+			sock.AnchorPoint = Vector2.new(c.ax, c.ay)
+			sock.Position = UDim2.new(c.x, c.ox, c.y, c.oy)
+			sock.Size = UDim2.fromOffset(4, 4)
+			sock.BackgroundColor3 = Color3.fromRGB(14, 16, 19)
+			sock.BackgroundTransparency = 0.15
+			sock.BorderSizePixel = 0
+			sock.ZIndex = baseZ + 6
+			sock.Parent = panel
+			local sc = Instance.new("UICorner")
+			sc.CornerRadius = UDim.new(1, 0)
+			sc.Parent = sock
+
+			local head = Instance.new("Frame")
+			head.Name = "RivetHead"
+			head.AnchorPoint = Vector2.new(0.5, 0.5)
+			head.Position = UDim2.fromScale(0.5, 0.5)
+			head.Size = UDim2.fromOffset(2, 2)
+			head.BackgroundColor3 = Color3.fromRGB(118, 126, 136)
+			head.BackgroundTransparency = 0.25
+			head.BorderSizePixel = 0
+			head.ZIndex = baseZ + 7
+			head.Parent = sock
+			local hc = Instance.new("UICorner")
+			hc.CornerRadius = UDim.new(1, 0)
+			hc.Parent = head
+
+			table.insert(rivets, head)
+		end
+	end
+
+	-- 7. Subtle Etched Steel Seam Hairlines (micro hardware paneling)
+	if cfg.EtchLines then
+		for idx, yScale in ipairs({ 0.34, 0.68 }) do
+			local seam = Instance.new("Frame")
+			seam.Name = "PlateSeam_" .. tostring(idx)
+			seam.Position = UDim2.new(0, 8, yScale, 0)
+			seam.Size = UDim2.new(1, -16, 0, 1)
+			seam.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+			seam.BackgroundTransparency = 0.93
+			seam.BorderSizePixel = 0
+			seam.ZIndex = baseZ + 1
+			seam.Parent = panel
+		end
+	end
+
+	-- 8. Recessed Physical Status Diode (muted realistic hardware LED inside dark bezel)
+	local diodeCore: Frame? = nil
+	if cfg.Diode then
+		local housing = Instance.new("Frame")
+		housing.Name = "TelemetryLED"
+		housing.AnchorPoint = Vector2.new(1, 0)
+		housing.Position = UDim2.new(1, -12, 0, 5)
+		housing.Size = UDim2.fromOffset(7, 7)
+		housing.BackgroundColor3 = Color3.fromRGB(12, 14, 16)
+		housing.BorderSizePixel = 0
+		housing.ZIndex = baseZ + 7
+		housing.Parent = panel
+		local hCor = Instance.new("UICorner")
+		hCor.CornerRadius = UDim.new(1, 0)
+		hCor.Parent = housing
+		local hStr = Instance.new("UIStroke")
+		hStr.Color = Color3.fromRGB(82, 88, 96)
+		hStr.Thickness = 1
+		hStr.Transparency = 0.45
+		hStr.Parent = housing
+
+		local core = Instance.new("Frame")
+		core.Name = "DiodeCore"
+		core.AnchorPoint = Vector2.new(0.5, 0.5)
+		core.Position = UDim2.fromScale(0.5, 0.5)
+		core.Size = UDim2.fromOffset(3, 3)
+		core.BackgroundColor3 = DEFAULT_THEME.Accent
+		core.BackgroundTransparency = 0.15
+		core.BorderSizePixel = 0
+		core.ZIndex = baseZ + 8
+		core.Parent = housing
+		local cCor = Instance.new("UICorner")
+		cCor.CornerRadius = UDim.new(1, 0)
+		cCor.Parent = core
+		diodeCore = core
+	end
+
+	-- 9. Optional Stamped Military Serial Code (e.g. "MIL-STD-810G // TAC-CMD")
+	local stencilLbl: TextLabel? = nil
+	if cfg.Stencil and cfg.Stencil ~= "" then
+		local lbl = Instance.new("TextLabel")
+		lbl.Name = "TacticalStencil"
+		lbl.AnchorPoint = Vector2.new(1, 1)
+		lbl.Position = UDim2.new(1, -10, 1, -2)
+		lbl.Size = UDim2.fromOffset(140, 10)
+		lbl.BackgroundTransparency = 1
+		lbl.Font = Enum.Font.Code
+		lbl.Text = cfg.Stencil
+		lbl.TextColor3 = Color3.fromRGB(156, 164, 174)
+		lbl.TextTransparency = 0.48
+		lbl.TextSize = 8
+		lbl.TextXAlignment = Enum.TextXAlignment.Right
+		lbl.ZIndex = baseZ + 6
+		lbl.Parent = panel
+		stencilLbl = lbl
+	end
+
+	local handle: ChassisHandle
+	handle = {
+		Panel = panel,
+		Stroke = outerStroke,
+		TopAccent = topAccent,
+		DiodeCore = diodeCore,
+		StencilLabel = stencilLbl,
+		Rivets = rivets,
+		InnerStroke = innerStroke,
+		ApplyTheme = function(self: ChassisHandle, theme: UITheme)
+			if self.Panel and self.Panel.Parent then
+				self.Panel.BackgroundColor3 = theme.Surface
+			end
+			if self.Stroke and self.Stroke.Parent then
+				self.Stroke.Color = theme.Border
+			end
+			if self.TopAccent and self.TopAccent.Parent then
+				self.TopAccent.BackgroundColor3 = theme.Accent
+			end
+			if self.DiodeCore and self.DiodeCore.Parent then
+				self.DiodeCore.BackgroundColor3 = theme.Accent
+			end
+			if self.StencilLabel and self.StencilLabel.Parent then
+				self.StencilLabel.TextColor3 = lerpColor(theme.TextPrimary, theme.Border, 0.55)
+			end
+			local rivetCol = lerpColor(theme.Border, Color3.fromRGB(190, 196, 204), 0.35)
+			for _, r in ipairs(self.Rivets) do
+				if r.Parent then
+					r.BackgroundColor3 = rivetCol
+				end
+			end
+		end,
+	}
+
+	return handle
+end
+
+-- Turns any flat progress bar into a recessed milled military gauge with segment tick-marks!
+function TacticalUIKit.ApplyRecessedBar(barBg: GuiObject, barFill: GuiObject?, tickCount: number?)
+	local baseZ = math.max(1, barBg.ZIndex)
+	local s = barBg:FindFirstChildOfClass("UIStroke")
+	if not s then
+		s = Instance.new("UIStroke")
+		s.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+		s.Parent = barBg
+	end
+	s.Color = Color3.fromRGB(10, 12, 14)
+	s.Thickness = 1.2
+	s.Transparency = 0.25
+
+	-- Recessed top inner shadow inside gauge trough
+	if not barBg:FindFirstChild("RecessedTopShadow") then
+		local sh = Instance.new("Frame")
+		sh.Name = "RecessedTopShadow"
+		sh.Position = UDim2.new(0, 0, 0, 0)
+		sh.Size = UDim2.new(1, 0, 0, 2)
+		sh.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+		sh.BackgroundTransparency = 0.65
+		sh.BorderSizePixel = 0
+		sh.ZIndex = baseZ + 3
+		sh.Parent = barBg
+	end
+
+	-- Subtle metallic vertical sheen on fill bar
+	if barFill and not barFill:FindFirstChild("GaugeFillGrad") then
+		local fg = Instance.new("UIGradient")
+		fg.Name = "GaugeFillGrad"
+		fg.Rotation = 90
+		fg.Color = ColorSequence.new({
+			ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 255, 255)),
+			ColorSequenceKeypoint.new(0.45, Color3.fromRGB(224, 228, 232)),
+			ColorSequenceKeypoint.new(1, Color3.fromRGB(168, 174, 180)),
+		})
+		fg.Parent = barFill
+	end
+
+	-- Milled segment divider ticks (e.g., 3 ticks -> 25% / 50% / 75% markings)
+	local ticks = tickCount or 3
+	if ticks > 0 then
+		for i = 1, ticks do
+			local tickName = "GaugeTick_" .. tostring(i)
+			if not barBg:FindFirstChild(tickName) then
+				local tk = Instance.new("Frame")
+				tk.Name = tickName
+				tk.AnchorPoint = Vector2.new(0.5, 0)
+				tk.Position = UDim2.fromScale(i / (ticks + 1), 0)
+				tk.Size = UDim2.new(0, 1, 1, 0)
+				tk.BackgroundColor3 = Color3.fromRGB(10, 12, 15)
+				tk.BackgroundTransparency = 0.52
+				tk.BorderSizePixel = 0
+				tk.ZIndex = baseZ + 4
+				tk.Parent = barBg
+			end
+		end
+	end
+end
+
+-- Turns a flat Roblox TextButton into a physical machined military push-switch!
+function TacticalUIKit.ApplyTacticalButton(btn: GuiObject, borderCol: Color3?)
+	local baseZ = math.max(1, btn.ZIndex)
+	TacticalUIKit.ApplyBrushedMetal(btn, 0.85)
+
+	local stroke = btn:FindFirstChildOfClass("UIStroke")
+	if not stroke then
+		stroke = Instance.new("UIStroke")
+		stroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+		stroke.Parent = btn
+	end
+	stroke.Color = borderCol or Color3.fromRGB(92, 100, 110)
+	stroke.Thickness = 1
+	stroke.Transparency = 0.25
+
+	if not btn:FindFirstChild("BtnTopRim") then
+		local topRim = Instance.new("Frame")
+		topRim.Name = "BtnTopRim"
+		topRim.Position = UDim2.new(0, 3, 0, 0)
+		topRim.Size = UDim2.new(1, -6, 0, 1)
+		topRim.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+		topRim.BackgroundTransparency = 0.78
+		topRim.BorderSizePixel = 0
+		topRim.ZIndex = baseZ + 2
+		topRim.Parent = btn
+	end
+
+	if not btn:FindFirstChild("BtnBottomLip") then
+		local botLip = Instance.new("Frame")
+		botLip.Name = "BtnBottomLip"
+		botLip.AnchorPoint = Vector2.new(0, 1)
+		botLip.Position = UDim2.new(0, 2, 1, 0)
+		botLip.Size = UDim2.new(1, -4, 0, 2)
+		botLip.BackgroundColor3 = Color3.fromRGB(8, 10, 12)
+		botLip.BackgroundTransparency = 0.45
+		botLip.BorderSizePixel = 0
+		botLip.ZIndex = baseZ + 2
+		botLip.Parent = btn
+	end
+end
+
+-- Tactile beveled plate finish for inventory/shop/draft item cards
+function TacticalUIKit.ApplyCardPlate(card: GuiObject, accentCol: Color3?)
+	local baseZ = math.max(1, card.ZIndex)
+	TacticalUIKit.ApplyBrushedMetal(card, 0.75)
+
+	if not card:FindFirstChild("CardTopBevel") then
+		local top = Instance.new("Frame")
+		top.Name = "CardTopBevel"
+		top.Position = UDim2.new(0, 5, 0, 0)
+		top.Size = UDim2.new(1, -10, 0, 1)
+		top.BackgroundColor3 = accentCol and lerpColor(accentCol, Color3.fromRGB(220, 224, 230), 0.55) or Color3.fromRGB(210, 216, 224)
+		top.BackgroundTransparency = 0.72
+		top.BorderSizePixel = 0
+		top.ZIndex = baseZ + 2
+		top.Parent = card
+	end
+end
+
+return TacticalUIKit
+]]></ProtectedString>
+</Properties>
+
 </Item>
-<Item class="Folder" referent="RBX000964">
+</Item>
+<Item class="Folder" referent="RBX000965">
 <Properties>
 <string name="Name">Remotes</string>
 </Properties>
@@ -18151,11 +19171,11 @@ return WeaponIconFactory
 </Item>
 </Item>
 </Item>
-<Item class="ServerScriptService" referent="RBX000983">
+<Item class="ServerScriptService" referent="RBX000984">
 <Properties>
 <string name="Name">ServerScriptService</string>
 </Properties>
-<Item class="ModuleScript" referent="RBX000966">
+<Item class="ModuleScript" referent="RBX000967">
 <Properties>
 <string name="Name">AchievementService</string>
 <ProtectedString name="Source"><![CDATA[--!strict
@@ -18342,7 +19362,7 @@ return AchievementService
 </Properties>
 
 </Item>
-<Item class="ModuleScript" referent="RBX000967">
+<Item class="ModuleScript" referent="RBX000968">
 <Properties>
 <string name="Name">BaseEvolutionService</string>
 <ProtectedString name="Source"><![CDATA[--!strict
@@ -19265,7 +20285,7 @@ return BaseEvolutionService
 </Properties>
 
 </Item>
-<Item class="ModuleScript" referent="RBX000968">
+<Item class="ModuleScript" referent="RBX000969">
 <Properties>
 <string name="Name">BaseExpansionService</string>
 <ProtectedString name="Source"><![CDATA[--!strict
@@ -20527,7 +21547,7 @@ return BaseExpansionService
 </Properties>
 
 </Item>
-<Item class="ModuleScript" referent="RBX000969">
+<Item class="ModuleScript" referent="RBX000970">
 <Properties>
 <string name="Name">BlackMarketService</string>
 <ProtectedString name="Source"><![CDATA[--!strict
@@ -21367,7 +22387,7 @@ return BlackMarketService
 </Properties>
 
 </Item>
-<Item class="ModuleScript" referent="RBX000970">
+<Item class="ModuleScript" referent="RBX000971">
 <Properties>
 <string name="Name">CosmeticService</string>
 <ProtectedString name="Source"><![CDATA[--!strict
@@ -21592,7 +22612,7 @@ return CosmeticService
 </Properties>
 
 </Item>
-<Item class="ModuleScript" referent="RBX000971">
+<Item class="ModuleScript" referent="RBX000972">
 <Properties>
 <string name="Name">DataService</string>
 <ProtectedString name="Source"><![CDATA[--!strict
@@ -21818,7 +22838,7 @@ return DataService
 </Properties>
 
 </Item>
-<Item class="ModuleScript" referent="RBX000972">
+<Item class="ModuleScript" referent="RBX000973">
 <Properties>
 <string name="Name">DefenseUpgradeService</string>
 <ProtectedString name="Source"><![CDATA[--!strict
@@ -21853,6 +22873,7 @@ export type DefenseCallbacks = {
 	NotifyFeed: (text: string, color: Color3?) -> (),
 	OnBaseUnderAttack: ((zone: string, hp: number, maxHp: number, breached: boolean) -> ())?,
 	OnBarricadeUpgraded: ((newLevel: number) -> ())?,
+	OnTurretUpgraded: ((newLevel: number) -> ())?,
 }
 
 type SideName = "North" | "South" | "East" | "West"
@@ -25690,6 +26711,9 @@ local function handleDefenseAction(player: Player, targetType: any, targetId: an
 			string.format("%s upgraded Sentry Turret to Lv.%d (%s — %d DMG)!", player.Name, newLv, tier.Name, tier.Damage),
 			tier.AccentColor
 		)
+		if callbacks.OnTurretUpgraded then
+			callbacks.OnTurretUpgraded(newLv)
+		end
 		broadcastDefenseState()
 		return finish(true, string.format("Sentry Turret upgraded to Lv.%d (%s)!", newLv, tier.Name))
 
@@ -25896,7 +26920,7 @@ return DefenseUpgradeService
 </Properties>
 
 </Item>
-<Item class="ModuleScript" referent="RBX000973">
+<Item class="ModuleScript" referent="RBX000974">
 <Properties>
 <string name="Name">ExplorationService</string>
 <ProtectedString name="Source"><![CDATA[--!strict
@@ -26367,7 +27391,7 @@ return ExplorationService
 </Properties>
 
 </Item>
-<Item class="ModuleScript" referent="RBX000974">
+<Item class="ModuleScript" referent="RBX000975">
 <Properties>
 <string name="Name">LootService</string>
 <ProtectedString name="Source"><![CDATA[--!strict
@@ -27028,7 +28052,7 @@ return LootService
 </Properties>
 
 </Item>
-<Item class="ModuleScript" referent="RBX000975">
+<Item class="ModuleScript" referent="RBX000976">
 <Properties>
 <string name="Name">MilestoneService</string>
 <ProtectedString name="Source"><![CDATA[--!strict
@@ -27141,7 +28165,7 @@ return MilestoneService
 </Properties>
 
 </Item>
-<Item class="ModuleScript" referent="RBX000976">
+<Item class="ModuleScript" referent="RBX000977">
 <Properties>
 <string name="Name">PowerupService</string>
 <ProtectedString name="Source"><![CDATA[--!strict
@@ -27194,6 +28218,10 @@ export type PlayerPerkBonuses = {
 	DamageMult: number,
 	CritChance: number,
 	HeadshotBonus: number,
+	HealthRegenPerSec: number,
+	HealMult: number,
+	MagMult: number,
+	AmmoCapMult: number,
 }
 
 local powerupRemote: RemoteEvent? = nil
@@ -27359,6 +28387,10 @@ function PowerupService.GetPlayerPerkBonuses(player: Player): PlayerPerkBonuses
 		DamageMult = 1.0,
 		CritChance = 0.0,
 		HeadshotBonus = 0.0,
+		HealthRegenPerSec = 0.0,
+		HealMult = 1.0,
+		MagMult = 1.0,
+		AmmoCapMult = 1.0,
 	}
 	if not owned then return b end
 	if owned.VitalityCore then b.MaxHPBonus += 60 end
@@ -27375,6 +28407,14 @@ function PowerupService.GetPlayerPerkBonuses(player: Player): PlayerPerkBonuses
 	if owned.DeadshotOptics then
 		b.CritChance += 0.18
 		b.HeadshotBonus += 0.25
+	end
+	if owned.TraumaKit then
+		b.HealthRegenPerSec += 3.5
+		b.HealMult *= 1.30
+	end
+	if owned.MunitionsPack then
+		b.MagMult *= 1.20
+		b.AmmoCapMult *= 1.40
 	end
 	return b
 end
@@ -27701,10 +28741,19 @@ local function startUpdateLoop()
 			end
 		end
 
-		-- Broadcast live buff countdown ticks once per second while any timed buff is active
+		-- Broadcast live buff countdown ticks & apply Bio-Med Stabilizer passive HP regen once per second
 		syncAccum += dt
 		if syncAccum >= 1.0 then
 			syncAccum = 0
+			for p, owned in pairs(playerPerks) do
+				if owned and owned.TraumaKit and p.Parent == Players and (not callbacks or not callbacks.IsPlayerDowned(p)) then
+					local char = p.Character
+					local hum = char and char:FindFirstChildOfClass("Humanoid")
+					if hum and hum.Health > 0 and hum.Health < hum.MaxHealth then
+						hum.Health = math.min(hum.MaxHealth, hum.Health + 3.5)
+					end
+				end
+			end
 			local hadAny = false
 			for id, endsAt in pairs(activeBuffEnds) do
 				hadAny = true
@@ -27751,7 +28800,7 @@ return PowerupService
 </Properties>
 
 </Item>
-<Item class="ModuleScript" referent="RBX000977">
+<Item class="ModuleScript" referent="RBX000978">
 <Properties>
 <string name="Name">TurretService</string>
 <ProtectedString name="Source"><![CDATA[--!strict
@@ -27980,7 +29029,7 @@ local function rebuildTurretVisuals(turret: ActiveTurret, animate: boolean)
 		turret.HeadModel.PrimaryPart = headCore
 		turret.MuzzleOffset = CFrame.new(0, 0, -3.9)
 
-	else
+	elseif level == 5 then
 		-- LV.5: Crimson-Gold Hyper-Laser Citadel Turret (QUAD plasma cannons + obsidian-gold armor + crimson reactor fins + crown!)
 		makeAnchoredPart("BasePlinthL5", Vector3.new(3.55, 0.95, 3.55), tier.BodyColor, Enum.Material.DiamondPlate, CFrame.new(baseTop + Vector3.new(0, 0.475, 0)), turret.BaseModel)
 		makeAnchoredPart("BaseGoldTrimL5", Vector3.new(3.65, 0.28, 3.65), tier.AccentColor, Enum.Material.Metal, CFrame.new(baseTop + Vector3.new(0, 0.96, 0)), turret.BaseModel)
@@ -28017,6 +29066,43 @@ local function rebuildTurretVisuals(turret: ActiveTurret, animate: boolean)
 		light.Parent = sensor
 		turret.HeadModel.PrimaryPart = headCore
 		turret.MuzzleOffset = CFrame.new(0, 0, -4.25)
+
+	else
+		-- LV.6: Aegis Phalanx CIWS Autocannon (authentic naval haze-grey armored steel + brushed titanium radome + 6-barrel Vulcan cluster!)
+		makeAnchoredPart("PhalanxPlinthL6", Vector3.new(3.75, 1.05, 3.75), Color3.fromRGB(54, 60, 68), Enum.Material.DiamondPlate, CFrame.new(baseTop + Vector3.new(0, 0.525, 0)), turret.BaseModel)
+		makeAnchoredPart("PhalanxBrassRingL6", Vector3.new(3.82, 0.26, 3.82), tier.AccentColor, Enum.Material.Metal, CFrame.new(baseTop + Vector3.new(0, 1.06, 0)), turret.BaseModel)
+		makeAnchoredPart("PhalanxCollarL6", Vector3.new(2.35, 0.86, 2.35), tier.BodyColor, Enum.Material.Metal, CFrame.new(baseTop + Vector3.new(0, 2.82, 0)), turret.BaseModel)
+
+		local headCore = makeAnchoredPart("HeadCore", Vector3.new(2.60, 1.72, 3.05), tier.BodyColor, Enum.Material.DiamondPlate, originCF, turret.HeadModel)
+		-- Iconic Phalanx cylindrical tracking radome dome on top
+		local radomeBase = makeAnchoredPart("PhalanxRadomeBase", Vector3.new(1.68, 1.42, 1.68), Color3.fromRGB(168, 174, 180), Enum.Material.SmoothPlastic, originCF * CFrame.new(0, 1.52, 0.25), turret.HeadModel)
+		local radomeCap = makeAnchoredPart("PhalanxRadomeCap", Vector3.new(1.68, 1.24, 1.68), Color3.fromRGB(178, 184, 190), Enum.Material.SmoothPlastic, originCF * CFrame.new(0, 2.24, 0.25), turret.HeadModel)
+		radomeCap.Shape = Enum.PartType.Ball
+		makeAnchoredPart("RadomeBand", Vector3.new(1.76, 0.22, 1.76), tier.AccentColor, Enum.Material.Metal, originCF * CFrame.new(0, 1.12, 0.25), turret.HeadModel)
+		-- Dual armored ammo feed boxes on flanks
+		for _, sx in ipairs({ -1.64, 1.64 }) do
+			makeAnchoredPart("CIWSFeedBox_" .. tostring(sx), Vector3.new(0.68, 1.38, 2.20), Color3.fromRGB(52, 58, 66), Enum.Material.DiamondPlate, originCF * CFrame.new(sx, -0.05, 0.15), turret.HeadModel)
+			makeAnchoredPart("CIWSBrassTrim_" .. tostring(sx), Vector3.new(0.74, 0.22, 2.05), tier.AccentColor, Enum.Material.Metal, originCF * CFrame.new(sx, 0.42, 0.15), turret.HeadModel)
+		end
+		-- 6-barrel circular M61 Vulcan rotary cluster + twin brushed brass clamps
+		for i = 0, 5 do
+			local ang = math.rad(i * 60)
+			local bx = math.cos(ang) * 0.42
+			local by = math.sin(ang) * 0.42
+			makeAnchoredPart("CIWSBarrel_" .. tostring(i + 1), Vector3.new(0.24, 0.24, 3.85), Color3.fromRGB(32, 36, 40), Enum.Material.Metal, originCF * CFrame.new(bx, by, -2.85), turret.HeadModel)
+		end
+		for idx, zOff in ipairs({ -2.25, -4.15 }) do
+			makeAnchoredPart("CIWSClamp_" .. tostring(idx), Vector3.new(1.18, 1.18, 0.28), tier.AccentColor, Enum.Material.Metal, originCF * CFrame.new(0, 0, zOff), turret.HeadModel)
+		end
+		local sensor = makeAnchoredPart("Sensor", Vector3.new(1.42, 0.34, 0.26), tier.VisorColor, Enum.Material.Neon, originCF * CFrame.new(0, 0.64, -1.58), turret.HeadModel)
+		local light = Instance.new("PointLight")
+		light.Color = tier.VisorColor
+		light.Brightness = 1.9
+		light.Range = 24
+		light.Parent = sensor
+		turret.HeadModel.PrimaryPart = headCore
+		turret.MuzzleOffset = CFrame.new(0, 0, -4.85)
+		local _ = radomeBase
 	end
 
 	turret.Model.PrimaryPart = turret.HeadModel.PrimaryPart
@@ -28374,7 +29460,7 @@ return TurretService
 </Properties>
 
 </Item>
-<Item class="ModuleScript" referent="RBX000978">
+<Item class="ModuleScript" referent="RBX000979">
 <Properties>
 <string name="Name">UpgradeChoiceService</string>
 <ProtectedString name="Source"><![CDATA[--!strict
@@ -28987,7 +30073,7 @@ return UpgradeChoiceService
 </Properties>
 
 </Item>
-<Item class="ModuleScript" referent="RBX000979">
+<Item class="ModuleScript" referent="RBX000980">
 <Properties>
 <string name="Name">WeaponService</string>
 <ProtectedString name="Source"><![CDATA[--!strict
@@ -29065,13 +30151,15 @@ end
 
 local function getEffectiveMagSize(player: Player, cfg: any): number
 	local mods = getPlayerMods(player)
-	local mult = (mods and mods.MagMult) or 1.0
+	local perks = getPerkBonuses(player)
+	local mult = ((mods and mods.MagMult) or 1.0) * ((perks and perks.MagMult) or 1.0)
 	return math.max(1, math.floor(cfg.MagSize * mult + 0.5))
 end
 
 local function getEffectiveMaxReserve(player: Player, cfg: any): number
 	local mods = getPlayerMods(player)
-	local mult = (mods and mods.AmmoCapMult) or 1.0
+	local perks = getPerkBonuses(player)
+	local mult = ((mods and mods.AmmoCapMult) or 1.0) * ((perks and perks.AmmoCapMult) or 1.0)
 	local baseRes = cfg.MaxReserve or (cfg.MagSize * 6)
 	return math.max(cfg.MagSize, math.floor(baseRes * mult + 0.5))
 end
@@ -29527,6 +30615,30 @@ function WeaponService.AttachWeaponModel(player: Player)
 		barrelSize = Vector3.new(0.18, 0.18, 2.15)
 		barrelOffset = CFrame.new(0, 0.06, -1.92)
 		accentSize = Vector3.new(0.38, 0.12, 1.72)
+	elseif weaponId == "ScarHeavy" then
+		bodySize = Vector3.new(0.32, 0.42, 2.04)
+		bodyOffset = CFrame.new(0, 0.36, -0.46)
+		barrelSize = Vector3.new(0.18, 0.18, 1.30)
+		barrelOffset = CFrame.new(0, 0.05, -1.60)
+		accentSize = Vector3.new(0.34, 0.09, 1.42)
+	elseif weaponId == "NemesisGauss" then
+		bodySize = Vector3.new(0.40, 0.46, 1.88)
+		bodyOffset = CFrame.new(0, 0.38, -0.44)
+		barrelSize = Vector3.new(0.20, 0.24, 2.35)
+		barrelOffset = CFrame.new(0, 0.06, -1.98)
+		accentSize = Vector3.new(0.42, 0.10, 1.72)
+	elseif weaponId == "BarrettM82" then
+		bodySize = Vector3.new(0.32, 0.44, 2.36)
+		bodyOffset = CFrame.new(0, 0.36, -0.52)
+		barrelSize = Vector3.new(0.18, 0.18, 1.92)
+		barrelOffset = CFrame.new(0, 0.06, -2.08)
+		accentSize = Vector3.new(0.34, 0.08, 1.65)
+	elseif weaponId == "AegisValkyrie" then
+		bodySize = Vector3.new(0.56, 0.54, 1.60)
+		bodyOffset = CFrame.new(0, 0.32, -0.36)
+		barrelSize = Vector3.new(0.40, 0.40, 2.02)
+		barrelOffset = CFrame.new(0, 0.02, -1.68)
+		accentSize = Vector3.new(0.58, 0.10, 1.35)
 	end
 
 	-- Apply player's equipped 3D Weapon Skin finish cleanly to Body, Accent & Sight!
@@ -29724,6 +30836,61 @@ function WeaponService.AttachWeaponModel(player: Player)
 		weldParts(body, tip, CFrame.new(0, 0.06, -2.68))
 		local stock = makeGunPart("SolarStock", Vector3.new(0.28, 0.44, 0.96), effBodyCol, Enum.Material.DiamondPlate, gunModel)
 		weldParts(body, stock, CFrame.new(0, -0.05, bodySize.Z * 0.5 + 0.44))
+	elseif weaponId == "ScarHeavy" then
+		local mag = makeGunPart("ScarMag", Vector3.new(0.22, 0.72, 0.36), Color3.fromRGB(118, 102, 76), Enum.Material.Metal, gunModel)
+		weldParts(body, mag, CFrame.new(0, -0.46, -0.26))
+		local suppressor = makeGunPart("ScarSuppressor", Vector3.new(0.22, 0.22, 0.85), Color3.fromRGB(32, 34, 38), Enum.Material.Metal, gunModel)
+		weldParts(barrel, suppressor, CFrame.new(0, 0, -0.82))
+		local acog = makeGunPart("ACOGOptic", Vector3.new(0.22, 0.22, 0.74), Color3.fromRGB(34, 36, 40), Enum.Material.Metal, gunModel)
+		weldParts(body, acog, CFrame.new(0, 0.34, -0.10))
+		local acogLens = makeGunPart("ACOGLens", Vector3.new(0.18, 0.18, 0.06), effAccentCol, Enum.Material.Neon, gunModel)
+		weldParts(body, acogLens, CFrame.new(0, 0.34, -0.48))
+		local foregrip = makeGunPart("AngledForegrip", Vector3.new(0.18, 0.36, 0.22), Color3.fromRGB(38, 40, 44), Enum.Material.SmoothPlastic, gunModel)
+		weldParts(body, foregrip, CFrame.new(0, -0.28, -0.82) * CFrame.Angles(math.rad(-22), 0, 0))
+		local stock = makeGunPart("ScarBootStock", Vector3.new(0.26, 0.44, 0.96), effBodyCol, effBodyMat, gunModel)
+		weldParts(body, stock, CFrame.new(0, -0.05, bodySize.Z * 0.5 + 0.44))
+	elseif weaponId == "NemesisGauss" then
+		local topRail = makeGunPart("GaussTopRail", Vector3.new(0.16, 0.16, 2.38), Color3.fromRGB(34, 36, 40), Enum.Material.DiamondPlate, gunModel)
+		weldParts(body, topRail, CFrame.new(0, 0.24, -1.36))
+		local botRail = makeGunPart("GaussBotRail", Vector3.new(0.16, 0.16, 2.38), Color3.fromRGB(34, 36, 40), Enum.Material.DiamondPlate, gunModel)
+		weldParts(body, botRail, CFrame.new(0, -0.08, -1.36))
+		for idx, zOff in ipairs({ -0.82, -1.44, -2.06 }) do
+			local coil = makeGunPart("GaussCoil_" .. tostring(idx), Vector3.new(0.40, 0.40, 0.16), effAccentCol, Enum.Material.Metal, gunModel)
+			weldParts(body, coil, CFrame.new(0, 0.08, zOff))
+		end
+		local coreChannel = makeGunPart("GaussChannel", Vector3.new(0.10, 0.10, 2.28), effAccentCol, Enum.Material.Neon, gunModel)
+		weldParts(body, coreChannel, CFrame.new(0, 0.08, -1.32))
+		local drum = makeGunPart("GaussCapacitor", Vector3.new(0.46, 0.42, 0.64), Color3.fromRGB(48, 44, 38), Enum.Material.Metal, gunModel)
+		weldParts(body, drum, CFrame.new(0, -0.36, -0.14))
+		local stock = makeGunPart("GaussStock", Vector3.new(0.28, 0.46, 1.02), effBodyCol, Enum.Material.DiamondPlate, gunModel)
+		weldParts(body, stock, CFrame.new(0, -0.05, bodySize.Z * 0.5 + 0.46))
+	elseif weaponId == "BarrettM82" then
+		local mag = makeGunPart("BarrettMag50", Vector3.new(0.24, 0.62, 0.56), Color3.fromRGB(34, 36, 40), Enum.Material.Metal, gunModel)
+		weldParts(body, mag, CFrame.new(0, -0.44, -0.34))
+		local brake = makeGunPart("ArrowheadBrake", Vector3.new(0.46, 0.26, 0.44), effAccentCol, Enum.Material.Metal, gunModel)
+		weldParts(barrel, brake, CFrame.new(0, 0, -1.04))
+		local scope = makeGunPart("BarrettOptic", Vector3.new(0.24, 0.24, 1.22), Color3.fromRGB(28, 30, 34), Enum.Material.Metal, gunModel)
+		weldParts(body, scope, CFrame.new(0, 0.38, -0.22))
+		local bipod = makeGunPart("BarrettBipod", Vector3.new(0.44, 0.16, 0.22), Color3.fromRGB(32, 34, 38), Enum.Material.Metal, gunModel)
+		weldParts(body, bipod, CFrame.new(0, -0.24, -1.06))
+		local stock = makeGunPart("BarrettStock", Vector3.new(0.28, 0.48, 1.08), effBodyCol, effBodyMat, gunModel)
+		weldParts(body, stock, CFrame.new(0, -0.04, bodySize.Z * 0.5 + 0.50))
+	elseif weaponId == "AegisValkyrie" then
+		local drum = makeGunPart("VulcanDrum", Vector3.new(0.74, 0.72, 0.92), Color3.fromRGB(48, 52, 46), Enum.Material.DiamondPlate, gunModel)
+		weldParts(body, drum, CFrame.new(0, -0.48, -0.10))
+		for i = 0, 5 do
+			local ang = math.rad(i * 60)
+			local bx = math.cos(ang) * 0.16
+			local by = math.sin(ang) * 0.16
+			local b = makeGunPart("VulcanBarrel_" .. tostring(i + 1), Vector3.new(0.09, 0.09, 2.08), Color3.fromRGB(34, 38, 42), Enum.Material.Metal, gunModel)
+			weldParts(body, b, CFrame.new(bx, by, -1.52))
+		end
+		for idx, zOff in ipairs({ -1.08, -2.14 }) do
+			local clamp = makeGunPart("VulcanClamp_" .. tostring(idx), Vector3.new(0.52, 0.52, 0.18), effAccentCol, Enum.Material.Metal, gunModel)
+			weldParts(body, clamp, CFrame.new(0, 0, zOff))
+		end
+		local topBar = makeGunPart("VulcanCarryBar", Vector3.new(0.46, 0.16, 0.92), Color3.fromRGB(30, 32, 36), Enum.Material.Metal, gunModel)
+		weldParts(body, topBar, CFrame.new(0, 0.42, -0.18))
 	end
 
 	-- Support-hand grip point (gun-local, relative to the Grip part) so the client can pose the
@@ -29737,6 +30904,8 @@ function WeaponService.AttachWeaponModel(player: Player)
 		KrissVector = Vector3.new(-0.04, 0.02, -0.86),
 		AutoShotgun = Vector3.new(-0.04, 0.16, -1.12),
 		HeavyLMG = Vector3.new(-0.08, 0.04, -1.16),
+		ScarHeavy = Vector3.new(-0.04, 0.20, -1.06),
+		BarrettM82 = Vector3.new(-0.04, 0.24, -1.26),
 		VoidReaper = Vector3.new(-0.04, 0.22, -1.08),
 		HellfireMinigun = Vector3.new(-0.08, -0.04, -1.12),
 		Thunderstrike = Vector3.new(-0.04, 0.20, -1.08),
@@ -29745,6 +30914,8 @@ function WeaponService.AttachWeaponModel(player: Player)
 		HyperionRailgun = Vector3.new(-0.04, 0.22, -1.18),
 		CryoCannon = Vector3.new(-0.04, 0.16, -1.08),
 		SolarisLance = Vector3.new(-0.04, 0.22, -1.20),
+		NemesisGauss = Vector3.new(-0.04, 0.22, -1.24),
+		AegisValkyrie = Vector3.new(-0.08, -0.02, -1.14),
 	}
 	gunModel:SetAttribute("SupportGripOffset", supportOffsets[weaponId] or Vector3.new(0, 0.05, -0.45))
 
@@ -30245,6 +31416,12 @@ local function handleFireWeapon(player: Player, shotData: any)
 					totalPen = math.min(0.95, totalPen + 0.60)
 				elseif cfg.SpecialEffect == "SolarMelt" then
 					totalPen = math.min(0.95, totalPen + 0.75)
+				elseif cfg.SpecialEffect == "GaussPenetrator" then
+					totalPen = math.min(0.95, totalPen + 0.85)
+				elseif cfg.SpecialEffect == "HeavyCaliber50" then
+					totalPen = math.min(0.95, totalPen + 0.65)
+				elseif cfg.SpecialEffect == "VulcanShredder" then
+					totalPen = math.min(0.95, totalPen + 0.55)
 				end
 				if totalPen > 0 and zRes > 0 then
 					local pierced = zRes * totalPen
@@ -30307,17 +31484,23 @@ local function handleFireWeapon(player: Player, shotData: any)
 						ChainThermal = 0, FrostShatter = 0,
 					}
 					local combined = {
-						FireRounds = (effMods.FireRounds or 0) + ((cfg.SpecialEffect == "Incendiary" or cfg.SpecialEffect == "SolarMelt") and 2 or 0),
+						FireRounds = (effMods.FireRounds or 0) + ((cfg.SpecialEffect == "Incendiary" or cfg.SpecialEffect == "SolarMelt") and 2 or ((cfg.SpecialEffect == "VulcanShredder") and 1 or 0)),
 						ElectricRounds = (effMods.ElectricRounds or 0) + ((cfg.SpecialEffect == "ChainLightning") and 3 or 0),
 						ExplosiveRounds = (effMods.ExplosiveRounds or 0) + ((cfg.SpecialEffect == "RocketHE") and 3 or ((cfg.SpecialEffect == "SolarMelt") and 1 or 0)),
-						ExplosiveDeath = (effMods.ExplosiveDeath or 0) + ((cfg.SpecialEffect == "VoidPierce") and 1 or 0),
+						ExplosiveDeath = (effMods.ExplosiveDeath or 0) + ((cfg.SpecialEffect == "VoidPierce" or cfg.SpecialEffect == "GaussPenetrator") and 1 or 0),
 						AmmoScavenger = effMods.AmmoScavenger or 0,
 						CryoRounds = (effMods.CryoRounds or 0) + ((cfg.SpecialEffect == "Frostbeam") and 2 or 0),
-						RicochetRounds = effMods.RicochetRounds or 0,
+						RicochetRounds = (effMods.RicochetRounds or 0) + ((cfg.SpecialEffect == "VulcanShredder") and 1 or 0),
 						ChainThermal = (effMods.ChainThermal or 0) + ((cfg.SpecialEffect == "SolarMelt") and 1 or 0),
 						FrostShatter = (effMods.FrostShatter or 0) + ((cfg.SpecialEffect == "Frostbeam") and 1 or 0),
 					}
-					if cfg.SpecialEffect == "RailPierce" then
+					if cfg.SpecialEffect == "GaussPenetrator" then
+						elemTag = "GAUSS"
+					elseif cfg.SpecialEffect == "HeavyCaliber50" then
+						elemTag = "50BMG"
+					elseif cfg.SpecialEffect == "VulcanShredder" then
+						elemTag = "VULCAN"
+					elseif cfg.SpecialEffect == "RailPierce" then
 						elemTag = "RAIL"
 					elseif cfg.SpecialEffect == "SolarMelt" then
 						elemTag = "SOLAR"
@@ -30364,11 +31547,15 @@ local function handleFireWeapon(player: Player, shotData: any)
 						end
 					end
 
-					-- Hyperion X-9 Railcannon: hypersonic beam pierces up to 3 additional zombies behind target!
-					if cfg.SpecialEffect == "RailPierce" then
+					-- Hyperion X-9 Railcannon (3 extra), Nemesis M99 Gauss (4 extra = 5 total), & M82A1 .50 BMG (1 extra = 2-target collateral pierce)!
+					if cfg.SpecialEffect == "RailPierce" or cfg.SpecialEffect == "GaussPenetrator" or cfg.SpecialEffect == "HeavyCaliber50" then
+						local isGauss = (cfg.SpecialEffect == "GaussPenetrator")
+						local is50 = (cfg.SpecialEffect == "HeavyCaliber50")
+						local maxExtraPierce = isGauss and 4 or (is50 and 1 or 3)
+						local pierceRatio = isGauss and 0.90 or (is50 and 0.78 or 0.85)
 						local piercedSet: { [Model]: boolean } = { [zombieModel] = true }
 						local piercedCount = 0
-						local beamDmg = math.floor(dealtDamage * 0.85)
+						local beamDmg = math.floor(dealtDamage * pierceRatio)
 						for _, zm in ipairs(zombieServiceRef.GetActiveModels()) do
 							if not piercedSet[zm] and zm.Parent then
 								local zr = zm.PrimaryPart or zm:FindFirstChild("HumanoidRootPart")
@@ -30377,15 +31564,32 @@ local function handleFireWeapon(player: Player, shotData: any)
 									local proj = toZ:Dot(pelletDir)
 									if proj > 2 and proj <= maxRange then
 										local perp = (toZ - pelletDir * proj).Magnitude
-										if perp <= 3.4 then
+										if perp <= (isGauss and 3.8 or 3.4) then
 											piercedSet[zm] = true
 											piercedCount += 1
 											zombieServiceRef.DamageZombie(zm, beamDmg, player, false)
-											if piercedCount >= 3 then break end
+											if piercedCount >= maxExtraPierce then break end
 										end
 									end
 								end
 							end
+						end
+						if isGauss then
+							local ring = Instance.new("Part")
+							ring.Name = "GaussShockwave"
+							ring.Shape = Enum.PartType.Cylinder
+							ring.Anchored = true; ring.CanCollide = false; ring.CanQuery = false
+							ring.Material = Enum.Material.Neon
+							ring.Color = Color3.fromRGB(224, 186, 104)
+							ring.Transparency = 0.25
+							ring.Size = Vector3.new(0.24, 2.5, 2.5)
+							ring.CFrame = CFrame.new(endPos) * CFrame.Angles(0, 0, math.rad(90))
+							ring.Parent = getVfxParent()
+							game:GetService("TweenService"):Create(ring, TweenInfo.new(0.28, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+								Size = Vector3.new(0.10, 14, 14),
+								Transparency = 1,
+							}):Play()
+							task.delay(0.32, function() if ring.Parent then ring:Destroy() end end)
 						end
 					end
 				end
@@ -30475,7 +31679,7 @@ return WeaponService
 </Properties>
 
 </Item>
-<Item class="ModuleScript" referent="RBX000980">
+<Item class="ModuleScript" referent="RBX000981">
 <Properties>
 <string name="Name">WorldEventService</string>
 <ProtectedString name="Source"><![CDATA[--!strict
@@ -30969,7 +32173,7 @@ return WorldEventService
 </Properties>
 
 </Item>
-<Item class="ModuleScript" referent="RBX000981">
+<Item class="ModuleScript" referent="RBX000982">
 <Properties>
 <string name="Name">ZombieService</string>
 <ProtectedString name="Source"><![CDATA[--!strict
@@ -31508,6 +32712,8 @@ local function applyZombieCostume(
 		costumeId = "OmegaOverlordBoss"
 	elseif zombieType == "Boss_SingularityEmperor" then
 		costumeId = "SingularityEmperorBoss"
+	elseif zombieType == "Boss_AbyssalSovereign" then
+		costumeId = "AbyssalSovereignBoss"
 	elseif zombieType == "FrostStalker" then
 		costumeId = "CryoStalker"
 	elseif zombieType == "VoidWraith" then
@@ -32501,6 +33707,56 @@ local function applyZombieCostume(
 			local spire = makePart("CrownSpire", Vector3.new(0.28 * s, 1.48 * s, 0.28 * s), (side > 0) and cyan or crimson, Enum.Material.Neon, model)
 			spire:SetAttribute("TitanEnragePart", true)
 			weldDetail(head, spire, CFrame.new(side * 0.72 * s, 1.08 * s, -0.14 * s) * CFrame.Angles(math.rad(-20), 0, math.rad(-side * 24)))
+		end
+		skipHeadgear = true
+
+	elseif costumeId == "AbyssalSovereignBoss" then
+		-- WAVE 35 OMEGA HORIZON BOSS: THE ABYSSAL SOVEREIGN — Forged obsidian-steel siege colossus, twin shoulder artillery pods, molten-brass siege armor, spiked iron crown & dual gauntlets!
+		local obsidianIron = Color3.fromRGB(22, 20, 24)
+		local forgedBronze = Color3.fromRGB(162, 118, 56)
+		local emberAmber = Color3.fromRGB(238, 152, 54)
+		local oxidizedCrimson = Color3.fromRGB(186, 56, 52)
+		setOutfitColors(obsidianIron, Enum.Material.DiamondPlate, Color3.fromRGB(18, 16, 20), Enum.Material.DiamondPlate, obsidianIron, Enum.Material.Metal)
+		finalShirtColor = obsidianIron
+		addBoots(obsidianIron, Enum.Material.DiamondPlate, forgedBronze)
+
+		-- Armored Siege Furnace Reactor on Chest
+		local furnaceFrame = makePart("SovereignChestFrame", Vector3.new(2.08 * s, 1.62 * s, 1.24 * s), forgedBronze, Enum.Material.DiamondPlate, model)
+		weldDetail(torso, furnaceFrame, CFrame.new(0, 0.08 * s, 0))
+		local reactor = makePart("AbyssalCore", Vector3.new(1.16 * s, 1.16 * s, 0.48 * s), emberAmber, Enum.Material.Neon, model)
+		reactor.Shape = Enum.PartType.Ball
+		reactor:SetAttribute("TitanEnragePart", true)
+		weldDetail(torso, reactor, CFrame.new(0, 0.16 * s, -0.58 * s))
+		local pl = Instance.new("PointLight")
+		pl.Color = emberAmber; pl.Brightness = 3.6; pl.Range = 36; pl.Parent = reactor
+
+		-- Twin Shoulder Siege Pods + Armored Pauldrons + Heavy Siege Gauntlets
+		for _, side in ipairs({ -1, 1 }) do
+			local ua = (side < 0) and lUA or rUA
+			local la = (side < 0) and lLA or rLA
+			local pauldron = makePart("SovereignPauldron", Vector3.new(1.24 * s, 0.68 * s, 1.28 * s), forgedBronze, Enum.Material.DiamondPlate, model)
+			weldDetail(ua, pauldron, CFrame.new(side * 0.12 * s, 0.34 * s, 0))
+			local pod = makePart("ArtilleryPod", Vector3.new(0.76 * s, 0.92 * s, 1.38 * s), obsidianIron, Enum.Material.Metal, model)
+			weldDetail(torso, pod, CFrame.new(side * 1.18 * s, 1.12 * s, 0.34 * s))
+			local podVents = makePart("ArtilleryVent", Vector3.new(0.54 * s, 0.54 * s, 0.24 * s), (side > 0) and emberAmber or oxidizedCrimson, Enum.Material.Neon, model)
+			podVents:SetAttribute("TitanEnragePart", true)
+			weldDetail(pod, podVents, CFrame.new(0, 0, -0.70 * s))
+			local gauntlet = makePart("SiegeGauntlet", Vector3.new(1.06 * s, 1.18 * s, 1.12 * s), forgedBronze, Enum.Material.DiamondPlate, model)
+			weldDetail(la, gauntlet, CFrame.new(0, -0.20 * s, -0.08 * s))
+			local edge = makePart("GauntletEdge", Vector3.new(0.28 * s, 0.48 * s, 2.75 * s), emberAmber, Enum.Material.Neon, model)
+			edge:SetAttribute("TitanEnragePart", true)
+			weldDetail(la, edge, CFrame.new(0, -0.44 * s, -1.72 * s))
+		end
+
+		-- Forged Iron War-Helm + Spiked Sovereign Crown + Glowing Amber Visor
+		local helm = makePart("SovereignHelm", Vector3.new(1.62 * s, 1.34 * s, 1.64 * s), obsidianIron, Enum.Material.DiamondPlate, model)
+		weldDetail(head, helm, CFrame.new(0, 0.14 * s, 0.04 * s))
+		local visor = makePart("SovereignVisor", Vector3.new(1.28 * s, 0.24 * s, 0.14 * s), emberAmber, Enum.Material.Neon, model)
+		visor:SetAttribute("TitanEnragePart", true)
+		weldDetail(head, visor, CFrame.new(0, 0.16 * s, -0.80 * s))
+		for _, sx in ipairs({ -0.66, 0, 0.66 }) do
+			local spike = makePart("IronCrownSpike", Vector3.new(0.24 * s, (sx == 0 and 1.36 or 1.08) * s, 0.24 * s), forgedBronze, Enum.Material.Metal, model)
+			weldDetail(head, spike, CFrame.new(sx * s, 0.98 * s, -0.10 * s) * CFrame.Angles(math.rad(-14), 0, math.rad(-sx * 22)))
 		end
 		skipHeadgear = true
 
@@ -33830,6 +35086,54 @@ local function stepSpecialAndBossAbilities(z: ActiveZombie, now: number, targetR
 				spawnBossMinionNear("AetherSentinel", z.Wave, pos)
 			end
 		end
+
+	-- 11. WAVE 35 OMEGA HORIZON BOSS: THE ABYSSAL SOVEREIGN (Tectonic Collapse, Armored Vanguard Rift & Ironclad Overdrive!)
+	elseif z.ZombieType == "Boss_AbyssalSovereign" then
+		if not z.Phase2Triggered and hpRatio <= 0.50 then
+			z.Phase2Triggered = true
+			z.WalkSpeed *= 1.30
+			z.ChaseSpeed *= 1.30
+			z.AbilityWarning = "PHASE 2 — IRONCLAD OVERDRIVE ENGAGED!"
+			z.AbilityWarningUntil = now + 5.5
+			playZombieGroan(z, true)
+			spawnShockwaveRing(pos, 38, Color3.fromRGB(238, 152, 54), 0.88, 0.38)
+			spawnShockwaveRing(pos, 26, Color3.fromRGB(186, 56, 52), 0.66, 0.60)
+			if z.EnrageParts then
+				for _, ep in ipairs(z.EnrageParts) do
+					if ep.Parent then ep.Color = Color3.fromRGB(255, 198, 92) end
+				end
+			end
+			spawnBossMinionNear("PyroJuggernaut", z.Wave, pos)
+			spawnBossMinionNear("PyroJuggernaut", z.Wave, pos)
+			spawnBossMinionNear("AetherSentinel", z.Wave, pos)
+		elseif now >= z.NextAbilityAt then
+			z.NextAbilityAt = now + (z.Phase2Triggered and 5.4 or 7.6)
+			if math.random() < 0.56 then
+				z.AbilityWarning = "INCOMING: TECTONIC COLLAPSE — CLEAR 30 STUDS!"
+				z.AbilityWarningUntil = now + 2.8
+				playZombieGroan(z, true)
+				spawnShockwaveRing(pos, 30, Color3.fromRGB(238, 152, 54), 0.74, 0.45)
+				spawnShockwaveRing(pos, 22, Color3.fromRGB(186, 56, 52), 0.54, 0.78)
+				for _, pl in ipairs(Players:GetPlayers()) do
+					local rt, hm = getLivingPlayerInfo(pl)
+					if rt and hm and (rt.Position - pos).Magnitude <= 30 then
+						dealDamageToPlayer(pl, hm, math.max(9, hm.MaxHealth * 0.12))
+					end
+				end
+				if coreDist <= 30 and callbacks then
+					callbacks.OnCoreDamaged(math.floor(z.StructureDamage * 1.40), "Abyssal Sovereign Tectonic Collapse")
+				end
+			else
+				z.ShieldPhaseUntil = now + 4.0
+				z.AbilityWarning = "ARMORED VANGUARD RIFT — HEAVY ASSAULT COLUMN DEPLOYED!"
+				z.AbilityWarningUntil = now + 4.0
+				playZombieGroan(z, true)
+				spawnShockwaveRing(pos, 18, Color3.fromRGB(218, 146, 56), 0.52, 1.00)
+				spawnBossMinionNear("PyroJuggernaut", z.Wave, pos)
+				spawnBossMinionNear("AetherSentinel", z.Wave, pos)
+				spawnBossMinionNear("VoidWraith", z.Wave, pos)
+			end
+		end
 	end
 end
 
@@ -34710,7 +36014,7 @@ return ZombieService
 </Properties>
 
 </Item>
-<Item class="Script" referent="RBX000982">
+<Item class="Script" referent="RBX000983">
 <Properties>
 <string name="Name">GameManager</string>
 <ProtectedString name="Source"><![CDATA[--!strict
@@ -35397,6 +36701,17 @@ local function onPlayerAdded(player: Player)
 	end)
 end
 
+local function countOwnedWeapons(p: Player): number
+	local st = WeaponService.GetState(p)
+	local n = 0
+	for _, owned in pairs(st.OwnedWeapons) do
+		if owned then n += 1 end
+	end
+	return n
+end
+
+local playerMunitionsApplied: { [Player]: boolean } = {}
+
 local function onPlayerRemoving(player: Player)
 	-- Persist Black Coins & Mythicals BEFORE clearing in-memory player tables!
 	local savedBC = playerBlackCoins[player] or 0
@@ -35420,6 +36735,7 @@ local function onPlayerRemoving(player: Player)
 	playerWaveBC[player] = nil
 	playerDowned[player] = nil
 	playerSprinting[player] = nil
+	playerMunitionsApplied[player] = nil
 	WeaponService.RemovePlayer(player)
 	UpgradeChoiceService.RemovePlayer(player)
 	BlackMarketService.RemovePlayer(player)
@@ -35466,7 +36782,8 @@ buyItemRemote.OnServerInvoke = function(player: Player, itemId: any)
 		end
 		playerCoins[player] = coins - item.Price
 		WeaponService.GrantWeapon(player, item.Id)
-		if item.Id == "AutoShotgun" or item.Id == "HeavyLMG" then
+		AchievementService.SetMaxProgress(player, "WeaponsOwned", countOwnedWeapons(player))
+		if item.Id == "AutoShotgun" or item.Id == "HeavyLMG" or item.Id == "ScarHeavy" or item.Id == "BarrettM82" then
 			AchievementService.AddProgress(player, "HeavyWeaponsBought", 1)
 		end
 		sendFeed(string.format("%s bought %s!", player.Name, item.Name), item.Accent)
@@ -35501,7 +36818,9 @@ buyItemRemote.OnServerInvoke = function(player: Player, itemId: any)
 		end
 		playerCoins[player] = coins - item.Price
 		local mods = UpgradeChoiceService.GetPlayerModifiers(player)
-		local healAmt = math.floor((item.HealAmount or 60) * ((mods and mods.HealMult) or 1.0) + 0.5)
+		local perkB = PowerupService.GetPlayerPerkBonuses(player)
+		local healMult = ((mods and mods.HealMult) or 1.0) * ((perkB and perkB.HealMult) or 1.0)
+		local healAmt = math.floor((item.HealAmount or 60) * healMult + 0.5)
 		hum.Health = math.min(hum.MaxHealth, hum.Health + healAmt)
 		damageEffectRemote:FireClient(player, "Heal")
 		pushPlayerState(player)
@@ -35891,7 +37210,8 @@ WorldEventService.Init(remotesFolder, ZombieService, {
 		local hm = ch and ch:FindFirstChildOfClass("Humanoid")
 		if hm and hm.Health > 0 then
 			local mods = UpgradeChoiceService.GetPlayerModifiers(p)
-			local eff = math.floor(amount * ((mods and mods.HealMult) or 1.0) + 0.5)
+			local perkB = PowerupService.GetPlayerPerkBonuses(p)
+			local eff = math.floor(amount * ((mods and mods.HealMult) or 1.0) * ((perkB and perkB.HealMult) or 1.0) + 0.5)
 			hm.Health = math.min(hm.MaxHealth, hm.Health + eff)
 			damageEffectRemote:FireClient(p, "Heal")
 		end
@@ -35954,7 +37274,8 @@ BaseEvolutionService.Init(remotesFolder, ZombieService, {
 		local hm = ch and ch:FindFirstChildOfClass("Humanoid")
 		if hm and hm.Health > 0 then
 			local mods = UpgradeChoiceService.GetPlayerModifiers(p)
-			local eff = math.floor(amount * ((mods and mods.HealMult) or 1.0) + 0.5)
+			local perkB = PowerupService.GetPlayerPerkBonuses(p)
+			local eff = math.floor(amount * ((mods and mods.HealMult) or 1.0) * ((perkB and perkB.HealMult) or 1.0) + 0.5)
 			hm.Health = math.min(hm.MaxHealth, hm.Health + eff)
 			damageEffectRemote:FireClient(p, "Heal")
 		end
@@ -35987,7 +37308,8 @@ BlackMarketService.Init(remotesFolder, WeaponService, ZombieService, {
 		local hm = ch and ch:FindFirstChildOfClass("Humanoid")
 		if hm and hm.Health > 0 then
 			local mods = UpgradeChoiceService.GetPlayerModifiers(p)
-			local eff = math.floor(amount * ((mods and mods.HealMult) or 1.0) + 0.5)
+			local perkB = PowerupService.GetPlayerPerkBonuses(p)
+			local eff = math.floor(amount * ((mods and mods.HealMult) or 1.0) * ((perkB and perkB.HealMult) or 1.0) + 0.5)
 			hm.Health = math.min(hm.MaxHealth, hm.Health + eff)
 			damageEffectRemote:FireClient(p, "Heal")
 		end
@@ -36015,6 +37337,7 @@ BlackMarketService.Init(remotesFolder, WeaponService, ZombieService, {
 	end,
 	OnMythicalPurchased = function(p: Player, _weaponId: string)
 		AchievementService.AddProgress(p, "MythicalsBought", 1)
+		AchievementService.SetMaxProgress(p, "WeaponsOwned", countOwnedWeapons(p))
 	end,
 })
 
@@ -36081,6 +37404,10 @@ PowerupService.Init(remotesFolder, {
 				playerMaxArmor[p] = minArmor
 			end
 			playerArmor[p] = playerMaxArmor[p]
+		end
+		if perks and ((perks.MagMult or 1.0) > 1.0 or (perks.AmmoCapMult or 1.0) > 1.0) and not playerMunitionsApplied[p] then
+			playerMunitionsApplied[p] = true
+			WeaponService.OnAmmoModsUpdated(p)
 		end
 		applyPlayerSprint(p, playerSprinting[p] == true)
 		pushPlayerState(p)
@@ -36201,6 +37528,9 @@ DefenseUpgradeService.Init(remotesFolder, BaseExpansionService, ZombieService, {
 	OnBarricadeUpgraded = function(newLevel: number)
 		AchievementService.SetTeamMaxProgress("BarricadeLevel", newLevel)
 	end,
+	OnTurretUpgraded = function(newLevel: number)
+		AchievementService.SetTeamMaxProgress("TurretMaxLevel", newLevel)
+	end,
 })
 BaseExpansionService.SetDefenseService(DefenseUpgradeService)
 ZombieService.SetDefenseService(DefenseUpgradeService)
@@ -36287,6 +37617,7 @@ local function resetMatch()
 	MilestoneService.Reset()
 	WorldEventService.ClearEventObjects()
 	PowerupService.ResetMatch()
+	table.clear(playerMunitionsApplied)
 	lastExpansionNotice = ""
 	lastStageId = 0
 	Workspace:SetAttribute("ApocalypseStage", 1)
@@ -36595,27 +37926,27 @@ end)
 
 </Item>
 </Item>
-<Item class="StarterGui" referent="RBX001000">
+<Item class="StarterGui" referent="RBX001001">
 <Properties>
 <string name="Name">StarterGui</string>
 </Properties>
 
 </Item>
-<Item class="StarterPack" referent="RBX001001">
+<Item class="StarterPack" referent="RBX001002">
 <Properties>
 <string name="Name">StarterPack</string>
 </Properties>
 
 </Item>
-<Item class="StarterPlayer" referent="RBX000998">
+<Item class="StarterPlayer" referent="RBX000999">
 <Properties>
 <string name="Name">StarterPlayer</string>
 </Properties>
-<Item class="StarterPlayerScripts" referent="RBX000996">
+<Item class="StarterPlayerScripts" referent="RBX000997">
 <Properties>
 <string name="Name">StarterPlayerScripts</string>
 </Properties>
-<Item class="LocalScript" referent="RBX000984">
+<Item class="LocalScript" referent="RBX000985">
 <Properties>
 <string name="Name">BlackMarketUI</string>
 <ProtectedString name="Source"><![CDATA[--!strict
@@ -36638,6 +37969,7 @@ local playerGui = localPlayer:WaitForChild("PlayerGui")
 local shared = ReplicatedStorage:WaitForChild("Shared")
 local GameConfig = require(shared:WaitForChild("GameConfig"))
 local WeaponIconFactory = require(shared:WaitForChild("WeaponIconFactory"))
+local TacticalUIKit = require(shared:WaitForChild("TacticalUIKit"))
 
 local remotes = ReplicatedStorage:WaitForChild("Remotes")
 local bmOpenRemote = remotes:WaitForChild("BlackMarketOpen") :: RemoteEvent
@@ -36815,22 +38147,20 @@ local bmModal = Instance.new("Frame")
 bmModal.Name = "BlackMarketModal"
 bmModal.AnchorPoint = Vector2.new(0.5, 0.5)
 bmModal.Position = UDim2.new(0.5, 0, 0.5, 0)
-bmModal.Size = UDim2.fromOffset(780, 490)
-bmModal.BackgroundColor3 = Color3.fromRGB(16, 12, 22)
-bmModal.BackgroundTransparency = 0.04
+bmModal.Size = UDim2.fromOffset(780, 494)
+bmModal.BackgroundColor3 = Color3.fromRGB(23, 21, 25)
+bmModal.BackgroundTransparency = 0.03
 bmModal.BorderSizePixel = 0
 bmModal.Visible = false
 bmModal.ZIndex = 40
 bmModal.Parent = gearGui
-addCorner(bmModal, 11)
-local bmStroke = addStroke(bmModal, Color3.fromRGB(255, 58, 98), 2, 0.14)
-local bmGrad = Instance.new("UIGradient")
-bmGrad.Rotation = 90
-bmGrad.Color = ColorSequence.new({
-	ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 255, 255)),
-	ColorSequenceKeypoint.new(1, Color3.fromRGB(196, 184, 214)),
+addCorner(bmModal, 7)
+local bmChassis = TacticalUIKit.ApplyChassis(bmModal, {
+	Rivets = true, Diode = true, EtchLines = true, Stencil = "SYNDICATE // BLACK-NET", CornerRadius = 7,
 })
-bmGrad.Parent = bmModal
+local bmStroke = bmChassis.Stroke or addStroke(bmModal, Color3.fromRGB(136, 74, 78), 1.4, 0.14)
+local bmTopAccent = bmChassis.TopAccent or Instance.new("Frame")
+bmTopAccent.Name = "BlackMarketTopAccent"
 
 local titleLbl = Instance.new("TextLabel")
 titleLbl.Position = UDim2.new(0, 22, 0, 14)
@@ -36838,8 +38168,8 @@ titleLbl.Size = UDim2.new(0.55, 0, 0, 28)
 titleLbl.BackgroundTransparency = 1
 titleLbl.Font = Enum.Font.GothamBlack
 titleLbl.Text = "UNDERGROUND BLACK MARKET"
-titleLbl.TextColor3 = Color3.fromRGB(255, 76, 112)
-titleLbl.TextSize = 20
+titleLbl.TextColor3 = Color3.fromRGB(212, 178, 98)
+titleLbl.TextSize = 19
 titleLbl.TextXAlignment = Enum.TextXAlignment.Left
 titleLbl.ZIndex = 41
 titleLbl.Parent = bmModal
@@ -36851,8 +38181,8 @@ bcBalanceLbl.Size = UDim2.new(0.32, 0, 0, 28)
 bcBalanceLbl.BackgroundTransparency = 1
 bcBalanceLbl.Font = Enum.Font.GothamBlack
 bcBalanceLbl.Text = "BLACK COINS: 0"
-bcBalanceLbl.TextColor3 = Color3.fromRGB(204, 128, 255)
-bcBalanceLbl.TextSize = 15
+bcBalanceLbl.TextColor3 = Color3.fromRGB(198, 168, 218)
+bcBalanceLbl.TextSize = 14
 bcBalanceLbl.TextXAlignment = Enum.TextXAlignment.Right
 bcBalanceLbl.ZIndex = 41
 bcBalanceLbl.Parent = bmModal
@@ -36862,15 +38192,16 @@ closeBtn.Name = "CloseBlackMarketBtn"
 closeBtn.AnchorPoint = Vector2.new(1, 0)
 closeBtn.Position = UDim2.new(1, -14, 0, 14)
 closeBtn.Size = UDim2.fromOffset(66, 28)
-closeBtn.BackgroundColor3 = Color3.fromRGB(58, 28, 38)
+closeBtn.BackgroundColor3 = Color3.fromRGB(58, 34, 38)
 closeBtn.BorderSizePixel = 0
 closeBtn.Font = Enum.Font.GothamBold
 closeBtn.Text = "CLOSE"
-closeBtn.TextColor3 = Color3.fromRGB(255, 224, 228)
+closeBtn.TextColor3 = Color3.fromRGB(238, 224, 226)
 closeBtn.TextSize = 11
 closeBtn.ZIndex = 42
 closeBtn.Parent = bmModal
 addCorner(closeBtn, 5)
+TacticalUIKit.ApplyTacticalButton(closeBtn, Color3.fromRGB(124, 72, 78))
 local function setBlackMarketVisible(visible: boolean)
 	if visible then
 		localPlayer:SetAttribute("ShopOpen", false)
@@ -36940,8 +38271,8 @@ local function renderCatalogTab()
 	bcBalanceLbl.Text = "BLACK COINS: " .. tostring(currentBlackCoins)
 	for id, btn in pairs(tabButtons) do
 		local sel = (id == activeTab)
-		btn.BackgroundColor3 = sel and Color3.fromRGB(255, 58, 98) or Color3.fromRGB(32, 26, 42)
-		btn.TextColor3 = sel and Color3.fromRGB(16, 12, 20) or Color3.fromRGB(218, 212, 230)
+		btn.BackgroundColor3 = sel and Color3.fromRGB(142, 62, 68) or Color3.fromRGB(34, 32, 38)
+		btn.TextColor3 = sel and Color3.fromRGB(246, 240, 236) or Color3.fromRGB(182, 184, 192)
 	end
 
 	for _, c in ipairs(listScroll:GetChildren()) do
@@ -36950,14 +38281,16 @@ local function renderCatalogTab()
 
 	local items = GameConfig.BlackMarket[activeTab] or {}
 	for _, entry in ipairs(items) do
+		local mutedAccent = entry.Accent:Lerp(Color3.fromRGB(186, 178, 166), 0.30)
 		local card = Instance.new("Frame")
 		card.Name = "BMCard_" .. entry.Id
-		card.BackgroundColor3 = Color3.fromRGB(24, 20, 34)
+		card.BackgroundColor3 = Color3.fromRGB(30, 28, 34)
 		card.BorderSizePixel = 0
 		card.ZIndex = 42
 		card.Parent = listScroll
-		addCorner(card, 8)
-		addStroke(card, entry.Accent, 1.4, 0.2)
+		addCorner(card, 6)
+		addStroke(card, mutedAccent, 1.1, 0.35)
+		TacticalUIKit.ApplyCardPlate(card, mutedAccent)
 
 		-- 3D Preview Box (weapons use real WeaponIconFactory 3D gun silhouette!)
 		local previewBox = Instance.new("Frame")
@@ -37021,6 +38354,7 @@ local function renderCatalogTab()
 		actionBtn.ZIndex = 44
 		actionBtn.Parent = card
 		addCorner(actionBtn, 5)
+		TacticalUIKit.ApplyTacticalButton(actionBtn)
 
 		local ownedWeapon = (activeTab == "MythicalWeapons") and listHas(currentGearState.OwnedMythicals, entry.Id)
 		local ownedEquip = (activeTab == "LegendaryEquipment") and listHas(currentGearState.OwnedEquipment, entry.Id)
@@ -37029,17 +38363,17 @@ local function renderCatalogTab()
 		if ownedWeapon then
 			local isEq = (activeWeaponId == entry.Id)
 			actionBtn.Text = isEq and "EQUIPPED" or "EQUIP WEAPON"
-			actionBtn.BackgroundColor3 = isEq and Color3.fromRGB(54, 62, 74) or Color3.fromRGB(0, 168, 98)
-			actionBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+			actionBtn.BackgroundColor3 = isEq and Color3.fromRGB(52, 57, 64) or Color3.fromRGB(48, 122, 78)
+			actionBtn.TextColor3 = Color3.fromRGB(242, 246, 248)
 		elseif ownedEquip then
 			actionBtn.Text = "OWNED • EQUIPPED"
-			actionBtn.BackgroundColor3 = Color3.fromRGB(54, 62, 74)
+			actionBtn.BackgroundColor3 = Color3.fromRGB(52, 57, 64)
 			actionBtn.TextColor3 = Color3.fromRGB(192, 200, 212)
 		else
 			local suffix = (invQty > 0) and string.format(" (Owned: %d)", invQty) or ""
 			actionBtn.Text = string.format("BUY • %d BC%s", entry.Cost, suffix)
-			actionBtn.BackgroundColor3 = (currentBlackCoins >= entry.Cost) and entry.Accent or Color3.fromRGB(52, 46, 60)
-			actionBtn.TextColor3 = (currentBlackCoins >= entry.Cost) and Color3.fromRGB(16, 12, 22) or Color3.fromRGB(154, 148, 168)
+			actionBtn.BackgroundColor3 = (currentBlackCoins >= entry.Cost) and Color3.fromRGB(152, 118, 56) or Color3.fromRGB(44, 42, 50)
+			actionBtn.TextColor3 = (currentBlackCoins >= entry.Cost) and Color3.fromRGB(248, 244, 232) or Color3.fromRGB(146, 144, 156)
 		end
 
 		actionBtn.MouseButton1Click:Connect(function()
@@ -37060,7 +38394,7 @@ local function renderCatalogTab()
 end
 
 for _, tabDef in ipairs({
-	{ Id = "MythicalWeapons", Label = "MYTHICAL WEAPONS (8)" },
+	{ Id = "MythicalWeapons", Label = "MYTHICAL WEAPONS (10)" },
 	{ Id = "LegendaryEquipment", Label = "LEGENDARY GEAR (5)" },
 	{ Id = "SurvivalItems", Label = "SURVIVAL ITEMS (6)" },
 }) do
@@ -37186,12 +38520,26 @@ localPlayer:GetAttributeChangedSignal("EquippedWeaponSkin"):Connect(function()
 	end
 end)
 
+-- Live Realistic Military UI Theme sync on BlackMarket Terminal
+local function applyBlackMarketTheme(themeId: string)
+	local t = TacticalUIKit.GetTheme(themeId)
+	bmChassis:ApplyTheme(t)
+	titleLbl.TextColor3 = t.Accent
+	listScroll.BackgroundColor3 = t.SurfaceDark
+end
+localPlayer:GetAttributeChangedSignal("EquippedUITheme"):Connect(function()
+	local tid = localPlayer:GetAttribute("EquippedUITheme")
+	if typeof(tid) == "string" and tid ~= "" then applyBlackMarketTheme(tid) end
+end)
+local initBmTheme = localPlayer:GetAttribute("EquippedUITheme")
+if typeof(initBmTheme) == "string" and initBmTheme ~= "" then applyBlackMarketTheme(initBmTheme) end
+
 ]]></ProtectedString>
 <bool name="Disabled">false</bool>
 </Properties>
 
 </Item>
-<Item class="LocalScript" referent="RBX000985">
+<Item class="LocalScript" referent="RBX000986">
 <Properties>
 <string name="Name">DefenseUI</string>
 <ProtectedString name="Source"><![CDATA[--!strict
@@ -37214,6 +38562,7 @@ local localPlayer = Players.LocalPlayer
 local playerGui = localPlayer:WaitForChild("PlayerGui")
 local sharedFolder = ReplicatedStorage:WaitForChild("Shared")
 local GameConfig = require(sharedFolder:WaitForChild("GameConfig"))
+local TacticalUIKit = require(sharedFolder:WaitForChild("TacticalUIKit"))
 
 local remotes = ReplicatedStorage:WaitForChild("Remotes")
 local defenseActionRemote = remotes:WaitForChild("DefenseAction") :: RemoteFunction
@@ -37221,23 +38570,23 @@ local defenseStateRemote = remotes:WaitForChild("DefenseStateUpdate") :: RemoteE
 local playerStateRemote = remotes:WaitForChild("PlayerStateUpdate") :: RemoteEvent
 local gameStateRemote = remotes:WaitForChild("GameStateUpdate") :: RemoteEvent
 
--- Cohesive Roblox-native palette matching HUDController & ShopUI
-local COLOR_BG = Color3.fromRGB(25, 27, 29)
-local COLOR_HEADER = Color3.fromRGB(31, 34, 38)
-local COLOR_CARD = Color3.fromRGB(35, 38, 42)
-local COLOR_BORDER = Color3.fromRGB(64, 68, 74)
-local COLOR_BORDER_SUBTLE = Color3.fromRGB(54, 58, 64)
-local COLOR_TEXT_PRIMARY = Color3.fromRGB(242, 244, 247)
-local COLOR_TEXT_SECONDARY = Color3.fromRGB(168, 174, 182)
-local COLOR_TEXT_MUTED = Color3.fromRGB(122, 128, 136)
-local COLOR_REPAIR = Color3.fromRGB(0, 168, 98)
-local COLOR_UPGRADE = Color3.fromRGB(0, 118, 224)
-local COLOR_LASER = Color3.fromRGB(224, 52, 82)
-local COLOR_DISABLED = Color3.fromRGB(48, 52, 58)
-local COLOR_GOLD = Color3.fromRGB(242, 201, 76)
-local COLOR_AMBER = Color3.fromRGB(244, 182, 58)
-local COLOR_ERROR = Color3.fromRGB(228, 88, 88)
-local COLOR_OK = Color3.fromRGB(82, 214, 130)
+-- Realistic Military Engineering Terminal Palette (anodized steel, matte OD green & iron)
+local COLOR_BG = Color3.fromRGB(26, 29, 33)
+local COLOR_HEADER = Color3.fromRGB(18, 20, 23)
+local COLOR_CARD = Color3.fromRGB(32, 36, 41)
+local COLOR_BORDER = Color3.fromRGB(84, 91, 100)
+local COLOR_BORDER_SUBTLE = Color3.fromRGB(58, 63, 70)
+local COLOR_TEXT_PRIMARY = Color3.fromRGB(232, 236, 240)
+local COLOR_TEXT_SECONDARY = Color3.fromRGB(164, 170, 178)
+local COLOR_TEXT_MUTED = Color3.fromRGB(118, 124, 132)
+local COLOR_REPAIR = Color3.fromRGB(48, 122, 78)
+local COLOR_UPGRADE = Color3.fromRGB(52, 98, 140)
+local COLOR_LASER = Color3.fromRGB(168, 58, 66)
+local COLOR_DISABLED = Color3.fromRGB(44, 48, 54)
+local COLOR_GOLD = Color3.fromRGB(212, 178, 92)
+local COLOR_AMBER = Color3.fromRGB(206, 154, 58)
+local COLOR_ERROR = Color3.fromRGB(196, 82, 82)
+local COLOR_OK = Color3.fromRGB(92, 178, 118)
 
 -- Live synced state
 local playerCoins = GameConfig.Match.StartingCoins
@@ -37325,23 +38674,13 @@ modal.BackgroundTransparency = 0.03
 modal.BorderSizePixel = 0
 modal.ClipsDescendants = true
 modal.Parent = backdrop
-addCorner(modal, 8)
-local modalStroke = addStroke(modal, COLOR_BORDER, 1, 0.15)
-local modalGrad = Instance.new("UIGradient")
-modalGrad.Rotation = 90
-modalGrad.Color = ColorSequence.new({
-	ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 255, 255)),
-	ColorSequenceKeypoint.new(1, Color3.fromRGB(205, 212, 220)),
+addCorner(modal, 7)
+local defChassis = TacticalUIKit.ApplyChassis(modal, {
+	Rivets = true, Diode = true, EtchLines = true, Stencil = "FORT-CMD // GRID", CornerRadius = 7,
 })
-modalGrad.Parent = modal
-local defTopAccent = Instance.new("Frame")
+local modalStroke = defChassis.Stroke or addStroke(modal, COLOR_BORDER, 1.2, 0.14)
+local defTopAccent = defChassis.TopAccent or Instance.new("Frame")
 defTopAccent.Name = "DefenseTopAccent"
-defTopAccent.Position = UDim2.new(0, 12, 0, 0)
-defTopAccent.Size = UDim2.new(1, -24, 0, 2)
-defTopAccent.BackgroundColor3 = COLOR_UPGRADE
-defTopAccent.BorderSizePixel = 0
-defTopAccent.ZIndex = 6
-defTopAccent.Parent = modal
 
 -- Header
 local header = Instance.new("Frame")
@@ -38146,15 +39485,11 @@ end)
 
 -- Realistic Military UI Theme live sync
 local function applyDefenseTheme(themeId: string)
-	for _, t in ipairs(GameConfig.UIThemes or {}) do
-		if t.Id == themeId then
-			modal.BackgroundColor3 = t.Surface
-			header.BackgroundColor3 = t.SurfaceDark
-			modalStroke.Color = t.Border
-			defTopAccent.BackgroundColor3 = t.Accent
-			return
-		end
-	end
+	local t = TacticalUIKit.GetTheme(themeId)
+	defChassis:ApplyTheme(t)
+	header.BackgroundColor3 = t.SurfaceDark
+	titleLabel.TextColor3 = t.Accent
+	headerDivider.BackgroundColor3 = t.Border
 end
 localPlayer:GetAttributeChangedSignal("EquippedUITheme"):Connect(function()
 	local tid = localPlayer:GetAttribute("EquippedUITheme")
@@ -38167,7 +39502,7 @@ if typeof(initDefTheme) == "string" and initDefTheme ~= "" then applyDefenseThem
 </Properties>
 
 </Item>
-<Item class="LocalScript" referent="RBX000986">
+<Item class="LocalScript" referent="RBX000987">
 <Properties>
 <string name="Name">HUDController</string>
 <ProtectedString name="Source"><![CDATA[--!strict
@@ -38181,6 +39516,7 @@ if typeof(initDefTheme) == "string" and initDefTheme ~= "" then applyDefenseThem
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
 local StarterGui = game:GetService("StarterGui")
 local TweenService = game:GetService("TweenService")
 local UserInputService = game:GetService("UserInputService")
@@ -38192,6 +39528,7 @@ local sharedFolder = ReplicatedStorage:WaitForChild("Shared")
 local GameConfig = require(sharedFolder:WaitForChild("GameConfig"))
 local WeaponIconFactory = require(sharedFolder:WaitForChild("WeaponIconFactory"))
 local WeaponAudio = require(sharedFolder:WaitForChild("WeaponAudio"))
+local TacticalUIKit = require(sharedFolder:WaitForChild("TacticalUIKit"))
 
 local remotes = ReplicatedStorage:WaitForChild("Remotes")
 local gameStateRemote = remotes:WaitForChild("GameStateUpdate") :: RemoteEvent
@@ -38227,23 +39564,23 @@ task.spawn(function()
 	end
 end)
 
--- Authentic Roblox UI Palette (neutral dark surfaces, hairline strokes, flat semantic colors)
-local COLOR_SURFACE = Color3.fromRGB(25, 27, 29)
-local COLOR_SURFACE_DARK = Color3.fromRGB(18, 20, 22)
-local COLOR_SLOT_EQUIPPED = Color3.fromRGB(48, 52, 58)
-local COLOR_SLOT_HOVER = Color3.fromRGB(36, 39, 44)
-local COLOR_TROUGH = Color3.fromRGB(38, 41, 46)
-local COLOR_BORDER = Color3.fromRGB(64, 68, 74)
-local COLOR_BORDER_SELECTED = Color3.fromRGB(245, 247, 250)
-local COLOR_TEXT_PRIMARY = Color3.fromRGB(242, 244, 247)
-local COLOR_TEXT_SECONDARY = Color3.fromRGB(168, 174, 182)
+-- Realistic Military Hardware Palette (anodized gunmetal, matte steel, muted brass — zero neon!)
+local COLOR_SURFACE = Color3.fromRGB(26, 29, 33)
+local COLOR_SURFACE_DARK = Color3.fromRGB(18, 20, 23)
+local COLOR_SLOT_EQUIPPED = Color3.fromRGB(46, 50, 56)
+local COLOR_SLOT_HOVER = Color3.fromRGB(35, 38, 44)
+local COLOR_TROUGH = Color3.fromRGB(16, 18, 21)
+local COLOR_BORDER = Color3.fromRGB(84, 91, 100)
+local COLOR_BORDER_SELECTED = Color3.fromRGB(204, 168, 92)
+local COLOR_TEXT_PRIMARY = Color3.fromRGB(232, 236, 240)
+local COLOR_TEXT_SECONDARY = Color3.fromRGB(164, 170, 178)
 local COLOR_TEXT_MUTED = Color3.fromRGB(116, 122, 130)
-local COLOR_HEALTHY = Color3.fromRGB(58, 196, 108)
-local COLOR_DAMAGED = Color3.fromRGB(232, 168, 48)
-local COLOR_CRITICAL = Color3.fromRGB(218, 62, 62)
-local COLOR_GOLD = Color3.fromRGB(242, 201, 76)
-local COLOR_BLUE = Color3.fromRGB(0, 118, 224)
-local COLOR_GREEN_BTN = Color3.fromRGB(0, 168, 98)
+local COLOR_HEALTHY = Color3.fromRGB(72, 162, 102)
+local COLOR_DAMAGED = Color3.fromRGB(208, 156, 56)
+local COLOR_CRITICAL = Color3.fromRGB(186, 58, 58)
+local COLOR_GOLD = Color3.fromRGB(212, 178, 92)
+local COLOR_BLUE = Color3.fromRGB(52, 98, 140)
+local COLOR_GREEN_BTN = Color3.fromRGB(48, 122, 78)
 
 local function addCorner(inst: GuiObject, radius: number)
 	local c = Instance.new("UICorner")
@@ -38508,7 +39845,7 @@ local backpackLayout = Instance.new("UIListLayout")
 backpackLayout.FillDirection = Enum.FillDirection.Horizontal
 backpackLayout.HorizontalAlignment = Enum.HorizontalAlignment.Center
 backpackLayout.VerticalAlignment = Enum.VerticalAlignment.Bottom
-backpackLayout.Padding = UDim.new(0, 6)
+backpackLayout.Padding = UDim.new(0, 4)
 backpackLayout.SortOrder = Enum.SortOrder.LayoutOrder
 backpackLayout.Parent = backpackFrame
 
@@ -38529,7 +39866,7 @@ for idx, weaponId in ipairs(GameConfig.WeaponOrder) do
 	local slotBtn = Instance.new("TextButton")
 	slotBtn.Name = "Slot_" .. tostring(idx) .. "_" .. weaponId
 	slotBtn.LayoutOrder = idx
-	slotBtn.Size = UDim2.fromOffset(58, 62)
+	slotBtn.Size = UDim2.fromOffset(48, 62)
 	slotBtn.BackgroundColor3 = COLOR_SURFACE
 	slotBtn.BackgroundTransparency = 0.2
 	slotBtn.BorderSizePixel = 0
@@ -38546,7 +39883,7 @@ for idx, weaponId in ipairs(GameConfig.WeaponOrder) do
 	keyLbl.Size = UDim2.fromOffset(16, 14)
 	keyLbl.BackgroundTransparency = 1
 	keyLbl.Font = Enum.Font.GothamBold
-	keyLbl.Text = tostring(idx)
+	keyLbl.Text = (idx == 10) and "-" or tostring(idx)
 	keyLbl.TextColor3 = COLOR_TEXT_SECONDARY
 	keyLbl.TextSize = 11
 	keyLbl.TextXAlignment = Enum.TextXAlignment.Left
@@ -38624,25 +39961,25 @@ for idx, weaponId in ipairs(GameConfig.WeaponOrder) do
 	end)
 end
 
--- Dynamic Slot [9]: Mythical Black Market Weapon Slot (cycles all 8 Mythical Black Market guns!)
-local MYTHICAL_ORDER = { "VoidReaper", "HellfireMinigun", "Thunderstrike", "ShadowExecutioner", "ApocalypseLauncher", "HyperionRailgun", "CryoCannon", "SolarisLance" }
+-- Dynamic Slot [0]: Mythical Black Market Weapon Slot (cycles all 10 Mythical Black Market guns!)
+local MYTHICAL_ORDER = { "VoidReaper", "HellfireMinigun", "Thunderstrike", "ShadowExecutioner", "ApocalypseLauncher", "HyperionRailgun", "CryoCannon", "SolarisLance", "NemesisGauss", "AegisValkyrie" }
 local ownedMythicalsList: { string } = {}
 local displayedMythicalId = ""
 local activeWeaponClientId = "Pistol"
 
 local mythBtn = Instance.new("TextButton")
-mythBtn.Name = "Slot_9_Mythical"
-mythBtn.LayoutOrder = 9
-mythBtn.Size = UDim2.fromOffset(58, 62)
-mythBtn.BackgroundColor3 = Color3.fromRGB(32, 20, 44)
+mythBtn.Name = "Slot_0_Mythical"
+mythBtn.LayoutOrder = 11
+mythBtn.Size = UDim2.fromOffset(48, 62)
+mythBtn.BackgroundColor3 = Color3.fromRGB(30, 27, 24)
 mythBtn.BackgroundTransparency = 0.14
 mythBtn.BorderSizePixel = 0
 mythBtn.Text = ""
 mythBtn.AutoButtonColor = false
 mythBtn.Visible = false
 mythBtn.Parent = backpackFrame
-addCorner(mythBtn, 6)
-local mythStroke = addStroke(mythBtn, Color3.fromRGB(204, 86, 255), 1.4, 0.15)
+addCorner(mythBtn, 5)
+local mythStroke = addStroke(mythBtn, Color3.fromRGB(192, 152, 82), 1.3, 0.18)
 
 local mythKeyLbl = Instance.new("TextLabel")
 mythKeyLbl.Name = "SlotNumber"
@@ -38650,8 +39987,8 @@ mythKeyLbl.Position = UDim2.new(0, 6, 0, 4)
 mythKeyLbl.Size = UDim2.fromOffset(16, 14)
 mythKeyLbl.BackgroundTransparency = 1
 mythKeyLbl.Font = Enum.Font.GothamBold
-mythKeyLbl.Text = "9"
-mythKeyLbl.TextColor3 = Color3.fromRGB(232, 168, 255)
+mythKeyLbl.Text = "0"
+mythKeyLbl.TextColor3 = Color3.fromRGB(224, 188, 112)
 mythKeyLbl.TextSize = 11
 mythKeyLbl.TextXAlignment = Enum.TextXAlignment.Left
 mythKeyLbl.ZIndex = 3
@@ -38957,7 +40294,7 @@ addCorner(armorBg, 3)
 
 local armorFill = Instance.new("Frame")
 armorFill.Size = UDim2.fromScale(1, 1)
-armorFill.BackgroundColor3 = Color3.fromRGB(68, 196, 255)
+armorFill.BackgroundColor3 = Color3.fromRGB(86, 146, 186)
 armorFill.BorderSizePixel = 0
 armorFill.Parent = armorBg
 addCorner(armorFill, 3)
@@ -39684,22 +41021,22 @@ playerStateRemote.OnClientEvent:Connect(function(state)
 		end
 		mythNameLbl.Text = (mCfg and mCfg.ShortName) or showId
 		if mythEquipped then
-			mythBtn.BackgroundColor3 = Color3.fromRGB(54, 34, 74)
+			mythBtn.BackgroundColor3 = Color3.fromRGB(46, 40, 32)
 			mythBtn.BackgroundTransparency = 0.06
-			mythStroke.Color = Color3.fromRGB(255, 224, 102)
+			mythStroke.Color = Color3.fromRGB(218, 178, 92)
 			mythStroke.Thickness = 2
 			mythStroke.Transparency = 0
-			mythKeyLbl.TextColor3 = Color3.fromRGB(255, 255, 255)
-			mythNameLbl.TextColor3 = Color3.fromRGB(255, 255, 255)
+			mythKeyLbl.TextColor3 = Color3.fromRGB(246, 240, 228)
+			mythNameLbl.TextColor3 = Color3.fromRGB(246, 240, 228)
 			mythSelBar.Visible = true
 		else
-			mythBtn.BackgroundColor3 = Color3.fromRGB(28, 20, 38)
+			mythBtn.BackgroundColor3 = Color3.fromRGB(28, 26, 24)
 			mythBtn.BackgroundTransparency = 0.16
-			mythStroke.Color = mAccent
-			mythStroke.Thickness = 1.4
+			mythStroke.Color = Color3.fromRGB(148, 122, 74)
+			mythStroke.Thickness = 1.3
 			mythStroke.Transparency = 0.18
-			mythKeyLbl.TextColor3 = mAccent
-			mythNameLbl.TextColor3 = mAccent
+			mythKeyLbl.TextColor3 = Color3.fromRGB(218, 184, 114)
+			mythNameLbl.TextColor3 = Color3.fromRGB(218, 184, 114)
 			mythSelBar.Visible = false
 		end
 	else
@@ -40866,140 +42203,168 @@ powerupRemote.OnClientEvent:Connect(function(payload)
 end)
 
 -- =========================================================================
--- LIVE REALISTIC MILITARY HARDWARE CHROME & 10-THEME HUD RESTYLER
+-- MACHINED MILITARY AZIMUTH BEARING COMPASS (Flush above GunInfoPanel)
 -- =========================================================================
-local hardwareAccentBars: { Frame } = {}
-local hardwareBrackets: { Frame } = {}
-local hardwareLeds: { Frame } = {}
+local compassFrame = Instance.new("Frame")
+compassFrame.Name = "TacticalCompass"
+compassFrame.AnchorPoint = Vector2.new(1, 1)
+compassFrame.Position = UDim2.new(1, -16, 1, -112)
+compassFrame.Size = UDim2.fromOffset(224, 24)
+compassFrame.BackgroundColor3 = COLOR_SURFACE
+compassFrame.BackgroundTransparency = 0.14
+compassFrame.BorderSizePixel = 0
+compassFrame.ClipsDescendants = true
+compassFrame.Parent = hudGui
+addCorner(compassFrame, 5)
 
-local function addTacticalHardwareChrome(panel: GuiObject, addCorners: boolean, addLed: boolean)
-	if not panel:FindFirstChild("MilitaryGlassGrad") then
-		local g = Instance.new("UIGradient")
-		g.Name = "MilitaryGlassGrad"
-		g.Rotation = 90
-		g.Color = ColorSequence.new({
-			ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 255, 255)),
-			ColorSequenceKeypoint.new(0.45, Color3.fromRGB(232, 238, 246)),
-			ColorSequenceKeypoint.new(1, Color3.fromRGB(186, 196, 210)),
-		})
-		g.Parent = panel
-	end
+local compassHdgBox = Instance.new("TextLabel")
+compassHdgBox.Name = "HeadingBox"
+compassHdgBox.AnchorPoint = Vector2.new(0, 0.5)
+compassHdgBox.Position = UDim2.new(0, 6, 0.5, 0)
+compassHdgBox.Size = UDim2.fromOffset(58, 16)
+compassHdgBox.BackgroundColor3 = COLOR_SURFACE_DARK
+compassHdgBox.BorderSizePixel = 0
+compassHdgBox.Font = Enum.Font.Code
+compassHdgBox.Text = "HDG 000"
+compassHdgBox.TextColor3 = Color3.fromRGB(214, 178, 98)
+compassHdgBox.TextSize = 10
+compassHdgBox.ZIndex = 6
+compassHdgBox.Parent = compassFrame
+addCorner(compassHdgBox, 3)
 
-	-- Top 2px anodized illuminated trim bar
-	local topBar = Instance.new("Frame")
-	topBar.Name = "HardwareTopAccent"
-	topBar.Position = UDim2.new(0, 6, 0, 0)
-	topBar.Size = UDim2.new(1, -12, 0, 2)
-	topBar.BackgroundColor3 = Color3.fromRGB(78, 206, 255)
-	topBar.BackgroundTransparency = 0.18
-	topBar.BorderSizePixel = 0
-	topBar.ZIndex = 9
-	topBar.Parent = panel
-	table.insert(hardwareAccentBars, topBar)
+local compassTapeLbl = Instance.new("TextLabel")
+compassTapeLbl.Name = "BearingTape"
+compassTapeLbl.AnchorPoint = Vector2.new(1, 0.5)
+compassTapeLbl.Position = UDim2.new(1, -6, 0.5, 0)
+compassTapeLbl.Size = UDim2.new(1, -72, 0, 16)
+compassTapeLbl.BackgroundTransparency = 1
+compassTapeLbl.Font = Enum.Font.Code
+compassTapeLbl.Text = "345  |  N  |  015"
+compassTapeLbl.TextColor3 = Color3.fromRGB(224, 230, 236)
+compassTapeLbl.TextSize = 10
+compassTapeLbl.ZIndex = 5
+compassTapeLbl.Parent = compassFrame
 
-	if addCorners then
-		-- 4 crisp corner tactical reticle L-ticks (authentic military visor optics!)
-		local corners = {
-			{ x = 0, y = 0, ax = 0, ay = 0, ox = 2, oy = 2 },
-			{ x = 1, y = 0, ax = 1, ay = 0, ox = -2, oy = 2 },
-			{ x = 0, y = 1, ax = 0, ay = 1, ox = 2, oy = -2 },
-			{ x = 1, y = 1, ax = 1, ay = 1, ox = -2, oy = -2 },
-		}
-		for idx, c in ipairs(corners) do
-			local hBar = Instance.new("Frame")
-			hBar.Name = "TacBracketH_" .. tostring(idx)
-			hBar.AnchorPoint = Vector2.new(c.ax, c.ay)
-			hBar.Position = UDim2.new(c.x, c.ox, c.y, c.oy)
-			hBar.Size = UDim2.fromOffset(9, 2)
-			hBar.BackgroundColor3 = Color3.fromRGB(78, 206, 255)
-			hBar.BackgroundTransparency = 0.25
-			hBar.BorderSizePixel = 0
-			hBar.ZIndex = 10
-			hBar.Parent = panel
-			table.insert(hardwareBrackets, hBar)
+local compassNotch = Instance.new("Frame")
+compassNotch.Name = "LubberNotch"
+compassNotch.AnchorPoint = Vector2.new(0.5, 0)
+compassNotch.Position = UDim2.new(0.5, 31, 0, 2)
+compassNotch.Size = UDim2.fromOffset(2, 4)
+compassNotch.BackgroundColor3 = Color3.fromRGB(214, 178, 98)
+compassNotch.BorderSizePixel = 0
+compassNotch.ZIndex = 7
+compassNotch.Parent = compassFrame
 
-			local vBar = Instance.new("Frame")
-			vBar.Name = "TacBracketV_" .. tostring(idx)
-			vBar.AnchorPoint = Vector2.new(c.ax, c.ay)
-			vBar.Position = UDim2.new(c.x, c.ox, c.y, c.oy)
-			vBar.Size = UDim2.fromOffset(2, 9)
-			vBar.BackgroundColor3 = Color3.fromRGB(78, 206, 255)
-			vBar.BackgroundTransparency = 0.25
-			vBar.BorderSizePixel = 0
-			vBar.ZIndex = 10
-			vBar.Parent = panel
-			table.insert(hardwareBrackets, vBar)
-		end
-	end
-
-	if addLed then
-		local led = Instance.new("Frame")
-		led.Name = "TelemetryLED"
-		led.AnchorPoint = Vector2.new(1, 0)
-		led.Position = UDim2.new(1, -5, 0, 5)
-		led.Size = UDim2.fromOffset(5, 5)
-		led.BackgroundColor3 = Color3.fromRGB(78, 242, 168)
-		led.BorderSizePixel = 0
-		led.ZIndex = 11
-		led.Parent = panel
-		addCorner(led, 3)
-		table.insert(hardwareLeds, led)
-	end
+local COMPASS_MARKS: { [number]: string } = {
+	[0] = "N", [45] = "NE", [90] = "E", [135] = "SE",
+	[180] = "S", [225] = "SW", [270] = "W", [315] = "NW",
+}
+local function formatBearingMark(deg: number): string
+	local d = ((deg % 360) + 360) % 360
+	return COMPASS_MARKS[d] or string.format("%03d", d)
 end
 
-addTacticalHardwareChrome(baseHud, true, true)
-addTacticalHardwareChrome(survivorPanel, true, false)
-addTacticalHardwareChrome(gunPanel, true, true)
-addTacticalHardwareChrome(streakCard, false, false)
-addTacticalHardwareChrome(debriefCard, true, false)
+local lastCompassHeading = -1
+RunService.RenderStepped:Connect(function()
+	local cam = Workspace.CurrentCamera
+	if not cam then return end
+	local lv = cam.CFrame.LookVector
+	local deg = math.floor((math.deg(math.atan2(lv.X, -lv.Z)) + 360) % 360 + 0.5) % 360
+	if deg == lastCompassHeading then return end
+	lastCompassHeading = deg
+	local card = COMPASS_MARKS[math.floor(((deg + 22.5) % 360) / 45) * 45] or "N"
+	compassHdgBox.Text = string.format("%03d° %s", deg, card)
+	local snap = math.floor((deg + 7.5) / 15) * 15
+	compassTapeLbl.Text = string.format("%s · %s · [%s] · %s · %s",
+		formatBearingMark(snap - 30),
+		formatBearingMark(snap - 15),
+		formatBearingMark(snap),
+		formatBearingMark(snap + 15),
+		formatBearingMark(snap + 30))
+end)
 
--- Subtle 1.2s tactical LED telemetry heartbeat
+-- =========================================================================
+-- LIVE REALISTIC MILITARY HARDWARE CHASSIS & 20-THEME HUD RESTYLER (ZERO NEON!)
+-- =========================================================================
+local hudChassisHandles: { TacticalUIKit.ChassisHandle } = {}
+local hardwareLeds: { Frame } = {}
+
+local function registerHardwarePanel(panel: GuiObject, opts: TacticalUIKit.ChassisOptions)
+	local h = TacticalUIKit.ApplyChassis(panel, opts)
+	table.insert(hudChassisHandles, h)
+	if h.DiodeCore then
+		table.insert(hardwareLeds, h.DiodeCore)
+	end
+	return h
+end
+
+-- Apply machined anodized steel chassis, corner hex-rivets, recessed inner bevels & stencils
+registerHardwarePanel(baseHud, { Rivets = true, Diode = true, EtchLines = true, Stencil = "BASE-CMD // SEC-01", CornerRadius = 6 })
+registerHardwarePanel(survivorPanel, { Rivets = true, Diode = false, EtchLines = true, Stencil = "OP-TELEMETRY", CornerRadius = 6 })
+registerHardwarePanel(gunPanel, { Rivets = true, Diode = true, EtchLines = false, Stencil = "ORDNANCE // STAT", CornerRadius = 6 })
+registerHardwarePanel(compassFrame, { Rivets = true, Diode = false, EtchLines = false, CornerRadius = 5 })
+registerHardwarePanel(streakCard, { Rivets = false, Diode = false, EtchLines = false, CornerRadius = 6 })
+registerHardwarePanel(debriefCard, { Rivets = true, Diode = false, EtchLines = true, Stencil = "AAR // DEBRIEF", CornerRadius = 8 })
+registerHardwarePanel(bossBar, { Rivets = true, Diode = true, EtchLines = false, Stencil = "HVT // PRIORITY", CornerRadius = 6 })
+
+-- Recessed milled military gauges with etched 25% / 50% / 75% segment tick-marks
+TacticalUIKit.ApplyRecessedBar(baseBarBg, baseFill, 3)
+TacticalUIKit.ApplyRecessedBar(hpBg, hpFill, 3)
+TacticalUIKit.ApplyRecessedBar(armorBg, armorFill, 3)
+TacticalUIKit.ApplyRecessedBar(reloadBarBg, reloadBarFill, 0)
+TacticalUIKit.ApplyRecessedBar(bossBarBg, bossFill, 4)
+
+-- Physical machined push-buttons with top highlight rim & bottom bevel lip
+TacticalUIKit.ApplyTacticalButton(shopBtn)
+TacticalUIKit.ApplyTacticalButton(loadoutBtn)
+TacticalUIKit.ApplyTacticalButton(skipBtn)
+TacticalUIKit.ApplyTacticalButton(startEndlessBtn)
+
+-- Subtle brushed gunmetal finish on every backpack weapon slot
+for _, slot in pairs(backpackSlots) do
+	TacticalUIKit.ApplyBrushedMetal(slot.Button, 0.75)
+end
+TacticalUIKit.ApplyBrushedMetal(mythBtn, 0.75)
+mythStroke.Color = Color3.fromRGB(156, 126, 74)
+mythKeyLbl.TextColor3 = Color3.fromRGB(218, 188, 124)
+mythNameLbl.TextColor3 = Color3.fromRGB(218, 188, 124)
+mythSelBar.BackgroundColor3 = Color3.fromRGB(212, 178, 92)
+blackCoinsLabel.TextColor3 = Color3.fromRGB(196, 152, 212)
+
+-- Subtle 1.4s physical hardware diode pulse
 task.spawn(function()
 	local dim = false
 	while true do
-		task.wait(1.1)
+		task.wait(1.4)
 		dim = not dim
 		for _, led in ipairs(hardwareLeds) do
 			if led.Parent then
-				led.BackgroundTransparency = dim and 0.55 or 0.05
+				led.BackgroundTransparency = dim and 0.62 or 0.14
 			end
 		end
 	end
 end)
 
 local function applyUITheme(themeId: string)
-	local theme: any = nil
-	for _, t in ipairs(GameConfig.UIThemes or {}) do
-		if t.Id == themeId then theme = t break end
-	end
-	if not theme then return end
+	local theme = TacticalUIKit.GetTheme(themeId)
 	COLOR_SURFACE = theme.Surface
 	COLOR_SURFACE_DARK = theme.SurfaceDark
 	COLOR_BORDER = theme.Border
+	COLOR_BORDER_SELECTED = theme.Accent
 
-	baseHud.BackgroundColor3 = theme.Surface
-	baseStroke.Color = theme.Border
-	survivorPanel.BackgroundColor3 = theme.Surface
-	local survStroke = survivorPanel:FindFirstChildOfClass("UIStroke")
-	if survStroke then survStroke.Color = theme.Border end
-	gunPanel.BackgroundColor3 = theme.Surface
-	local gunStroke = gunPanel:FindFirstChildOfClass("UIStroke")
-	if gunStroke then gunStroke.Color = theme.Border end
+	for _, h in ipairs(hudChassisHandles) do
+		h:ApplyTheme(theme)
+	end
 	streakCard.BackgroundColor3 = theme.SurfaceDark
 	debriefCard.BackgroundColor3 = theme.SurfaceDark
 	gunNameLabel.TextColor3 = theme.TextPrimary
 	waveLabel.TextColor3 = theme.Accent
-
-	for _, bar in ipairs(hardwareAccentBars) do
-		if bar.Parent then bar.BackgroundColor3 = theme.Accent end
-	end
-	for _, br in ipairs(hardwareBrackets) do
-		if br.Parent then br.BackgroundColor3 = theme.Accent end
-	end
-	for _, led in ipairs(hardwareLeds) do
-		if led.Parent then led.BackgroundColor3 = theme.Accent end
-	end
 	skinTelemetryLabel.TextColor3 = theme.Accent
+	mythSelBar.BackgroundColor3 = theme.Accent
+	compassHdgBox.BackgroundColor3 = theme.SurfaceDark
+	compassHdgBox.TextColor3 = theme.Accent
+	compassNotch.BackgroundColor3 = theme.Accent
+	compassTapeLbl.TextColor3 = theme.TextPrimary
 end
 
 local currentHotbarSkinId = "Standard"
@@ -41072,7 +42437,7 @@ end
 </Properties>
 
 </Item>
-<Item class="LocalScript" referent="RBX000987">
+<Item class="LocalScript" referent="RBX000988">
 <Properties>
 <string name="Name">InventoryUI</string>
 <ProtectedString name="Source"><![CDATA[--!strict
@@ -41092,6 +42457,7 @@ local playerGui = localPlayer:WaitForChild("PlayerGui")
 local shared = ReplicatedStorage:WaitForChild("Shared")
 local GameConfig = require(shared:WaitForChild("GameConfig"))
 local WeaponIconFactory = require(shared:WaitForChild("WeaponIconFactory"))
+local TacticalUIKit = require(shared:WaitForChild("TacticalUIKit"))
 
 local remotes = ReplicatedStorage:WaitForChild("Remotes")
 local equipWeaponRemote = remotes:WaitForChild("EquipWeapon") :: RemoteEvent
@@ -41102,8 +42468,8 @@ local cosmeticRemote = remotes:WaitForChild("CosmeticUpdate") :: RemoteEvent
 local cosmeticActionRemote = remotes:WaitForChild("CosmeticAction") :: RemoteFunction
 
 local ALL_WEAPON_IDS = {
-	"Pistol", "SMG", "Shotgun", "Rifle", "Marksman", "KrissVector", "AutoShotgun", "HeavyLMG",
-	"VoidReaper", "HellfireMinigun", "Thunderstrike", "ShadowExecutioner", "ApocalypseLauncher", "HyperionRailgun", "CryoCannon", "SolarisLance",
+	"Pistol", "SMG", "Shotgun", "Rifle", "Marksman", "KrissVector", "AutoShotgun", "HeavyLMG", "ScarHeavy", "BarrettM82",
+	"VoidReaper", "HellfireMinigun", "Thunderstrike", "ShadowExecutioner", "ApocalypseLauncher", "HyperionRailgun", "CryoCannon", "SolarisLance", "NemesisGauss", "AegisValkyrie",
 }
 
 local ownedWeaponsMap: { [string]: boolean } = { Pistol = true }
@@ -41168,28 +42534,19 @@ local modal = Instance.new("Frame")
 modal.Name = "LoadoutModal"
 modal.AnchorPoint = Vector2.new(0.5, 0.5)
 modal.Position = UDim2.new(0.5, 0, 0.5, 0)
-modal.Size = UDim2.fromOffset(760, 470)
-modal.BackgroundColor3 = Color3.fromRGB(18, 21, 26)
-modal.BackgroundTransparency = 0.04
+modal.Size = UDim2.fromOffset(764, 480)
+modal.BackgroundColor3 = Color3.fromRGB(26, 29, 33)
+modal.BackgroundTransparency = 0.03
 modal.BorderSizePixel = 0
 modal.Visible = false
 modal.Parent = gui
-addCorner(modal, 10)
-local modalStroke = addStroke(modal, Color3.fromRGB(82, 198, 255), 1.8, 0.16)
-local modalGrad = Instance.new("UIGradient")
-modalGrad.Rotation = 90
-modalGrad.Color = ColorSequence.new({
-	ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 255, 255)),
-	ColorSequenceKeypoint.new(1, Color3.fromRGB(202, 210, 220)),
+addCorner(modal, 7)
+local loadoutChassis = TacticalUIKit.ApplyChassis(modal, {
+	Rivets = true, Diode = true, EtchLines = true, Stencil = "LOADOUT // SEC-09", CornerRadius = 7,
 })
-modalGrad.Parent = modal
-local modalTopBar = Instance.new("Frame")
+local modalStroke = loadoutChassis.Stroke or addStroke(modal, Color3.fromRGB(84, 91, 100), 1.2, 0.14)
+local modalTopBar = loadoutChassis.TopAccent or Instance.new("Frame")
 modalTopBar.Name = "LoadoutTopAccent"
-modalTopBar.Position = UDim2.new(0, 12, 0, 0)
-modalTopBar.Size = UDim2.new(1, -24, 0, 2)
-modalTopBar.BackgroundColor3 = Color3.fromRGB(82, 198, 255)
-modalTopBar.BorderSizePixel = 0
-modalTopBar.Parent = modal
 
 local titleLbl = Instance.new("TextLabel")
 titleLbl.Position = UDim2.new(0, 22, 0, 14)
@@ -41247,7 +42604,7 @@ tabArsenalBtn.Size = UDim2.fromOffset(172, 26)
 tabArsenalBtn.BackgroundColor3 = Color3.fromRGB(36, 98, 152)
 tabArsenalBtn.BorderSizePixel = 0
 tabArsenalBtn.Font = Enum.Font.GothamBlack
-tabArsenalBtn.Text = "ARSENAL (16 WEAPONS)"
+tabArsenalBtn.Text = "ARSENAL (20 WEAPONS)"
 tabArsenalBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
 tabArsenalBtn.TextSize = 11
 tabArsenalBtn.Parent = tabRow
@@ -41260,7 +42617,7 @@ tabContractsBtn.Size = UDim2.fromOffset(196, 26)
 tabContractsBtn.BackgroundColor3 = Color3.fromRGB(32, 36, 44)
 tabContractsBtn.BorderSizePixel = 0
 tabContractsBtn.Font = Enum.Font.GothamBlack
-tabContractsBtn.Text = "TACTICAL CONTRACTS (0/22)"
+tabContractsBtn.Text = "TACTICAL CONTRACTS (0/28)"
 tabContractsBtn.TextColor3 = Color3.fromRGB(186, 196, 210)
 tabContractsBtn.TextSize = 11
 tabContractsBtn.Parent = tabRow
@@ -41273,11 +42630,15 @@ tabSkinsBtn.Size = UDim2.fromOffset(204, 26)
 tabSkinsBtn.BackgroundColor3 = Color3.fromRGB(32, 36, 44)
 tabSkinsBtn.BorderSizePixel = 0
 tabSkinsBtn.Font = Enum.Font.GothamBlack
-tabSkinsBtn.Text = "SKINS & UI THEMES (30)"
+tabSkinsBtn.Text = "SKINS & UI THEMES (46)"
 tabSkinsBtn.TextColor3 = Color3.fromRGB(186, 196, 210)
 tabSkinsBtn.TextSize = 11
 tabSkinsBtn.Parent = tabRow
 addCorner(tabSkinsBtn, 5)
+TacticalUIKit.ApplyTacticalButton(tabArsenalBtn)
+TacticalUIKit.ApplyTacticalButton(tabContractsBtn)
+TacticalUIKit.ApplyTacticalButton(tabSkinsBtn)
+TacticalUIKit.ApplyTacticalButton(closeBtn)
 
 -- Round 5: Live 3D Rotating Gun Skin Showcase & Filter Bar (visible exclusively inside Skins tab!)
 local skinsStage = Instance.new("Frame")
@@ -41348,9 +42709,9 @@ local function makeFilterBtn(name: string, xOff: number, w: number, text: string
 	return b
 end
 
-local filterAllBtn = makeFilterBtn("FilterAll", 0, 96, "ALL (30)")
+local filterAllBtn = makeFilterBtn("FilterAll", 0, 96, "ALL (34)")
 local filterWeaponsBtn = makeFilterBtn("FilterWeapons", 104, 150, "3D GUN SKINS (18)")
-local filterThemesBtn = makeFilterBtn("FilterThemes", 262, 160, "MILITARY UI THEMES (12)")
+local filterThemesBtn = makeFilterBtn("FilterThemes", 262, 160, "MILITARY UI THEMES (16)")
 
 local stageActiveViewport: ViewportFrame? = nil
 local stageSpinAngle = 0
@@ -41584,34 +42945,52 @@ local function renderLoadout()
 		local function addCosmeticCard(kind: string, entry: any, isOwned: boolean, isEquipped: boolean, swatchCol: Color3)
 			local card = Instance.new("Frame")
 			card.Name = kind .. "_" .. tostring(entry.Id)
-			card.BackgroundColor3 = isEquipped and Color3.fromRGB(30, 38, 52) or Color3.fromRGB(22, 26, 34)
+			card.BackgroundColor3 = isEquipped and Color3.fromRGB(36, 41, 48) or Color3.fromRGB(28, 31, 36)
 			card.BorderSizePixel = 0
 			card.Parent = scroll
-			addCorner(card, 7)
-			addStroke(card, isEquipped and Color3.fromRGB(255, 224, 96) or swatchCol, isEquipped and 2 or 1.2, isEquipped and 0.05 or 0.32)
+			addCorner(card, 6)
+			local mutedSw = swatchCol:Lerp(Color3.fromRGB(172, 178, 186), 0.25)
+			addStroke(card, isEquipped and Color3.fromRGB(212, 178, 92) or mutedSw, isEquipped and 1.6 or 1.0, isEquipped and 0.08 or 0.42)
+			TacticalUIKit.ApplyCardPlate(card, isEquipped and Color3.fromRGB(212, 178, 92) or mutedSw)
 
 			local sw = Instance.new("Frame")
 			sw.Position = UDim2.new(0, 10, 0, 10)
-			sw.Size = UDim2.fromOffset(34, 30)
+			sw.Size = UDim2.fromOffset(36, 32)
 			sw.BackgroundColor3 = (kind == "UITheme" and entry.Surface) or (entry.BodyColor or swatchCol)
 			sw.BorderSizePixel = 0
 			sw.ClipsDescendants = true
 			sw.Parent = card
-			addCorner(sw, 5)
-			addStroke(sw, (kind == "UITheme" and entry.Border) or swatchCol, 1.4, 0.15)
+			addCorner(sw, 4)
+			addStroke(sw, (kind == "UITheme" and entry.Border) or swatchCol, 1.2, 0.15)
+			TacticalUIKit.ApplyBrushedMetal(sw, 0.85)
 			if kind == "UITheme" then
-				-- Miniature 3-band Military HUD hardware bezel preview!
+				-- Realistic 4-layer beveled military hardware bezel miniature!
 				local topStrip = Instance.new("Frame")
-				topStrip.Size = UDim2.new(1, 0, 0, 5)
+				topStrip.Size = UDim2.new(1, -6, 0, 2)
+				topStrip.Position = UDim2.new(0, 3, 0, 2)
 				topStrip.BackgroundColor3 = entry.Accent or swatchCol
+				topStrip.BackgroundTransparency = 0.22
 				topStrip.BorderSizePixel = 0
 				topStrip.Parent = sw
+				for _, rx in ipairs({ 3, 31 }) do
+					local rv = Instance.new("Frame")
+					rv.Position = UDim2.fromOffset(rx, 26)
+					rv.Size = UDim2.fromOffset(2, 2)
+					rv.BackgroundColor3 = entry.Border or swatchCol
+					rv.BorderSizePixel = 0
+					rv.Parent = sw
+				end
 				local barMock = Instance.new("Frame")
-				barMock.Position = UDim2.new(0, 4, 1, -9)
-				barMock.Size = UDim2.new(1, -8, 0, 4)
-				barMock.BackgroundColor3 = entry.Border or swatchCol
+				barMock.Position = UDim2.new(0, 5, 0, 12)
+				barMock.Size = UDim2.new(1, -10, 0, 6)
+				barMock.BackgroundColor3 = entry.SurfaceDark or Color3.fromRGB(14, 16, 19)
 				barMock.BorderSizePixel = 0
 				barMock.Parent = sw
+				local barIn = Instance.new("Frame")
+				barIn.Size = UDim2.fromScale(0.72, 1)
+				barIn.BackgroundColor3 = entry.Accent or swatchCol
+				barIn.BorderSizePixel = 0
+				barIn.Parent = barMock
 			else
 				-- Dual-tone Weapon Skin Body + Accent coating preview chip!
 				local accentHalf = Instance.new("Frame")
@@ -41849,15 +43228,13 @@ filterThemesBtn.MouseButton1Click:Connect(function()
 end)
 
 local function applyLoadoutTheme(themeId: string)
-	for _, t in ipairs(GameConfig.UIThemes or {}) do
-		if t.Id == themeId then
-			modal.BackgroundColor3 = t.Surface
-			modalStroke.Color = t.Border
-			titleLbl.TextColor3 = t.Accent
-			modalTopBar.BackgroundColor3 = t.Accent
-			return
-		end
-	end
+	local t = TacticalUIKit.GetTheme(themeId)
+	loadoutChassis:ApplyTheme(t)
+	titleLbl.TextColor3 = t.Accent
+	statsBar.BackgroundColor3 = t.SurfaceDark
+	scroll.BackgroundColor3 = t.SurfaceDark
+	skinsStage.BackgroundColor3 = t.SurfaceDark
+	stageStroke.Color = t.Border
 end
 
 cosmeticRemote.OnClientEvent:Connect(function(payload)
@@ -41909,7 +43286,7 @@ end)
 </Properties>
 
 </Item>
-<Item class="LocalScript" referent="RBX000988">
+<Item class="LocalScript" referent="RBX000989">
 <Properties>
 <string name="Name">MilestoneAndEventUI</string>
 <ProtectedString name="Source"><![CDATA[--!strict
@@ -41929,6 +43306,7 @@ local remotes = ReplicatedStorage:WaitForChild("Remotes")
 local sharedFolder = ReplicatedStorage:WaitForChild("Shared")
 local GameConfig = require(sharedFolder:WaitForChild("GameConfig"))
 local WeaponAudio = require(sharedFolder:WaitForChild("WeaponAudio"))
+local TacticalUIKit = require(sharedFolder:WaitForChild("TacticalUIKit"))
 local milestoneRemote = remotes:WaitForChild("MilestoneUnlocked") :: RemoteEvent
 local claimMilestoneRemote = remotes:WaitForChild("ClaimMilestoneReward") :: RemoteFunction
 local worldEventRemote = remotes:WaitForChild("WorldEventUpdate") :: RemoteEvent
@@ -42000,15 +43378,13 @@ eventCard.BackgroundTransparency = 0.08
 eventCard.BorderSizePixel = 0
 eventCard.Visible = false
 eventCard.Parent = gui
-addCorner(eventCard, 7)
-local eventStroke = addStroke(eventCard, Color3.fromRGB(255, 186, 56), 1.8, 0.14)
-local eventTopAccent = Instance.new("Frame")
+addCorner(eventCard, 6)
+local eventChassis = TacticalUIKit.ApplyChassis(eventCard, {
+	Rivets = true, Diode = true, EtchLines = false, Stencil = "DISPATCH // EVENT", CornerRadius = 6,
+})
+local eventStroke = eventChassis.Stroke or addStroke(eventCard, Color3.fromRGB(168, 134, 68), 1.3, 0.18)
+local eventTopAccent = eventChassis.TopAccent or Instance.new("Frame")
 eventTopAccent.Name = "EventTopAccent"
-eventTopAccent.Position = UDim2.new(0, 10, 0, 0)
-eventTopAccent.Size = UDim2.new(1, -20, 0, 2)
-eventTopAccent.BackgroundColor3 = Color3.fromRGB(255, 186, 56)
-eventTopAccent.BorderSizePixel = 0
-eventTopAccent.Parent = eventCard
 
 Workspace:GetAttributeChangedSignal("OuterWorldUnlocked"):Connect(function()
 	eventCard.Position = UDim2.new(0, 16, 0, (Workspace:GetAttribute("OuterWorldUnlocked") == true) and 118 or 56)
@@ -42064,15 +43440,13 @@ mileCard.BackgroundTransparency = 0.05
 mileCard.BorderSizePixel = 0
 mileCard.Visible = false
 mileCard.Parent = gui
-addCorner(mileCard, 9)
-local mileStroke = addStroke(mileCard, Color3.fromRGB(255, 198, 56), 2, 0.1)
-local mileTopAccent = Instance.new("Frame")
+addCorner(mileCard, 7)
+local mileChassis = TacticalUIKit.ApplyChassis(mileCard, {
+	Rivets = true, Diode = false, EtchLines = true, Stencil = "COMMENDATION", CornerRadius = 7,
+})
+local mileStroke = mileChassis.Stroke or addStroke(mileCard, Color3.fromRGB(168, 134, 68), 1.4, 0.14)
+local mileTopAccent = mileChassis.TopAccent or Instance.new("Frame")
 mileTopAccent.Name = "MilestoneTopAccent"
-mileTopAccent.Position = UDim2.new(0, 12, 0, 0)
-mileTopAccent.Size = UDim2.new(1, -24, 0, 2)
-mileTopAccent.BackgroundColor3 = Color3.fromRGB(255, 198, 56)
-mileTopAccent.BorderSizePixel = 0
-mileTopAccent.Parent = mileCard
 
 local mileScale = Instance.new("UIScale")
 mileScale.Scale = 1
@@ -42127,7 +43501,8 @@ claimBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
 claimBtn.TextSize = 13
 claimBtn.AutoButtonColor = true
 claimBtn.Parent = mileCard
-addCorner(claimBtn, 6)
+addCorner(claimBtn, 5)
+TacticalUIKit.ApplyTacticalButton(claimBtn)
 
 local activeMilestoneWave = 0
 local mileQueue: { any } = {}
@@ -42192,8 +43567,11 @@ contractToast.BorderSizePixel = 0
 contractToast.Visible = false
 contractToast.ZIndex = 38
 contractToast.Parent = gui
-addCorner(contractToast, 8)
-local ctStroke = addStroke(contractToast, Color3.fromRGB(255, 206, 62), 2, 0.08)
+addCorner(contractToast, 6)
+local contractChassis = TacticalUIKit.ApplyChassis(contractToast, {
+	Rivets = false, Diode = false, EtchLines = false, Stencil = "CONTRACT // VERIFIED", CornerRadius = 6,
+})
+local ctStroke = contractChassis.Stroke or addStroke(contractToast, Color3.fromRGB(168, 134, 68), 1.4, 0.12)
 
 local ctScale = Instance.new("UIScale")
 ctScale.Scale = 1
@@ -42284,17 +43662,12 @@ contractRemote.OnClientEvent:Connect(function(payload)
 	end
 end)
 
--- Round 5: Live Military UI Theme integration for Event, Milestone & Contract Cards!
+-- Round 5/6: Live Military Hardware UI Theme integration for Event, Milestone & Contract Cards!
 local function applyNotificationUITheme(themeId: string)
-	local theme: any = nil
-	for _, t in ipairs(GameConfig.UIThemes or {}) do
-		if t.Id == themeId then theme = t break end
-	end
-	if not theme then return end
-	eventCard.BackgroundColor3 = theme.Surface
-	eventTopAccent.BackgroundColor3 = theme.Accent
-	mileCard.BackgroundColor3 = theme.Surface
-	mileTopAccent.BackgroundColor3 = theme.Accent
+	local theme = TacticalUIKit.GetTheme(themeId)
+	eventChassis:ApplyTheme(theme)
+	mileChassis:ApplyTheme(theme)
+	contractChassis:ApplyTheme(theme)
 	contractToast.BackgroundColor3 = theme.SurfaceDark
 	mileTitle.TextColor3 = theme.TextPrimary
 	ctTitle.TextColor3 = theme.TextPrimary
@@ -42315,7 +43688,7 @@ end
 </Properties>
 
 </Item>
-<Item class="LocalScript" referent="RBX000989">
+<Item class="LocalScript" referent="RBX000990">
 <Properties>
 <string name="Name">ShopUI</string>
 <ProtectedString name="Source"><![CDATA[--!strict
@@ -42334,28 +43707,29 @@ local playerGui = localPlayer:WaitForChild("PlayerGui")
 local sharedFolder = ReplicatedStorage:WaitForChild("Shared")
 local GameConfig = require(sharedFolder:WaitForChild("GameConfig"))
 local WeaponIconFactory = require(sharedFolder:WaitForChild("WeaponIconFactory"))
+local TacticalUIKit = require(sharedFolder:WaitForChild("TacticalUIKit"))
 
 local remotes = ReplicatedStorage:WaitForChild("Remotes")
 local buyItemRemote = remotes:WaitForChild("BuyItem") :: RemoteFunction
 local playerStateRemote = remotes:WaitForChild("PlayerStateUpdate") :: RemoteEvent
 
--- Cohesive Roblox-native palette matching HUDController
-local COLOR_BG = Color3.fromRGB(25, 27, 29)
-local COLOR_HEADER = Color3.fromRGB(31, 34, 38)
-local COLOR_CARD = Color3.fromRGB(35, 38, 42)
-local COLOR_ICON_BG = Color3.fromRGB(26, 28, 32)
-local COLOR_BORDER = Color3.fromRGB(64, 68, 74)
-local COLOR_BORDER_SUBTLE = Color3.fromRGB(54, 58, 64)
-local COLOR_TEXT_PRIMARY = Color3.fromRGB(242, 244, 247)
-local COLOR_TEXT_SECONDARY = Color3.fromRGB(168, 174, 182)
+-- Realistic Military Requisition Terminal Palette (matte gunmetal, anodized steel & OD green)
+local COLOR_BG = Color3.fromRGB(26, 29, 33)
+local COLOR_HEADER = Color3.fromRGB(18, 20, 23)
+local COLOR_CARD = Color3.fromRGB(32, 36, 41)
+local COLOR_ICON_BG = Color3.fromRGB(16, 18, 21)
+local COLOR_BORDER = Color3.fromRGB(84, 91, 100)
+local COLOR_BORDER_SUBTLE = Color3.fromRGB(58, 63, 70)
+local COLOR_TEXT_PRIMARY = Color3.fromRGB(232, 236, 240)
+local COLOR_TEXT_SECONDARY = Color3.fromRGB(164, 170, 178)
 local COLOR_TEXT_MUTED = Color3.fromRGB(116, 122, 130)
-local COLOR_BUY = Color3.fromRGB(0, 168, 98)
-local COLOR_EQUIP = Color3.fromRGB(0, 118, 224)
-local COLOR_EQUIPPED = Color3.fromRGB(54, 60, 68)
-local COLOR_DISABLED = Color3.fromRGB(48, 52, 58)
-local COLOR_GOLD = Color3.fromRGB(242, 201, 76)
-local COLOR_ERROR = Color3.fromRGB(224, 92, 92)
-local COLOR_OK = Color3.fromRGB(88, 212, 132)
+local COLOR_BUY = Color3.fromRGB(48, 122, 78)
+local COLOR_EQUIP = Color3.fromRGB(52, 98, 140)
+local COLOR_EQUIPPED = Color3.fromRGB(52, 57, 64)
+local COLOR_DISABLED = Color3.fromRGB(44, 48, 54)
+local COLOR_GOLD = Color3.fromRGB(212, 178, 92)
+local COLOR_ERROR = Color3.fromRGB(196, 82, 82)
+local COLOR_OK = Color3.fromRGB(92, 178, 118)
 
 -- Synced player state
 local coins = GameConfig.Match.StartingCoins
@@ -42439,29 +43813,19 @@ local modal = Instance.new("Frame")
 modal.Name = "ShopModal"
 modal.AnchorPoint = Vector2.new(0.5, 0.5)
 modal.Position = UDim2.fromScale(0.5, 0.5)
-modal.Size = UDim2.fromOffset(660, 464)
+modal.Size = UDim2.fromOffset(676, 496)
 modal.BackgroundColor3 = COLOR_BG
 modal.BackgroundTransparency = 0.03
 modal.BorderSizePixel = 0
 modal.ClipsDescendants = true
 modal.Parent = backdrop
-addCorner(modal, 8)
-local modalStroke = addStroke(modal, COLOR_BORDER, 1, 0.15)
-local modalGrad = Instance.new("UIGradient")
-modalGrad.Rotation = 90
-modalGrad.Color = ColorSequence.new({
-	ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 255, 255)),
-	ColorSequenceKeypoint.new(1, Color3.fromRGB(205, 212, 220)),
+addCorner(modal, 7)
+local shopChassis = TacticalUIKit.ApplyChassis(modal, {
+	Rivets = true, Diode = true, EtchLines = true, Stencil = "ARMORY // REQ-04", CornerRadius = 7,
 })
-modalGrad.Parent = modal
-local shopTopAccent = Instance.new("Frame")
+local modalStroke = shopChassis.Stroke or addStroke(modal, COLOR_BORDER, 1.2, 0.14)
+local shopTopAccent = shopChassis.TopAccent or Instance.new("Frame")
 shopTopAccent.Name = "ShopTopAccent"
-shopTopAccent.Position = UDim2.new(0, 12, 0, 0)
-shopTopAccent.Size = UDim2.new(1, -24, 0, 2)
-shopTopAccent.BackgroundColor3 = COLOR_GOLD
-shopTopAccent.BorderSizePixel = 0
-shopTopAccent.ZIndex = 6
-shopTopAccent.Parent = modal
 
 -- Top Header Bar
 local header = Instance.new("Frame")
@@ -42515,7 +43879,8 @@ closeBtn.TextColor3 = COLOR_TEXT_PRIMARY
 closeBtn.TextSize = 13
 closeBtn.AutoButtonColor = true
 closeBtn.Parent = header
-addCorner(closeBtn, 6)
+addCorner(closeBtn, 5)
+TacticalUIKit.ApplyTacticalButton(closeBtn)
 
 closeBtn.MouseButton1Click:Connect(function()
 	localPlayer:SetAttribute("ShopOpen", false)
@@ -42534,7 +43899,7 @@ gridScroll.AutomaticCanvasSize = Enum.AutomaticSize.Y
 gridScroll.Parent = modal
 
 local gridLayout = Instance.new("UIGridLayout")
-gridLayout.CellSize = UDim2.fromOffset(304, 86)
+gridLayout.CellSize = UDim2.fromOffset(312, 102)
 gridLayout.CellPadding = UDim2.fromOffset(10, 10)
 gridLayout.SortOrder = Enum.SortOrder.LayoutOrder
 gridLayout.FillDirectionMaxCells = 2
@@ -42654,17 +44019,18 @@ for order, item in ipairs(GameConfig.ShopItems) do
 	tile.BorderSizePixel = 0
 	tile.Parent = gridScroll
 	addCorner(tile, 6)
-	addStroke(tile, COLOR_BORDER_SUBTLE, 1, 0.25)
+	addStroke(tile, COLOR_BORDER_SUBTLE, 1, 0.22)
+	TacticalUIKit.ApplyCardPlate(tile)
 
-	-- Native 3D ViewportFrame preview box
+	-- Native 3D ViewportFrame preview box (recessed dark bay)
 	local iconBox = Instance.new("Frame")
-	iconBox.Position = UDim2.new(0, 10, 0.5, -31)
-	iconBox.Size = UDim2.fromOffset(62, 62)
+	iconBox.Position = UDim2.new(0, 10, 0.5, -34)
+	iconBox.Size = UDim2.fromOffset(66, 68)
 	iconBox.BackgroundColor3 = COLOR_ICON_BG
 	iconBox.BorderSizePixel = 0
 	iconBox.Parent = tile
 	addCorner(iconBox, 5)
-	addStroke(iconBox, COLOR_BORDER_SUBTLE, 1, 0.35)
+	addStroke(iconBox, Color3.fromRGB(14, 16, 19), 1.2, 0.2)
 
 	WeaponIconFactory.CreateIcon(
 		item.Id,
@@ -42687,8 +44053,8 @@ for order, item in ipairs(GameConfig.ShopItems) do
 	nameLbl.Parent = tile
 
 	local descLbl = Instance.new("TextLabel")
-	descLbl.Position = UDim2.new(0, 82, 0, 26)
-	descLbl.Size = UDim2.new(1, -92, 0, 24)
+	descLbl.Position = UDim2.new(0, 84, 0, 25)
+	descLbl.Size = UDim2.new(1, -94, 0, item.Category == "Weapon" and 16 or 34)
 	descLbl.BackgroundTransparency = 1
 	descLbl.Font = Enum.Font.SourceSans
 	descLbl.Text = item.Description
@@ -42700,19 +44066,75 @@ for order, item in ipairs(GameConfig.ShopItems) do
 	descLbl.TextTruncate = Enum.TextTruncate.AtEnd
 	descLbl.Parent = tile
 
+	-- Real military ballistic spec bars (DMG / RPM / MAG) on every Weapon card!
+	if item.Category == "Weapon" then
+		local wCfg = GameConfig.Weapons[item.Id]
+		if wCfg then
+			local statsRow = Instance.new("Frame")
+			statsRow.Name = "BallisticSpecBars"
+			statsRow.Position = UDim2.new(0, 84, 0, 44)
+			statsRow.Size = UDim2.new(1, -94, 0, 20)
+			statsRow.BackgroundTransparency = 1
+			statsRow.Parent = tile
+
+			local dmgTotal = (wCfg.Damage or 20) * (wCfg.Pellets or 1)
+			local rpm = math.floor(60 / math.max(0.05, wCfg.FireRate or 0.2))
+			local specs = {
+				{ Tag = "DMG", Frac = math.clamp(dmgTotal / 140, 0.12, 1), Col = Color3.fromRGB(198, 126, 78) },
+				{ Tag = "RPM", Frac = math.clamp(rpm / 900, 0.12, 1), Col = Color3.fromRGB(132, 174, 204) },
+				{ Tag = "MAG", Frac = math.clamp((wCfg.MagSize or 12) / 95, 0.10, 1), Col = Color3.fromRGB(118, 178, 128) },
+			}
+			for sIdx, sp in ipairs(specs) do
+				local xFrac = (sIdx - 1) / 3
+				local holder = Instance.new("Frame")
+				holder.Position = UDim2.fromScale(xFrac, 0)
+				holder.Size = UDim2.new(1 / 3, -4, 1, 0)
+				holder.BackgroundTransparency = 1
+				holder.Parent = statsRow
+
+				local sl = Instance.new("TextLabel")
+				sl.Size = UDim2.new(1, 0, 0, 10)
+				sl.BackgroundTransparency = 1
+				sl.Font = Enum.Font.Code
+				sl.Text = sp.Tag
+				sl.TextColor3 = COLOR_TEXT_MUTED
+				sl.TextSize = 9
+				sl.TextXAlignment = Enum.TextXAlignment.Left
+				sl.Parent = holder
+
+				local barBg = Instance.new("Frame")
+				barBg.Position = UDim2.new(0, 0, 0, 12)
+				barBg.Size = UDim2.new(1, 0, 0, 5)
+				barBg.BackgroundColor3 = Color3.fromRGB(16, 18, 21)
+				barBg.BorderSizePixel = 0
+				barBg.Parent = holder
+				addCorner(barBg, 2)
+
+				local barF = Instance.new("Frame")
+				barF.Size = UDim2.fromScale(sp.Frac, 1)
+				barF.BackgroundColor3 = sp.Col
+				barF.BorderSizePixel = 0
+				barF.Parent = barBg
+				addCorner(barF, 2)
+				TacticalUIKit.ApplyRecessedBar(barBg, barF, 0)
+			end
+		end
+	end
+
 	local buyBtn = Instance.new("TextButton")
 	buyBtn.AnchorPoint = Vector2.new(0, 1)
-	buyBtn.Position = UDim2.new(0, 82, 1, -8)
-	buyBtn.Size = UDim2.new(1, -92, 0, 24)
+	buyBtn.Position = UDim2.new(0, 84, 1, -8)
+	buyBtn.Size = UDim2.new(1, -94, 0, 24)
 	buyBtn.BackgroundColor3 = COLOR_BUY
 	buyBtn.BorderSizePixel = 0
 	buyBtn.Font = Enum.Font.GothamBold
 	buyBtn.Text = "Buy"
-	buyBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+	buyBtn.TextColor3 = Color3.fromRGB(240, 244, 248)
 	buyBtn.TextSize = 12
 	buyBtn.AutoButtonColor = true
 	buyBtn.Parent = tile
 	addCorner(buyBtn, 5)
+	TacticalUIKit.ApplyTacticalButton(buyBtn)
 
 	buyBtn.MouseButton1Click:Connect(function()
 		if isPurchasing then
@@ -42789,19 +44211,13 @@ end)
 
 -- Realistic Military UI Theme & 3D Weapon Skin live sync
 local function applyShopTheme(themeId: string)
-	for _, t in ipairs(GameConfig.UIThemes or {}) do
-		if t.Id == themeId then
-			modal.BackgroundColor3 = t.Surface
-			header.BackgroundColor3 = t.SurfaceDark
-			footer.BackgroundColor3 = t.SurfaceDark
-			modalStroke.Color = t.Border
-			titleLabel.TextColor3 = t.Accent
-			shopTopAccent.BackgroundColor3 = t.Accent
-			headerDivider.BackgroundColor3 = t.Border
-			footerDivider.BackgroundColor3 = t.Border
-			return
-		end
-	end
+	local t = TacticalUIKit.GetTheme(themeId)
+	shopChassis:ApplyTheme(t)
+	header.BackgroundColor3 = t.SurfaceDark
+	footer.BackgroundColor3 = t.SurfaceDark
+	titleLabel.TextColor3 = t.Accent
+	headerDivider.BackgroundColor3 = t.Border
+	footerDivider.BackgroundColor3 = t.Border
 end
 
 local function refreshShopWeaponIcons(skinId: string)
@@ -42840,7 +44256,7 @@ refreshCards()
 </Properties>
 
 </Item>
-<Item class="LocalScript" referent="RBX000990">
+<Item class="LocalScript" referent="RBX000991">
 <Properties>
 <string name="Name">SprintController</string>
 <ProtectedString name="Source"><![CDATA[--!strict
@@ -43032,7 +44448,7 @@ end)
 </Properties>
 
 </Item>
-<Item class="LocalScript" referent="RBX000991">
+<Item class="LocalScript" referent="RBX000992">
 <Properties>
 <string name="Name">TacticalRadar</string>
 <ProtectedString name="Source"><![CDATA[--!strict
@@ -43055,6 +44471,7 @@ local localPlayer = Players.LocalPlayer
 local playerGui = localPlayer:WaitForChild("PlayerGui")
 local shared = ReplicatedStorage:WaitForChild("Shared")
 local GameConfig = require(shared:WaitForChild("GameConfig"))
+local TacticalUIKit = require(shared:WaitForChild("TacticalUIKit"))
 local remotes = ReplicatedStorage:WaitForChild("Remotes")
 local scannerPulseRemote = remotes:WaitForChild("TacticalScannerPulse") :: RemoteEvent
 
@@ -43118,25 +44535,38 @@ rootFrame.Size = UDim2.fromOffset(RADAR_SIZE, RADAR_SIZE + 22)
 rootFrame.BackgroundTransparency = 1
 rootFrame.Parent = gui
 
--- Circular dark tactical radar scope
+-- Circular matte military radar scope housing (anodized steel bezel, zero neon!)
 local scope = Instance.new("Frame")
 scope.Name = "RadarScope"
 scope.Size = UDim2.fromOffset(RADAR_SIZE, RADAR_SIZE)
-scope.BackgroundColor3 = Color3.fromRGB(12, 18, 22)
-scope.BackgroundTransparency = 0.14
+scope.BackgroundColor3 = Color3.fromRGB(16, 19, 21)
+scope.BackgroundTransparency = 0.08
 scope.BorderSizePixel = 0
 scope.ClipsDescendants = true
 scope.Parent = rootFrame
+TacticalUIKit.ApplyBrushedMetal(scope, 0.7)
 local scopeCorner = Instance.new("UICorner")
 scopeCorner.CornerRadius = UDim.new(1, 0)
 scopeCorner.Parent = scope
 local scopeStroke = Instance.new("UIStroke")
-scopeStroke.Color = Color3.fromRGB(58, 178, 198)
-scopeStroke.Thickness = 1.8
-scopeStroke.Transparency = 0.15
+scopeStroke.Color = Color3.fromRGB(84, 91, 100)
+scopeStroke.Thickness = 2.0
+scopeStroke.Transparency = 0.12
 scopeStroke.Parent = scope
 
--- Subtle concentric range rings + crosshairs
+-- Subtle recessed inner ring bezel
+local innerRing = Instance.new("Frame")
+innerRing.Name = "RadarInnerBezel"
+innerRing.AnchorPoint = Vector2.new(0.5, 0.5)
+innerRing.Position = UDim2.fromScale(0.5, 0.5)
+innerRing.Size = UDim2.new(1, -6, 1, -6)
+innerRing.BackgroundTransparency = 1
+innerRing.Parent = scope
+local irc = Instance.new("UICorner"); irc.CornerRadius = UDim.new(1, 0); irc.Parent = innerRing
+local irs = Instance.new("UIStroke"); irs.Color = Color3.fromRGB(190, 198, 206); irs.Thickness = 1; irs.Transparency = 0.82; irs.Parent = innerRing
+
+-- Subtle concentric range rings + crosshairs (muted etched reticle lines)
+local rangeRingStrokes: { UIStroke } = {}
 for _, frac in ipairs({ 0.36, 0.70 }) do
 	local ring = Instance.new("Frame")
 	ring.AnchorPoint = Vector2.new(0.5, 0.5)
@@ -43148,18 +44578,19 @@ for _, frac in ipairs({ 0.36, 0.70 }) do
 	rc.CornerRadius = UDim.new(1, 0)
 	rc.Parent = ring
 	local rs = Instance.new("UIStroke")
-	rs.Color = Color3.fromRGB(54, 118, 128)
+	rs.Color = Color3.fromRGB(96, 108, 114)
 	rs.Thickness = 1
-	rs.Transparency = 0.58
+	rs.Transparency = 0.62
 	rs.Parent = ring
+	table.insert(rangeRingStrokes, rs)
 end
 
 local crossH = Instance.new("Frame")
 crossH.AnchorPoint = Vector2.new(0.5, 0.5)
 crossH.Position = UDim2.fromScale(0.5, 0.5)
 crossH.Size = UDim2.new(0.92, 0, 0, 1)
-crossH.BackgroundColor3 = Color3.fromRGB(54, 118, 128)
-crossH.BackgroundTransparency = 0.65
+crossH.BackgroundColor3 = Color3.fromRGB(96, 108, 114)
+crossH.BackgroundTransparency = 0.68
 crossH.BorderSizePixel = 0
 crossH.Parent = scope
 
@@ -43167,8 +44598,8 @@ local crossV = Instance.new("Frame")
 crossV.AnchorPoint = Vector2.new(0.5, 0.5)
 crossV.Position = UDim2.fromScale(0.5, 0.5)
 crossV.Size = UDim2.new(0, 1, 0.92, 0)
-crossV.BackgroundColor3 = Color3.fromRGB(54, 118, 128)
-crossV.BackgroundTransparency = 0.65
+crossV.BackgroundColor3 = Color3.fromRGB(96, 108, 114)
+crossV.BackgroundTransparency = 0.68
 crossV.BorderSizePixel = 0
 crossV.Parent = scope
 
@@ -43186,8 +44617,8 @@ local sweepLine = Instance.new("Frame")
 sweepLine.AnchorPoint = Vector2.new(0.5, 1)
 sweepLine.Position = UDim2.fromScale(0.5, 0.5)
 sweepLine.Size = UDim2.new(0, 2, 0.48, 0)
-sweepLine.BackgroundColor3 = Color3.fromRGB(76, 232, 198)
-sweepLine.BackgroundTransparency = 0.45
+sweepLine.BackgroundColor3 = Color3.fromRGB(204, 168, 92)
+sweepLine.BackgroundTransparency = 0.58
 sweepLine.BorderSizePixel = 0
 sweepLine.Parent = sweepPivot
 
@@ -43273,40 +44704,37 @@ for i = 1, 5 do
 	table.insert(powerupBlips, pb)
 end
 
-local themeBorderColor = Color3.fromRGB(58, 178, 198)
-local themeAccentColor = Color3.fromRGB(142, 216, 228)
+local themeBorderColor = Color3.fromRGB(84, 91, 100)
+local themeAccentColor = Color3.fromRGB(204, 168, 92)
 
 -- Center player chevron (pointing UP = camera look direction)
-local playerDot = makeBlip("PlayerCenter", 7, Color3.fromRGB(245, 250, 255), false, 8, 45)
+local playerDot = makeBlip("PlayerCenter", 7, Color3.fromRGB(236, 240, 244), false, 8, 45)
 playerDot.Visible = true
 local playerStroke = Instance.new("UIStroke")
-playerStroke.Color = Color3.fromRGB(64, 212, 255)
-playerStroke.Thickness = 1.4
+playerStroke.Color = Color3.fromRGB(204, 168, 92)
+playerStroke.Thickness = 1.2
 playerStroke.Parent = playerDot
 
--- Bottom compact footer strip
+-- Bottom compact machined footer strip
 local footerBtn = Instance.new("TextButton")
 footerBtn.Name = "RadarFooter"
 footerBtn.AnchorPoint = Vector2.new(0.5, 1)
 footerBtn.Position = UDim2.new(0.5, 0, 1, 0)
 footerBtn.Size = UDim2.fromOffset(RADAR_SIZE - 8, 18)
-footerBtn.BackgroundColor3 = Color3.fromRGB(16, 22, 26)
-footerBtn.BackgroundTransparency = 0.14
+footerBtn.BackgroundColor3 = Color3.fromRGB(26, 29, 33)
+footerBtn.BackgroundTransparency = 0.08
 footerBtn.BorderSizePixel = 0
-footerBtn.Font = Enum.Font.GothamBold
+footerBtn.Font = Enum.Font.Code
 footerBtn.Text = "RADAR 95m • [M]"
-footerBtn.TextColor3 = Color3.fromRGB(142, 216, 228)
+footerBtn.TextColor3 = Color3.fromRGB(204, 168, 92)
 footerBtn.TextSize = 10
 footerBtn.AutoButtonColor = false
 footerBtn.Parent = rootFrame
 local footerCorner = Instance.new("UICorner")
 footerCorner.CornerRadius = UDim.new(0, 4)
 footerCorner.Parent = footerBtn
-local footerStroke = Instance.new("UIStroke")
-footerStroke.Color = Color3.fromRGB(58, 134, 152)
-footerStroke.Thickness = 1
-footerStroke.Transparency = 0.35
-footerStroke.Parent = footerBtn
+TacticalUIKit.ApplyTacticalButton(footerBtn, Color3.fromRGB(84, 91, 100))
+local footerStroke = footerBtn:FindFirstChildOfClass("UIStroke") :: UIStroke
 
 -- Mini restore pill shown only when radar is collapsed via [M]
 local collapsedBtn = Instance.new("TextButton")
@@ -43314,41 +44742,40 @@ collapsedBtn.Name = "RadarCollapsedPill"
 collapsedBtn.AnchorPoint = Vector2.new(1, 0)
 collapsedBtn.Position = UDim2.new(1, -16, 0, 14)
 collapsedBtn.Size = UDim2.fromOffset(92, 22)
-collapsedBtn.BackgroundColor3 = Color3.fromRGB(16, 22, 26)
-collapsedBtn.BackgroundTransparency = 0.16
+collapsedBtn.BackgroundColor3 = Color3.fromRGB(26, 29, 33)
+collapsedBtn.BackgroundTransparency = 0.08
 collapsedBtn.BorderSizePixel = 0
-collapsedBtn.Font = Enum.Font.GothamBold
+collapsedBtn.Font = Enum.Font.Code
 collapsedBtn.Text = "RADAR [M]"
-collapsedBtn.TextColor3 = Color3.fromRGB(142, 216, 228)
+collapsedBtn.TextColor3 = Color3.fromRGB(204, 168, 92)
 collapsedBtn.TextSize = 10
 collapsedBtn.Visible = false
 collapsedBtn.Parent = gui
 local colCorner = Instance.new("UICorner")
-colCorner.CornerRadius = UDim.new(0, 5)
+colCorner.CornerRadius = UDim.new(0, 4)
 colCorner.Parent = collapsedBtn
-local colStroke = Instance.new("UIStroke")
-colStroke.Color = Color3.fromRGB(58, 134, 152)
-colStroke.Thickness = 1
-colStroke.Transparency = 0.3
-colStroke.Parent = collapsedBtn
+TacticalUIKit.ApplyTacticalButton(collapsedBtn, Color3.fromRGB(84, 91, 100))
+local colStroke = collapsedBtn:FindFirstChildOfClass("UIStroke") :: UIStroke
 
 local function applyRadarTheme(themeId: string)
-	for _, t in ipairs(GameConfig.UIThemes or {}) do
-		if t.Id == themeId then
-			scope.BackgroundColor3 = t.SurfaceDark
-			themeBorderColor = t.Border
-			themeAccentColor = t.Accent
-			scopeStroke.Color = t.Border
-			sweepLine.BackgroundColor3 = t.Accent
-			footerBtn.BackgroundColor3 = t.Surface
-			footerBtn.TextColor3 = t.Accent
-			footerStroke.Color = t.Border
-			collapsedBtn.BackgroundColor3 = t.Surface
-			collapsedBtn.TextColor3 = t.Accent
-			colStroke.Color = t.Border
-			break
-		end
+	local t = TacticalUIKit.GetTheme(themeId)
+	scope.BackgroundColor3 = t.SurfaceDark
+	themeBorderColor = t.Border
+	themeAccentColor = t.Accent
+	scopeStroke.Color = t.Border
+	sweepLine.BackgroundColor3 = t.Accent
+	playerStroke.Color = t.Accent
+	crossH.BackgroundColor3 = t.Border
+	crossV.BackgroundColor3 = t.Border
+	for _, rs in ipairs(rangeRingStrokes) do
+		rs.Color = t.Border
 	end
+	footerBtn.BackgroundColor3 = t.Surface
+	footerBtn.TextColor3 = t.Accent
+	if footerStroke then footerStroke.Color = t.Border end
+	collapsedBtn.BackgroundColor3 = t.Surface
+	collapsedBtn.TextColor3 = t.Accent
+	if colStroke then colStroke.Color = t.Border end
 end
 localPlayer:GetAttributeChangedSignal("EquippedUITheme"):Connect(function()
 	local tid = localPlayer:GetAttribute("EquippedUITheme")
@@ -43610,7 +45037,7 @@ end)
 </Properties>
 
 </Item>
-<Item class="LocalScript" referent="RBX000992">
+<Item class="LocalScript" referent="RBX000993">
 <Properties>
 <string name="Name">UpgradeChoiceUI</string>
 <ProtectedString name="Source"><![CDATA[--!strict
@@ -43632,6 +45059,7 @@ local Workspace = game:GetService("Workspace")
 local localPlayer = Players.LocalPlayer
 local playerGui = localPlayer:WaitForChild("PlayerGui")
 local GameConfig = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("GameConfig"))
+local TacticalUIKit = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("TacticalUIKit"))
 local remotes = ReplicatedStorage:WaitForChild("Remotes")
 local choiceOpenRemote = remotes:WaitForChild("UpgradeChoiceOpen") :: RemoteEvent
 local pickUpgradeRemote = remotes:WaitForChild("PickUpgradeChoice") :: RemoteFunction
@@ -43792,27 +45220,18 @@ local container = Instance.new("Frame")
 container.Name = "DraftContainer"
 container.AnchorPoint = Vector2.new(0.5, 0.5)
 container.Position = UDim2.new(0.5, 0, 0.5, 0)
-container.Size = UDim2.fromOffset(820, 448)
-container.BackgroundColor3 = Color3.fromRGB(18, 20, 25)
-container.BackgroundTransparency = 0.06
+container.Size = UDim2.fromOffset(824, 452)
+container.BackgroundColor3 = Color3.fromRGB(26, 29, 33)
+container.BackgroundTransparency = 0.04
 container.BorderSizePixel = 0
 container.Parent = backdrop
-addCorner(container, 12)
-local containerStroke = addStroke(container, Color3.fromRGB(242, 186, 62), 2, 0.18)
-local containerGrad = Instance.new("UIGradient")
-containerGrad.Rotation = 90
-containerGrad.Color = ColorSequence.new({
-	ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 255, 255)),
-	ColorSequenceKeypoint.new(1, Color3.fromRGB(198, 206, 218)),
+addCorner(container, 8)
+local draftChassis = TacticalUIKit.ApplyChassis(container, {
+	Rivets = true, Diode = true, EtchLines = true, Stencil = "TAC-OPS // EVOLUTION", CornerRadius = 8,
 })
-containerGrad.Parent = container
-local draftTopAccent = Instance.new("Frame")
+local containerStroke = draftChassis.Stroke or addStroke(container, Color3.fromRGB(148, 124, 78), 1.4, 0.14)
+local draftTopAccent = draftChassis.TopAccent or Instance.new("Frame")
 draftTopAccent.Name = "DraftTopAccent"
-draftTopAccent.Position = UDim2.new(0, 16, 0, 0)
-draftTopAccent.Size = UDim2.new(1, -32, 0, 3)
-draftTopAccent.BackgroundColor3 = Color3.fromRGB(242, 186, 62)
-draftTopAccent.BorderSizePixel = 0
-draftTopAccent.Parent = container
 
 local containerScale = Instance.new("UIScale")
 containerScale.Scale = 1
@@ -43860,10 +45279,11 @@ addCorner(timerBarBg, 3)
 
 local timerBarFill = Instance.new("Frame")
 timerBarFill.Size = UDim2.fromScale(1, 1)
-timerBarFill.BackgroundColor3 = Color3.fromRGB(242, 188, 62)
+timerBarFill.BackgroundColor3 = Color3.fromRGB(204, 168, 92)
 timerBarFill.BorderSizePixel = 0
 timerBarFill.Parent = timerBarBg
 addCorner(timerBarFill, 3)
+TacticalUIKit.ApplyRecessedBar(timerBarBg, timerBarFill, 4)
 
 local cardsRow = Instance.new("Frame")
 cardsRow.Name = "CardsRow"
@@ -43957,13 +45377,15 @@ local function openDraft(payload: any)
 		btn.Name = "UpgradeCard_" .. tostring(idx) .. "_" .. tostring(card.Id)
 		btn.LayoutOrder = idx
 		btn.Size = UDim2.fromOffset(244, 316)
-		btn.BackgroundColor3 = Color3.fromRGB(24, 27, 34)
+		btn.BackgroundColor3 = Color3.fromRGB(29, 32, 38)
 		btn.BorderSizePixel = 0
 		btn.Text = ""
 		btn.AutoButtonColor = false
 		btn.Parent = cardsRow
-		addCorner(btn, 10)
-		local cardStroke = addStroke(btn, accent, 2, 0.16)
+		addCorner(btn, 7)
+		local mutedCardCol = accent:Lerp(Color3.fromRGB(140, 146, 154), 0.28)
+		local cardStroke = addStroke(btn, mutedCardCol, 1.4, 0.22)
+		TacticalUIKit.ApplyCardPlate(btn, mutedCardCol)
 
 		-- Top Rarity Banner
 		local topBar = Instance.new("TextLabel")
@@ -44141,19 +45563,14 @@ choiceOpenRemote.OnClientEvent:Connect(function(payload)
 	end
 end)
 
--- Round 5: Live Military UI Theme integration for Roguelike Draft window!
+-- Round 5/6: Live Military Hardware UI Theme integration for Roguelike Draft window!
 local function applyDraftUITheme(themeId: string)
-	local theme: any = nil
-	for _, t in ipairs(GameConfig.UIThemes or {}) do
-		if t.Id == themeId then theme = t break end
-	end
-	if not theme then return end
-	container.BackgroundColor3 = theme.Surface
-	containerStroke.Color = theme.Border
-	draftTopAccent.BackgroundColor3 = theme.Accent
+	local theme = TacticalUIKit.GetTheme(themeId)
+	draftChassis:ApplyTheme(theme)
 	headerTag.TextColor3 = theme.Accent
 	headerTitle.TextColor3 = theme.TextPrimary
 	timerBarFill.BackgroundColor3 = theme.Accent
+	timerBarBg.BackgroundColor3 = theme.SurfaceDark
 end
 
 localPlayer:GetAttributeChangedSignal("EquippedUITheme"):Connect(function()
@@ -44172,7 +45589,7 @@ end
 </Properties>
 
 </Item>
-<Item class="LocalScript" referent="RBX000993">
+<Item class="LocalScript" referent="RBX000994">
 <Properties>
 <string name="Name">WeaponAnimController</string>
 <ProtectedString name="Source"><![CDATA[--!strict
@@ -44568,6 +45985,94 @@ local STANCES: { [string]: StanceSpec } = {
 		R6RightYaw = 20,
 		R6LeftPitch = 85,
 		R6LeftYaw = -38,
+	},
+	ScarHeavy = {
+		-- Suppressed 7.62 NATO tactical battle rifle shoulder stance
+		ReadyRShoulderPitch = 25,
+		ReadyRElbowPitch = 51,
+		ReadyRShoulderYaw = 43,
+		ReadyWaistYaw = -27,
+		ReadyGunYaw = 15,
+		ReadyGripTilt = -4,
+		AimRShoulderPitch = 30,
+		AimRElbowPitch = 61,
+		AimRShoulderYaw = 45,
+		AimWaistYaw = -33,
+		AimWaistPitch = -3,
+		LShoulderPitch = 63,
+		LShoulderYaw = -43,
+		LElbowPitch = 26,
+		R6ReadyPitch = 75,
+		R6AimPitch = 87,
+		R6RightYaw = 19,
+		R6LeftPitch = 83,
+		R6LeftYaw = -37,
+	},
+	NemesisGauss = {
+		-- Heavy twin-rail tungsten Gauss Cannon braced stance
+		ReadyRShoulderPitch = 22,
+		ReadyRElbowPitch = 50,
+		ReadyRShoulderYaw = 44,
+		ReadyWaistYaw = -30,
+		ReadyGunYaw = 16,
+		ReadyGripTilt = -5,
+		AimRShoulderPitch = 28,
+		AimRElbowPitch = 60,
+		AimRShoulderYaw = 46,
+		AimWaistYaw = -36,
+		AimWaistPitch = -3,
+		LShoulderPitch = 65,
+		LShoulderYaw = -44,
+		LElbowPitch = 24,
+		R6ReadyPitch = 76,
+		R6AimPitch = 89,
+		R6RightYaw = 20,
+		R6LeftPitch = 85,
+		R6LeftYaw = -38,
+	},
+	BarrettM82 = {
+		-- Heavy .50 BMG anti-materiel precision sniper shoulder brace
+		ReadyRShoulderPitch = 22,
+		ReadyRElbowPitch = 53,
+		ReadyRShoulderYaw = 45,
+		ReadyWaistYaw = -31,
+		ReadyGunYaw = 16,
+		ReadyGripTilt = -4,
+		AimRShoulderPitch = 27,
+		AimRElbowPitch = 63,
+		AimRShoulderYaw = 47,
+		AimWaistYaw = -36,
+		AimWaistPitch = -3,
+		LShoulderPitch = 65,
+		LShoulderYaw = -45,
+		LElbowPitch = 24,
+		R6ReadyPitch = 76,
+		R6AimPitch = 89,
+		R6RightYaw = 20,
+		R6LeftPitch = 85,
+		R6LeftYaw = -38,
+	},
+	AegisValkyrie = {
+		-- Low-slung twin-grip M134 Vulcan rotary hip-fire brace
+		ReadyRShoulderPitch = 9,
+		ReadyRElbowPitch = 50,
+		ReadyRShoulderYaw = 26,
+		ReadyWaistYaw = -18,
+		ReadyGunYaw = 8,
+		ReadyGripTilt = -11,
+		AimRShoulderPitch = 15,
+		AimRElbowPitch = 56,
+		AimRShoulderYaw = 30,
+		AimWaistYaw = -24,
+		AimWaistPitch = -5,
+		LShoulderPitch = 44,
+		LShoulderYaw = -34,
+		LElbowPitch = 38,
+		R6ReadyPitch = 58,
+		R6AimPitch = 68,
+		R6RightYaw = 14,
+		R6LeftPitch = 66,
+		R6LeftYaw = -28,
 	},
 }
 
@@ -45134,7 +46639,7 @@ end)
 </Properties>
 
 </Item>
-<Item class="LocalScript" referent="RBX000994">
+<Item class="LocalScript" referent="RBX000995">
 <Properties>
 <string name="Name">WeaponClient</string>
 <ProtectedString name="Source"><![CDATA[--!strict
@@ -45177,7 +46682,7 @@ local mouseHeld = false
 local lastLocalFire = 0
 local lastEmptyTrigger = 0
 
-local MYTHICAL_ORDER = { "VoidReaper", "HellfireMinigun", "Thunderstrike", "ShadowExecutioner", "ApocalypseLauncher", "HyperionRailgun", "CryoCannon", "SolarisLance" }
+local MYTHICAL_ORDER = { "VoidReaper", "HellfireMinigun", "Thunderstrike", "ShadowExecutioner", "ApocalypseLauncher", "HyperionRailgun", "CryoCannon", "SolarisLance", "NemesisGauss", "AegisValkyrie" }
 local MODAL_ATTRIBUTES = { "ShopOpen", "DefenseUIOpen", "BlackMarketOpen", "UpgradeDraftOpen", "LoadoutOpen", "NoteOpen" }
 
 local function isAnyModalOpen(): boolean
@@ -45847,6 +47352,8 @@ local slotKeys: { [Enum.KeyCode]: string } = {
 	[Enum.KeyCode.Six] = "KrissVector",
 	[Enum.KeyCode.Seven] = "AutoShotgun",
 	[Enum.KeyCode.Eight] = "HeavyLMG",
+	[Enum.KeyCode.Nine] = "ScarHeavy",
+	[Enum.KeyCode.Minus] = "BarrettM82",
 }
 
 local function getNextOwnedMythical(): string?
@@ -45880,12 +47387,12 @@ UserInputService.InputBegan:Connect(function(input, gameProcessed)
 		attemptFire(true)
 	elseif input.KeyCode == Enum.KeyCode.R then
 		reloadWeaponRemote:FireServer()
-	elseif input.KeyCode == Enum.KeyCode.Nine then
+	elseif input.KeyCode == Enum.KeyCode.Zero then
 		local nextMyth = getNextOwnedMythical()
 		if nextMyth and nextMyth ~= activeWeapon then
 			equipWeaponRemote:FireServer(nextMyth)
 		end
-	elseif input.KeyCode == Enum.KeyCode.Six or input.KeyCode == Enum.KeyCode.Seven or input.KeyCode == Enum.KeyCode.Eight then
+	elseif input.KeyCode == Enum.KeyCode.Six or input.KeyCode == Enum.KeyCode.Seven or input.KeyCode == Enum.KeyCode.Eight or input.KeyCode == Enum.KeyCode.Nine or input.KeyCode == Enum.KeyCode.Minus then
 		local targetHeavy = slotKeys[input.KeyCode]
 		if targetHeavy and ownedWeaponsMap[targetHeavy] then
 			if targetHeavy ~= activeWeapon then
@@ -45960,7 +47467,7 @@ end)
 </Properties>
 
 </Item>
-<Item class="LocalScript" referent="RBX000995">
+<Item class="LocalScript" referent="RBX000996">
 <Properties>
 <string name="Name">WeatherController</string>
 <ProtectedString name="Source"><![CDATA[--!strict
@@ -46297,20 +47804,20 @@ end)
 
 </Item>
 </Item>
-<Item class="StarterCharacterScripts" referent="RBX000997">
+<Item class="StarterCharacterScripts" referent="RBX000998">
 <Properties>
 <string name="Name">StarterCharacterScripts</string>
 </Properties>
 
 </Item>
 </Item>
-<Item class="SoundService" referent="RBX001002">
+<Item class="SoundService" referent="RBX001003">
 <Properties>
 <string name="Name">SoundService</string>
 </Properties>
 
 </Item>
-<Item class="Chat" referent="RBX001003">
+<Item class="Chat" referent="RBX001004">
 <Properties>
 <string name="Name">Chat</string>
 <bool name="IsAutoMigrated">true</bool>
@@ -46318,7 +47825,7 @@ end)
 </Properties>
 
 </Item>
-<Item class="TextChatService" referent="RBX001004">
+<Item class="TextChatService" referent="RBX001005">
 <Properties>
 <string name="Name">TextChatService</string>
 <token name="ChatVersion">1</token>
