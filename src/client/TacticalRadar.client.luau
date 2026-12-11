@@ -18,6 +18,7 @@ local localPlayer = Players.LocalPlayer
 local playerGui = localPlayer:WaitForChild("PlayerGui")
 local shared = ReplicatedStorage:WaitForChild("Shared")
 local GameConfig = require(shared:WaitForChild("GameConfig"))
+local TacticalUIKit = require(shared:WaitForChild("TacticalUIKit"))
 local remotes = ReplicatedStorage:WaitForChild("Remotes")
 local scannerPulseRemote = remotes:WaitForChild("TacticalScannerPulse") :: RemoteEvent
 
@@ -81,25 +82,38 @@ rootFrame.Size = UDim2.fromOffset(RADAR_SIZE, RADAR_SIZE + 22)
 rootFrame.BackgroundTransparency = 1
 rootFrame.Parent = gui
 
--- Circular dark tactical radar scope
+-- Circular matte military radar scope housing (anodized steel bezel, zero neon!)
 local scope = Instance.new("Frame")
 scope.Name = "RadarScope"
 scope.Size = UDim2.fromOffset(RADAR_SIZE, RADAR_SIZE)
-scope.BackgroundColor3 = Color3.fromRGB(12, 18, 22)
-scope.BackgroundTransparency = 0.14
+scope.BackgroundColor3 = Color3.fromRGB(16, 19, 21)
+scope.BackgroundTransparency = 0.08
 scope.BorderSizePixel = 0
 scope.ClipsDescendants = true
 scope.Parent = rootFrame
+TacticalUIKit.ApplyBrushedMetal(scope, 0.7)
 local scopeCorner = Instance.new("UICorner")
 scopeCorner.CornerRadius = UDim.new(1, 0)
 scopeCorner.Parent = scope
 local scopeStroke = Instance.new("UIStroke")
-scopeStroke.Color = Color3.fromRGB(58, 178, 198)
-scopeStroke.Thickness = 1.8
-scopeStroke.Transparency = 0.15
+scopeStroke.Color = Color3.fromRGB(84, 91, 100)
+scopeStroke.Thickness = 2.0
+scopeStroke.Transparency = 0.12
 scopeStroke.Parent = scope
 
--- Subtle concentric range rings + crosshairs
+-- Subtle recessed inner ring bezel
+local innerRing = Instance.new("Frame")
+innerRing.Name = "RadarInnerBezel"
+innerRing.AnchorPoint = Vector2.new(0.5, 0.5)
+innerRing.Position = UDim2.fromScale(0.5, 0.5)
+innerRing.Size = UDim2.new(1, -6, 1, -6)
+innerRing.BackgroundTransparency = 1
+innerRing.Parent = scope
+local irc = Instance.new("UICorner"); irc.CornerRadius = UDim.new(1, 0); irc.Parent = innerRing
+local irs = Instance.new("UIStroke"); irs.Color = Color3.fromRGB(190, 198, 206); irs.Thickness = 1; irs.Transparency = 0.82; irs.Parent = innerRing
+
+-- Subtle concentric range rings + crosshairs (muted etched reticle lines)
+local rangeRingStrokes: { UIStroke } = {}
 for _, frac in ipairs({ 0.36, 0.70 }) do
 	local ring = Instance.new("Frame")
 	ring.AnchorPoint = Vector2.new(0.5, 0.5)
@@ -111,18 +125,19 @@ for _, frac in ipairs({ 0.36, 0.70 }) do
 	rc.CornerRadius = UDim.new(1, 0)
 	rc.Parent = ring
 	local rs = Instance.new("UIStroke")
-	rs.Color = Color3.fromRGB(54, 118, 128)
+	rs.Color = Color3.fromRGB(96, 108, 114)
 	rs.Thickness = 1
-	rs.Transparency = 0.58
+	rs.Transparency = 0.62
 	rs.Parent = ring
+	table.insert(rangeRingStrokes, rs)
 end
 
 local crossH = Instance.new("Frame")
 crossH.AnchorPoint = Vector2.new(0.5, 0.5)
 crossH.Position = UDim2.fromScale(0.5, 0.5)
 crossH.Size = UDim2.new(0.92, 0, 0, 1)
-crossH.BackgroundColor3 = Color3.fromRGB(54, 118, 128)
-crossH.BackgroundTransparency = 0.65
+crossH.BackgroundColor3 = Color3.fromRGB(96, 108, 114)
+crossH.BackgroundTransparency = 0.68
 crossH.BorderSizePixel = 0
 crossH.Parent = scope
 
@@ -130,8 +145,8 @@ local crossV = Instance.new("Frame")
 crossV.AnchorPoint = Vector2.new(0.5, 0.5)
 crossV.Position = UDim2.fromScale(0.5, 0.5)
 crossV.Size = UDim2.new(0, 1, 0.92, 0)
-crossV.BackgroundColor3 = Color3.fromRGB(54, 118, 128)
-crossV.BackgroundTransparency = 0.65
+crossV.BackgroundColor3 = Color3.fromRGB(96, 108, 114)
+crossV.BackgroundTransparency = 0.68
 crossV.BorderSizePixel = 0
 crossV.Parent = scope
 
@@ -149,8 +164,8 @@ local sweepLine = Instance.new("Frame")
 sweepLine.AnchorPoint = Vector2.new(0.5, 1)
 sweepLine.Position = UDim2.fromScale(0.5, 0.5)
 sweepLine.Size = UDim2.new(0, 2, 0.48, 0)
-sweepLine.BackgroundColor3 = Color3.fromRGB(76, 232, 198)
-sweepLine.BackgroundTransparency = 0.45
+sweepLine.BackgroundColor3 = Color3.fromRGB(204, 168, 92)
+sweepLine.BackgroundTransparency = 0.58
 sweepLine.BorderSizePixel = 0
 sweepLine.Parent = sweepPivot
 
@@ -236,40 +251,37 @@ for i = 1, 5 do
 	table.insert(powerupBlips, pb)
 end
 
-local themeBorderColor = Color3.fromRGB(58, 178, 198)
-local themeAccentColor = Color3.fromRGB(142, 216, 228)
+local themeBorderColor = Color3.fromRGB(84, 91, 100)
+local themeAccentColor = Color3.fromRGB(204, 168, 92)
 
 -- Center player chevron (pointing UP = camera look direction)
-local playerDot = makeBlip("PlayerCenter", 7, Color3.fromRGB(245, 250, 255), false, 8, 45)
+local playerDot = makeBlip("PlayerCenter", 7, Color3.fromRGB(236, 240, 244), false, 8, 45)
 playerDot.Visible = true
 local playerStroke = Instance.new("UIStroke")
-playerStroke.Color = Color3.fromRGB(64, 212, 255)
-playerStroke.Thickness = 1.4
+playerStroke.Color = Color3.fromRGB(204, 168, 92)
+playerStroke.Thickness = 1.2
 playerStroke.Parent = playerDot
 
--- Bottom compact footer strip
+-- Bottom compact machined footer strip
 local footerBtn = Instance.new("TextButton")
 footerBtn.Name = "RadarFooter"
 footerBtn.AnchorPoint = Vector2.new(0.5, 1)
 footerBtn.Position = UDim2.new(0.5, 0, 1, 0)
 footerBtn.Size = UDim2.fromOffset(RADAR_SIZE - 8, 18)
-footerBtn.BackgroundColor3 = Color3.fromRGB(16, 22, 26)
-footerBtn.BackgroundTransparency = 0.14
+footerBtn.BackgroundColor3 = Color3.fromRGB(26, 29, 33)
+footerBtn.BackgroundTransparency = 0.08
 footerBtn.BorderSizePixel = 0
-footerBtn.Font = Enum.Font.GothamBold
+footerBtn.Font = Enum.Font.Code
 footerBtn.Text = "RADAR 95m • [M]"
-footerBtn.TextColor3 = Color3.fromRGB(142, 216, 228)
+footerBtn.TextColor3 = Color3.fromRGB(204, 168, 92)
 footerBtn.TextSize = 10
 footerBtn.AutoButtonColor = false
 footerBtn.Parent = rootFrame
 local footerCorner = Instance.new("UICorner")
 footerCorner.CornerRadius = UDim.new(0, 4)
 footerCorner.Parent = footerBtn
-local footerStroke = Instance.new("UIStroke")
-footerStroke.Color = Color3.fromRGB(58, 134, 152)
-footerStroke.Thickness = 1
-footerStroke.Transparency = 0.35
-footerStroke.Parent = footerBtn
+TacticalUIKit.ApplyTacticalButton(footerBtn, Color3.fromRGB(84, 91, 100))
+local footerStroke = footerBtn:FindFirstChildOfClass("UIStroke") :: UIStroke
 
 -- Mini restore pill shown only when radar is collapsed via [M]
 local collapsedBtn = Instance.new("TextButton")
@@ -277,41 +289,40 @@ collapsedBtn.Name = "RadarCollapsedPill"
 collapsedBtn.AnchorPoint = Vector2.new(1, 0)
 collapsedBtn.Position = UDim2.new(1, -16, 0, 14)
 collapsedBtn.Size = UDim2.fromOffset(92, 22)
-collapsedBtn.BackgroundColor3 = Color3.fromRGB(16, 22, 26)
-collapsedBtn.BackgroundTransparency = 0.16
+collapsedBtn.BackgroundColor3 = Color3.fromRGB(26, 29, 33)
+collapsedBtn.BackgroundTransparency = 0.08
 collapsedBtn.BorderSizePixel = 0
-collapsedBtn.Font = Enum.Font.GothamBold
+collapsedBtn.Font = Enum.Font.Code
 collapsedBtn.Text = "RADAR [M]"
-collapsedBtn.TextColor3 = Color3.fromRGB(142, 216, 228)
+collapsedBtn.TextColor3 = Color3.fromRGB(204, 168, 92)
 collapsedBtn.TextSize = 10
 collapsedBtn.Visible = false
 collapsedBtn.Parent = gui
 local colCorner = Instance.new("UICorner")
-colCorner.CornerRadius = UDim.new(0, 5)
+colCorner.CornerRadius = UDim.new(0, 4)
 colCorner.Parent = collapsedBtn
-local colStroke = Instance.new("UIStroke")
-colStroke.Color = Color3.fromRGB(58, 134, 152)
-colStroke.Thickness = 1
-colStroke.Transparency = 0.3
-colStroke.Parent = collapsedBtn
+TacticalUIKit.ApplyTacticalButton(collapsedBtn, Color3.fromRGB(84, 91, 100))
+local colStroke = collapsedBtn:FindFirstChildOfClass("UIStroke") :: UIStroke
 
 local function applyRadarTheme(themeId: string)
-	for _, t in ipairs(GameConfig.UIThemes or {}) do
-		if t.Id == themeId then
-			scope.BackgroundColor3 = t.SurfaceDark
-			themeBorderColor = t.Border
-			themeAccentColor = t.Accent
-			scopeStroke.Color = t.Border
-			sweepLine.BackgroundColor3 = t.Accent
-			footerBtn.BackgroundColor3 = t.Surface
-			footerBtn.TextColor3 = t.Accent
-			footerStroke.Color = t.Border
-			collapsedBtn.BackgroundColor3 = t.Surface
-			collapsedBtn.TextColor3 = t.Accent
-			colStroke.Color = t.Border
-			break
-		end
+	local t = TacticalUIKit.GetTheme(themeId)
+	scope.BackgroundColor3 = t.SurfaceDark
+	themeBorderColor = t.Border
+	themeAccentColor = t.Accent
+	scopeStroke.Color = t.Border
+	sweepLine.BackgroundColor3 = t.Accent
+	playerStroke.Color = t.Accent
+	crossH.BackgroundColor3 = t.Border
+	crossV.BackgroundColor3 = t.Border
+	for _, rs in ipairs(rangeRingStrokes) do
+		rs.Color = t.Border
 	end
+	footerBtn.BackgroundColor3 = t.Surface
+	footerBtn.TextColor3 = t.Accent
+	if footerStroke then footerStroke.Color = t.Border end
+	collapsedBtn.BackgroundColor3 = t.Surface
+	collapsedBtn.TextColor3 = t.Accent
+	if colStroke then colStroke.Color = t.Border end
 end
 localPlayer:GetAttributeChangedSignal("EquippedUITheme"):Connect(function()
 	local tid = localPlayer:GetAttribute("EquippedUITheme")
