@@ -1173,6 +1173,7 @@ def build_place_xml() -> str:
                     b.script_item("ModuleScript", "GameConfig", SRC_DIR / "shared" / "GameConfig.luau"),
                     b.script_item("ModuleScript", "WeaponAudio", SRC_DIR / "client" / "WeaponAudio.luau"),
                     b.script_item("ModuleScript", "WeaponIconFactory", SRC_DIR / "shared" / "WeaponIconFactory.luau"),
+                    b.script_item("ModuleScript", "TacticalUIKit", SRC_DIR / "shared" / "TacticalUIKit.luau"),
                 ],
             ),
             b.folder("Remotes", remotes_children),
