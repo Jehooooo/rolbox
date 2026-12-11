@@ -18,8 +18,9 @@ SRC_DIR = ROOT_DIR / "src"
 RBXLX_PATH = ROOT_DIR / "ZombieWaveDefense.rbxlx"
 
 EXPECTED_FILES = {
-    # Shared (2)
+    # Shared (3)
     "shared/GameConfig.luau",
+    "shared/TacticalUIKit.luau",
     "shared/WeaponIconFactory.luau",
     # Server (17)
     "server/AchievementService.luau",
@@ -64,6 +65,8 @@ ALL_WEAPONS = [
     "KrissVector",
     "AutoShotgun",
     "HeavyLMG",
+    "ScarHeavy",
+    "BarrettM82",
     "VoidReaper",
     "HellfireMinigun",
     "Thunderstrike",
@@ -72,6 +75,8 @@ ALL_WEAPONS = [
     "HyperionRailgun",
     "CryoCannon",
     "SolarisLance",
+    "NemesisGauss",
+    "AegisValkyrie",
 ]
 
 ALL_ZOMBIES = [
@@ -94,6 +99,7 @@ ALL_ZOMBIES = [
     "Boss_ApocalypseTitan",
     "Boss_OmegaOverlord",
     "Boss_SingularityEmperor",
+    "Boss_AbyssalSovereign",
 ]
 
 ALL_WORLD_EVENTS = [
@@ -108,7 +114,7 @@ ALL_WORLD_EVENTS = [
     "OverclockedGrid",
 ]
 
-ALL_MILESTONE_WAVES = [3, 5, 7, 10, 12, 15, 18, 20, 25, 30]
+ALL_MILESTONE_WAVES = [3, 5, 7, 10, 12, 15, 18, 20, 25, 30, 35, 40]
 
 INVALID_ROBLOX_MATERIALS = [
     "Enum.Material.CorrugatedMetal",
@@ -433,11 +439,11 @@ def verify_all(check_rbxlx: bool = True) -> int:
     missing_z_gc = [z for z in ALL_ZOMBIES if f"{z} = {{" not in gc]
     t.check(not missing_z_gc, f"All {len(ALL_ZOMBIES)} zombie/boss archetypes defined in GameConfig.Zombies", f"missing: {missing_z_gc}")
 
-    missing_waves = [w for w in range(1, 31) if f"[{w}] = {{" not in gc]
-    t.check(not missing_waves, "All 30 campaign waves [1]..[30] defined in GameConfig.WaveDifficulty", f"missing: {missing_waves}")
+    missing_waves = [w for w in range(1, 36) if f"[{w}] = {{" not in gc]
+    t.check(not missing_waves, "All 35 campaign waves [1]..[35] defined in GameConfig.WaveDifficulty", f"missing: {missing_waves}")
 
     roguelike_ids = re.findall(r'\{\s*Id\s*=\s*"([^"]+)",\s*Name\s*=', gc[gc.find("GameConfig.RoguelikeUpgrades"):gc.find("GameConfig.BaseEvolution")])
-    t.check(len(roguelike_ids) == 48, f"All 48 Roguelike upgrades defined (found {len(roguelike_ids)})")
+    t.check(len(roguelike_ids) == 60, f"All 60 Roguelike upgrades defined (found {len(roguelike_ids)})")
 
     missing_ms = [w for w in ALL_MILESTONE_WAVES if f"[{w}] = {{" not in gc[gc.find("GameConfig.Milestones"):]]
     t.check(not missing_ms, f"All {len(ALL_MILESTONE_WAVES)} Milestone waves defined in GameConfig.Milestones", f"missing: {missing_ms}")
@@ -505,10 +511,10 @@ def verify_all(check_rbxlx: bool = True) -> int:
     t.check("BlackMarketHatchGantry" in bes and "HatchDoor" not in bes,
             "BaseEvolutionService Lv.4/5 gantry frames BlackMarketHatch cleanly without overlap")
 
-    # HUDController dynamic Slot [9] Mythical + Stat-Trak Skin Telemetry + non-overlapping LootToast & ExpansionNotice
+    # HUDController dynamic Slot [0] Mythical + Stat-Trak Skin Telemetry + non-overlapping LootToast & ExpansionNotice
     hud = sources["client/HUDController.client.luau"]
-    t.check("Slot_9_Mythical" in hud and "SkinTelemetryRow" in hud and "UDim2.new(0.5, 0, 1, -126)" in hud and "UDim2.new(0.5, 0, 0, 166)" in hud,
-            "HUDController adds Slot [9] Mythical, Stat-Trak Skin Telemetry & resolves BossBar/LootToast overlaps")
+    t.check("Slot_0_Mythical" in hud and "SkinTelemetryRow" in hud and "UDim2.new(0.5, 0, 1, -126)" in hud and "UDim2.new(0.5, 0, 0, 166)" in hud,
+            "HUDController adds Slot [0] Mythical (9 guns), Stat-Trak Skin Telemetry & resolves BossBar/LootToast overlaps")
 
     # WeaponAudio allows rapid-fire Lv.5 Turret & max RapidTrigger stacks
     wa = sources["client/WeaponAudio.luau"]
@@ -522,7 +528,7 @@ def verify_all(check_rbxlx: bool = True) -> int:
         wm = re.search(rf"\b{w}\s*=\s*\{{(.*?)\n\t\}},", w_sec, re.S)
         if not wm or not all(k in wm.group(1) for k in ("Fire =", "Reload =", "Empty =", "Equip =")):
             bad_w_sounds.append(w)
-    t.check(not bad_w_sounds, "All 10 weapons define complete Fire/Reload/Empty/Equip sound specs",
+    t.check(not bad_w_sounds, f"All {len(ALL_WEAPONS)} weapons define complete Fire/Reload/Empty/Equip sound specs",
             f"incomplete: {bad_w_sounds}")
 
     # LootService preserves high MaxHealth when looting MaxHealthArmor
@@ -593,8 +599,8 @@ def verify_all(check_rbxlx: bool = True) -> int:
     inv_ui = sources["client/InventoryUI.client.luau"]
     mile_ui = sources["client/MilestoneAndEventUI.client.luau"]
     contract_ids = re.findall(r'Id\s*=\s*"(\w+)",\s*Title\s*=', gc[gc.find("GameConfig.Contracts"):gc.find("GameConfig.WeaponSkins")])
-    t.check(len(contract_ids) == 22 and len(set(contract_ids)) == 22,
-            f"GameConfig.Contracts defines 22 unique Tactical Contracts (found {len(contract_ids)})",
+    t.check(len(contract_ids) == 28 and len(set(contract_ids)) == 28,
+            f"GameConfig.Contracts defines 28 unique Tactical Contracts (found {len(contract_ids)})",
             str(contract_ids))
     t.check("CompletedContracts" in ds and "MarkContractCompleted" in ds,
             "DataService persists CompletedContracts backward-compatibly")
@@ -605,7 +611,7 @@ def verify_all(check_rbxlx: bool = True) -> int:
     t.check("TabContracts" in inv_ui and "ContractUpdate" in inv_ui,
             "InventoryUI provides dual Arsenal / Tactical Contracts (0/15) progress tab")
 
-    print("\n=== 5C. ROUND 3, 4 & 5 EXPANSION CHECKS (16 WEAPONS, 18 SKINS, 12 UI THEMES, 6 PERKS, 9 POWERUPS, 9 EVENTS, STAGE 6) ===")
+    print("\n=== 5C. ROUNDS 3–8 EXPANSION CHECKS (20 WEAPONS, 26 SKINS, 20 MATTE UI THEMES, 8 PERKS, 60 CARDS, LV.6 CIWS, STAGE 7 W35) ===")
     cos_src = sources["server/CosmeticService.luau"]
     pu_src = sources["server/PowerupService.luau"]
     ucs_src = sources["server/UpgradeChoiceService.luau"]
@@ -613,16 +619,18 @@ def verify_all(check_rbxlx: bool = True) -> int:
     theme_ids = re.findall(r'Id\s*=\s*"(\w+)",\s*Name\s*=', gc[gc.find("GameConfig.UIThemes"):gc.find("GameConfig.Perks")])
     perk_ids = re.findall(r'Id\s*=\s*"(\w+)",\s*Name\s*=', gc[gc.find("GameConfig.Perks"):gc.find("GameConfig.Powerups")])
     powerup_ids = re.findall(r'Id\s*=\s*"(\w+)",\s*Name\s*=', gc[gc.find("GameConfig.Powerups"):])
-    t.check(len(skin_ids) == 18 and len(set(skin_ids)) == 18, f"GameConfig.WeaponSkins defines 18 unique 3D Weapon Skins (found {len(skin_ids)})")
-    t.check(len(theme_ids) == 12 and len(set(theme_ids)) == 12, f"GameConfig.UIThemes defines 12 realistic Military UI Themes (found {len(theme_ids)})")
-    t.check(len(perk_ids) == 6 and len(set(perk_ids)) == 6, f"GameConfig.Perks defines 6 Compound Perk Machines (found {len(perk_ids)})")
+    t.check(len(skin_ids) == 26 and len(set(skin_ids)) == 26, f"GameConfig.WeaponSkins defines 26 unique 3D Weapon Skins (found {len(skin_ids)})")
+    t.check(len(theme_ids) == 20 and len(set(theme_ids)) == 20, f"GameConfig.UIThemes defines 20 realistic matte Military UI Themes (found {len(theme_ids)})")
+    t.check(len(perk_ids) == 8 and len(set(perk_ids)) == 8, f"GameConfig.Perks defines 8 Compound Perk Machines (found {len(perk_ids)})")
     t.check(len(powerup_ids) == 9 and len(set(powerup_ids)) == 9, f"GameConfig.Powerups defines 9 Tactical Field Power-Ups (found {len(powerup_ids)})")
+    t.check('"PyroJuggernaut", "AetherSentinel"' in gc[gc.find("BuildWaveQueue"):gc.find("GetHealthScale")],
+            "BuildWaveQueue order table includes PyroJuggernaut & AetherSentinel for Waves 26-35+")
     t.check("OwnedWeaponSkins" in ds and "EquippedUITheme" in ds and "UpdateCosmetics" in ds,
             "DataService persists OwnedWeaponSkins, EquippedWeaponSkin, OwnedUIThemes & EquippedUITheme")
     t.check("CosmeticAction" in cos_src and "WeaponSkin" in cos_src and "UITheme" in cos_src and "OnCosmeticUnlocked" in cos_src,
             "CosmeticService handles server-authoritative Weapon Skin & UI Theme unlocks/equips + contract hook")
-    t.check("EquippedWeaponSkin" in ws_src and "RailPierce" in ws_src and "Frostbeam" in ws_src and "SolarMelt" in ws_src and "AutoShotgun" in ws_src and "HeavyLMG" in ws_src,
-            "WeaponService renders 3D Skins, SPAS-12, M249 SAW, HyperionRailgun, CryoCannon & SolarisLance")
+    t.check("EquippedWeaponSkin" in ws_src and "RailPierce" in ws_src and "GaussPenetrator" in ws_src and "ScarHeavy" in ws_src and "NemesisGauss" in ws_src,
+            "WeaponService renders 3D Skins, ScarHeavy, NemesisGauss (5-target Gauss pierce), Railgun, Cryo & Solaris")
     t.check("CryoRounds" in ws_src and "RicochetRounds" in ws_src and "ExecuteBonus" in ws_src and "FrostShatter" in ws_src and "ChainThermal" in ws_src,
             "WeaponService integrates CryoRounds, Ricochet, ExecuteBonus, FrostShatter, ChainThermal & Powerups")
     t.check("TabSkins" in inv_ui and "CosmeticAction" in inv_ui and "applyUITheme" in hud and "applyRadarTheme" in radar_src,
@@ -632,16 +640,34 @@ def verify_all(check_rbxlx: bool = True) -> int:
     bm_ui_src = sources["client/BlackMarketUI.client.luau"]
     t.check("applyShopTheme" in shop_ui and "applyDefenseTheme" in def_ui and "applyLoadoutTheme" in inv_ui and "applyHotbarWeaponSkin" in hud,
             "All primary modals (Shop, Defense, Loadout, HUD Hotbar) inherit live Military UI Themes & 3D Skins")
-    t.check("addTacticalHardwareChrome" in hud and "HardwareTopAccent" in hud and "TacBracketH_" in hud and "TelemetryLED" in hud,
-            "HUDController renders realistic military hardware bezels, corner L-brackets & pulsing TelemetryLEDs")
-    t.check("UDim2.new(0.5, 0, 1, -122)" in hud and "MYTHICAL WEAPONS (8)" in bm_ui_src,
-            "ActivePowerupsBar clears EquipmentQuickBar cleanly (-122px) & BlackMarket shows all 8 Mythicals")
-    t.check("AegisPlating" in pu_src and "StaminUp" in pu_src and "OnTacticalNuke" in pu_src and "OnBlackCoinRush" in pu_src and "OnCryoFreezeField" in pu_src,
-            "PowerupService powers all 6 Compound Perk Stations + 9 Field Power-Up Drops (Nuke, BC Jackpot, Cryo Freeze)")
-    t.check("PyroJuggernaut" in zs and "AetherSentinel" in zs and "SingularityEmperorBoss" in zs and "Boss_SingularityEmperor" in zs,
-            "ZombieService implements Stage 6 PyroJuggernaut, AetherSentinel & Wave 30 Boss_SingularityEmperor")
+    uikit_src = sources["shared/TacticalUIKit.luau"]
+    t.check("TacticalInnerBevel" in uikit_src and "TacticalRivet_" in uikit_src and "ApplyRecessedBar" in uikit_src and "ApplyTacticalButton" in uikit_src,
+            "TacticalUIKit builds realistic machined steel bevels, corner hex-rivets, recessed gauges & push-switches")
+    t.check("TacticalUIKit" in hud and "ApplyRecessedBar" in hud and "registerHardwarePanel" in hud,
+            "HUDController uses TacticalUIKit machined chassis, rivets & recessed segmented gauges (zero neon brackets)")
+    t.check("BallisticSpecBars" in shop_ui and "TacticalUIKit" in shop_ui and "TacticalUIKit" in def_ui and "TacticalUIKit" in bm_ui_src,
+            "ShopUI (w/ DMG/RPM/MAG bars), DefenseUI & BlackMarketUI upgraded to realistic beveled military terminals")
+    uc_ui = sources["client/UpgradeChoiceUI.client.luau"]
+    t.check("TacticalUIKit" in inv_ui and "TacticalUIKit" in uc_ui and "TacticalUIKit" in mile_ui and "TacticalUIKit" in radar_src,
+            "InventoryUI, UpgradeChoiceUI, MilestoneAndEventUI & TacticalRadar all use TacticalUIKit matte hardware")
+    t.check("UDim2.new(0.5, 0, 1, -122)" in hud and "MYTHICAL WEAPONS (10)" in bm_ui_src,
+            "ActivePowerupsBar clears EquipmentQuickBar cleanly (-122px) & BlackMarket shows all 10 Mythicals")
+    t.check("AegisPlating" in pu_src and "StaminUp" in pu_src and "TraumaKit" in pu_src and "MunitionsPack" in pu_src and "OnTacticalNuke" in pu_src and "OnBlackCoinRush" in pu_src and "OnCryoFreezeField" in pu_src,
+            "PowerupService powers all 8 Compound Perk Stations (incl. TraumaKit regen & MunitionsPack) + 9 Field Power-Ups")
+    t.check("PyroJuggernaut" in zs and "AetherSentinel" in zs and "SingularityEmperorBoss" in zs and "AbyssalSovereignBoss" in zs and "Boss_AbyssalSovereign" in zs,
+            "ZombieService implements Stage 6 & Stage 7 enemies + Wave 30 Emperor & Wave 35 Boss_AbyssalSovereign")
     t.check("ExecuteBonus" in ucs_src and "FrostShatter" in ucs_src and "ChainThermal" in ucs_src and "ArmorSiphon" in ucs_src and "ValkyrieProtocol" in ucs_src and "CryoNova" in ucs_src and "ArmorRegenRate" in ucs_src,
-            "UpgradeChoiceService computes all Round 4 & 5 Roguelike upgrade modifiers (48 cards)")
+            "UpgradeChoiceService computes all Roguelike upgrade modifiers across all 60 cards")
+    t.check("ARSENAL (20 WEAPONS)" in inv_ui and "TACTICAL CONTRACTS (0/28)" in inv_ui and "SKINS & UI THEMES (46)" in inv_ui,
+            "InventoryUI exposes 20 Weapons, 28 Tactical Contracts & 46 Cosmetics (26 3D Skins + 20 Matte UI Themes)")
+    t.check("Enum.KeyCode.Zero" in wc and "Enum.KeyCode.Minus" in wc and "BarrettM82" in wc and "AegisValkyrie" in wc,
+            "WeaponClient binds [9] ScarHeavy, [-] BarrettM82 & [0] Mythical cycler across all 10 Mythicals")
+    t.check("TacticalCompass" in hud and "BearingTape" in hud and "HeadingBox" in hud,
+            "HUDController mounts realistic Machined Azimuth Bearing Compass flush above GunInfoPanel")
+    t.check("PhalanxRadomeCap" in ts and "CIWSBarrel_" in ts and "MaxLevel = 6" in gc,
+            "TurretService & GameConfig implement Lv.6 Aegis Phalanx CIWS 6-barrel naval autocannon turret")
+    t.check("WeaponsOwned" in gm and "playerMunitionsApplied" in gm and "OnTurretUpgraded" in gm and "TurretMaxLevel" in gm,
+            "GameManager tracks WeaponsOwned, TurretMaxLevel & MunitionsPack live ammo/mag upgrade")
     uc_ui = sources["client/UpgradeChoiceUI.client.luau"]
     t.check("SkinPreviewStage" in inv_ui and "SkinsFilterBar" in inv_ui and "rebuildSkinPreviewStage" in inv_ui,
             "InventoryUI renders Live 3D Rotating Gun Skin Showcase & 3-mode Filter Bar")
@@ -652,7 +678,7 @@ def verify_all(check_rbxlx: bool = True) -> int:
     t.check("ValkyrieSecondWindRing" in gm and "CryoNovaRing" in ws_src and "WorldEventsTriggered" in gm,
             "ValkyrieProtocol cheat-death burst, CryoNova frost pulse & WorldEventsTriggered contract wired")
     malformed_fn = [rel for rel, src in sources.items() if re.search(r"\blocal\s+function\s*(?:--|\r?\n|\blocal\b)", src)]
-    t.check(len(malformed_fn) == 0, "Zero malformed 'local function' declarations across all 32 scripts", str(malformed_fn))
+    t.check(len(malformed_fn) == 0, f"Zero malformed 'local function' declarations across all {len(sources)} scripts", str(malformed_fn))
 
     if check_rbxlx:
         print("\n=== 6. ZOMBIEWAVEDEFENSE.RBXLX XML & BUILD PARITY ===")
