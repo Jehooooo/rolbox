@@ -18,6 +18,7 @@ local playerGui = localPlayer:WaitForChild("PlayerGui")
 local shared = ReplicatedStorage:WaitForChild("Shared")
 local GameConfig = require(shared:WaitForChild("GameConfig"))
 local WeaponIconFactory = require(shared:WaitForChild("WeaponIconFactory"))
+local TacticalUIKit = require(shared:WaitForChild("TacticalUIKit"))
 
 local remotes = ReplicatedStorage:WaitForChild("Remotes")
 local bmOpenRemote = remotes:WaitForChild("BlackMarketOpen") :: RemoteEvent
@@ -195,22 +196,20 @@ local bmModal = Instance.new("Frame")
 bmModal.Name = "BlackMarketModal"
 bmModal.AnchorPoint = Vector2.new(0.5, 0.5)
 bmModal.Position = UDim2.new(0.5, 0, 0.5, 0)
-bmModal.Size = UDim2.fromOffset(780, 490)
-bmModal.BackgroundColor3 = Color3.fromRGB(16, 12, 22)
-bmModal.BackgroundTransparency = 0.04
+bmModal.Size = UDim2.fromOffset(780, 494)
+bmModal.BackgroundColor3 = Color3.fromRGB(23, 21, 25)
+bmModal.BackgroundTransparency = 0.03
 bmModal.BorderSizePixel = 0
 bmModal.Visible = false
 bmModal.ZIndex = 40
 bmModal.Parent = gearGui
-addCorner(bmModal, 11)
-local bmStroke = addStroke(bmModal, Color3.fromRGB(255, 58, 98), 2, 0.14)
-local bmGrad = Instance.new("UIGradient")
-bmGrad.Rotation = 90
-bmGrad.Color = ColorSequence.new({
-	ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 255, 255)),
-	ColorSequenceKeypoint.new(1, Color3.fromRGB(196, 184, 214)),
+addCorner(bmModal, 7)
+local bmChassis = TacticalUIKit.ApplyChassis(bmModal, {
+	Rivets = true, Diode = true, EtchLines = true, Stencil = "SYNDICATE // BLACK-NET", CornerRadius = 7,
 })
-bmGrad.Parent = bmModal
+local bmStroke = bmChassis.Stroke or addStroke(bmModal, Color3.fromRGB(136, 74, 78), 1.4, 0.14)
+local bmTopAccent = bmChassis.TopAccent or Instance.new("Frame")
+bmTopAccent.Name = "BlackMarketTopAccent"
 
 local titleLbl = Instance.new("TextLabel")
 titleLbl.Position = UDim2.new(0, 22, 0, 14)
@@ -218,8 +217,8 @@ titleLbl.Size = UDim2.new(0.55, 0, 0, 28)
 titleLbl.BackgroundTransparency = 1
 titleLbl.Font = Enum.Font.GothamBlack
 titleLbl.Text = "UNDERGROUND BLACK MARKET"
-titleLbl.TextColor3 = Color3.fromRGB(255, 76, 112)
-titleLbl.TextSize = 20
+titleLbl.TextColor3 = Color3.fromRGB(212, 178, 98)
+titleLbl.TextSize = 19
 titleLbl.TextXAlignment = Enum.TextXAlignment.Left
 titleLbl.ZIndex = 41
 titleLbl.Parent = bmModal
@@ -231,8 +230,8 @@ bcBalanceLbl.Size = UDim2.new(0.32, 0, 0, 28)
 bcBalanceLbl.BackgroundTransparency = 1
 bcBalanceLbl.Font = Enum.Font.GothamBlack
 bcBalanceLbl.Text = "BLACK COINS: 0"
-bcBalanceLbl.TextColor3 = Color3.fromRGB(204, 128, 255)
-bcBalanceLbl.TextSize = 15
+bcBalanceLbl.TextColor3 = Color3.fromRGB(198, 168, 218)
+bcBalanceLbl.TextSize = 14
 bcBalanceLbl.TextXAlignment = Enum.TextXAlignment.Right
 bcBalanceLbl.ZIndex = 41
 bcBalanceLbl.Parent = bmModal
@@ -242,15 +241,16 @@ closeBtn.Name = "CloseBlackMarketBtn"
 closeBtn.AnchorPoint = Vector2.new(1, 0)
 closeBtn.Position = UDim2.new(1, -14, 0, 14)
 closeBtn.Size = UDim2.fromOffset(66, 28)
-closeBtn.BackgroundColor3 = Color3.fromRGB(58, 28, 38)
+closeBtn.BackgroundColor3 = Color3.fromRGB(58, 34, 38)
 closeBtn.BorderSizePixel = 0
 closeBtn.Font = Enum.Font.GothamBold
 closeBtn.Text = "CLOSE"
-closeBtn.TextColor3 = Color3.fromRGB(255, 224, 228)
+closeBtn.TextColor3 = Color3.fromRGB(238, 224, 226)
 closeBtn.TextSize = 11
 closeBtn.ZIndex = 42
 closeBtn.Parent = bmModal
 addCorner(closeBtn, 5)
+TacticalUIKit.ApplyTacticalButton(closeBtn, Color3.fromRGB(124, 72, 78))
 local function setBlackMarketVisible(visible: boolean)
 	if visible then
 		localPlayer:SetAttribute("ShopOpen", false)
@@ -320,8 +320,8 @@ local function renderCatalogTab()
 	bcBalanceLbl.Text = "BLACK COINS: " .. tostring(currentBlackCoins)
 	for id, btn in pairs(tabButtons) do
 		local sel = (id == activeTab)
-		btn.BackgroundColor3 = sel and Color3.fromRGB(255, 58, 98) or Color3.fromRGB(32, 26, 42)
-		btn.TextColor3 = sel and Color3.fromRGB(16, 12, 20) or Color3.fromRGB(218, 212, 230)
+		btn.BackgroundColor3 = sel and Color3.fromRGB(142, 62, 68) or Color3.fromRGB(34, 32, 38)
+		btn.TextColor3 = sel and Color3.fromRGB(246, 240, 236) or Color3.fromRGB(182, 184, 192)
 	end
 
 	for _, c in ipairs(listScroll:GetChildren()) do
@@ -330,14 +330,16 @@ local function renderCatalogTab()
 
 	local items = GameConfig.BlackMarket[activeTab] or {}
 	for _, entry in ipairs(items) do
+		local mutedAccent = entry.Accent:Lerp(Color3.fromRGB(186, 178, 166), 0.30)
 		local card = Instance.new("Frame")
 		card.Name = "BMCard_" .. entry.Id
-		card.BackgroundColor3 = Color3.fromRGB(24, 20, 34)
+		card.BackgroundColor3 = Color3.fromRGB(30, 28, 34)
 		card.BorderSizePixel = 0
 		card.ZIndex = 42
 		card.Parent = listScroll
-		addCorner(card, 8)
-		addStroke(card, entry.Accent, 1.4, 0.2)
+		addCorner(card, 6)
+		addStroke(card, mutedAccent, 1.1, 0.35)
+		TacticalUIKit.ApplyCardPlate(card, mutedAccent)
 
 		-- 3D Preview Box (weapons use real WeaponIconFactory 3D gun silhouette!)
 		local previewBox = Instance.new("Frame")
@@ -401,6 +403,7 @@ local function renderCatalogTab()
 		actionBtn.ZIndex = 44
 		actionBtn.Parent = card
 		addCorner(actionBtn, 5)
+		TacticalUIKit.ApplyTacticalButton(actionBtn)
 
 		local ownedWeapon = (activeTab == "MythicalWeapons") and listHas(currentGearState.OwnedMythicals, entry.Id)
 		local ownedEquip = (activeTab == "LegendaryEquipment") and listHas(currentGearState.OwnedEquipment, entry.Id)
@@ -409,17 +412,17 @@ local function renderCatalogTab()
 		if ownedWeapon then
 			local isEq = (activeWeaponId == entry.Id)
 			actionBtn.Text = isEq and "EQUIPPED" or "EQUIP WEAPON"
-			actionBtn.BackgroundColor3 = isEq and Color3.fromRGB(54, 62, 74) or Color3.fromRGB(0, 168, 98)
-			actionBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+			actionBtn.BackgroundColor3 = isEq and Color3.fromRGB(52, 57, 64) or Color3.fromRGB(48, 122, 78)
+			actionBtn.TextColor3 = Color3.fromRGB(242, 246, 248)
 		elseif ownedEquip then
 			actionBtn.Text = "OWNED • EQUIPPED"
-			actionBtn.BackgroundColor3 = Color3.fromRGB(54, 62, 74)
+			actionBtn.BackgroundColor3 = Color3.fromRGB(52, 57, 64)
 			actionBtn.TextColor3 = Color3.fromRGB(192, 200, 212)
 		else
 			local suffix = (invQty > 0) and string.format(" (Owned: %d)", invQty) or ""
 			actionBtn.Text = string.format("BUY • %d BC%s", entry.Cost, suffix)
-			actionBtn.BackgroundColor3 = (currentBlackCoins >= entry.Cost) and entry.Accent or Color3.fromRGB(52, 46, 60)
-			actionBtn.TextColor3 = (currentBlackCoins >= entry.Cost) and Color3.fromRGB(16, 12, 22) or Color3.fromRGB(154, 148, 168)
+			actionBtn.BackgroundColor3 = (currentBlackCoins >= entry.Cost) and Color3.fromRGB(152, 118, 56) or Color3.fromRGB(44, 42, 50)
+			actionBtn.TextColor3 = (currentBlackCoins >= entry.Cost) and Color3.fromRGB(248, 244, 232) or Color3.fromRGB(146, 144, 156)
 		end
 
 		actionBtn.MouseButton1Click:Connect(function()
@@ -440,7 +443,7 @@ local function renderCatalogTab()
 end
 
 for _, tabDef in ipairs({
-	{ Id = "MythicalWeapons", Label = "MYTHICAL WEAPONS (8)" },
+	{ Id = "MythicalWeapons", Label = "MYTHICAL WEAPONS (10)" },
 	{ Id = "LegendaryEquipment", Label = "LEGENDARY GEAR (5)" },
 	{ Id = "SurvivalItems", Label = "SURVIVAL ITEMS (6)" },
 }) do
@@ -565,4 +568,18 @@ localPlayer:GetAttributeChangedSignal("EquippedWeaponSkin"):Connect(function()
 		renderCatalogTab()
 	end
 end)
+
+-- Live Realistic Military UI Theme sync on BlackMarket Terminal
+local function applyBlackMarketTheme(themeId: string)
+	local t = TacticalUIKit.GetTheme(themeId)
+	bmChassis:ApplyTheme(t)
+	titleLbl.TextColor3 = t.Accent
+	listScroll.BackgroundColor3 = t.SurfaceDark
+end
+localPlayer:GetAttributeChangedSignal("EquippedUITheme"):Connect(function()
+	local tid = localPlayer:GetAttribute("EquippedUITheme")
+	if typeof(tid) == "string" and tid ~= "" then applyBlackMarketTheme(tid) end
+end)
+local initBmTheme = localPlayer:GetAttribute("EquippedUITheme")
+if typeof(initBmTheme) == "string" and initBmTheme ~= "" then applyBlackMarketTheme(initBmTheme) end
 
