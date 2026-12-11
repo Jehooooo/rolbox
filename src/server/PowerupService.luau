@@ -48,6 +48,10 @@ export type PlayerPerkBonuses = {
 	DamageMult: number,
 	CritChance: number,
 	HeadshotBonus: number,
+	HealthRegenPerSec: number,
+	HealMult: number,
+	MagMult: number,
+	AmmoCapMult: number,
 }
 
 local powerupRemote: RemoteEvent? = nil
@@ -213,6 +217,10 @@ function PowerupService.GetPlayerPerkBonuses(player: Player): PlayerPerkBonuses
 		DamageMult = 1.0,
 		CritChance = 0.0,
 		HeadshotBonus = 0.0,
+		HealthRegenPerSec = 0.0,
+		HealMult = 1.0,
+		MagMult = 1.0,
+		AmmoCapMult = 1.0,
 	}
 	if not owned then return b end
 	if owned.VitalityCore then b.MaxHPBonus += 60 end
@@ -229,6 +237,14 @@ function PowerupService.GetPlayerPerkBonuses(player: Player): PlayerPerkBonuses
 	if owned.DeadshotOptics then
 		b.CritChance += 0.18
 		b.HeadshotBonus += 0.25
+	end
+	if owned.TraumaKit then
+		b.HealthRegenPerSec += 3.5
+		b.HealMult *= 1.30
+	end
+	if owned.MunitionsPack then
+		b.MagMult *= 1.20
+		b.AmmoCapMult *= 1.40
 	end
 	return b
 end
@@ -555,10 +571,19 @@ local function startUpdateLoop()
 			end
 		end
 
-		-- Broadcast live buff countdown ticks once per second while any timed buff is active
+		-- Broadcast live buff countdown ticks & apply Bio-Med Stabilizer passive HP regen once per second
 		syncAccum += dt
 		if syncAccum >= 1.0 then
 			syncAccum = 0
+			for p, owned in pairs(playerPerks) do
+				if owned and owned.TraumaKit and p.Parent == Players and (not callbacks or not callbacks.IsPlayerDowned(p)) then
+					local char = p.Character
+					local hum = char and char:FindFirstChildOfClass("Humanoid")
+					if hum and hum.Health > 0 and hum.Health < hum.MaxHealth then
+						hum.Health = math.min(hum.MaxHealth, hum.Health + 3.5)
+					end
+				end
+			end
 			local hadAny = false
 			for id, endsAt in pairs(activeBuffEnds) do
 				hadAny = true
