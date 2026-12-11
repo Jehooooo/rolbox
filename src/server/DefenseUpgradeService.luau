@@ -30,6 +30,7 @@ export type DefenseCallbacks = {
 	NotifyFeed: (text: string, color: Color3?) -> (),
 	OnBaseUnderAttack: ((zone: string, hp: number, maxHp: number, breached: boolean) -> ())?,
 	OnBarricadeUpgraded: ((newLevel: number) -> ())?,
+	OnTurretUpgraded: ((newLevel: number) -> ())?,
 }
 
 type SideName = "North" | "South" | "East" | "West"
@@ -3867,6 +3868,9 @@ local function handleDefenseAction(player: Player, targetType: any, targetId: an
 			string.format("%s upgraded Sentry Turret to Lv.%d (%s — %d DMG)!", player.Name, newLv, tier.Name, tier.Damage),
 			tier.AccentColor
 		)
+		if callbacks.OnTurretUpgraded then
+			callbacks.OnTurretUpgraded(newLv)
+		end
 		broadcastDefenseState()
 		return finish(true, string.format("Sentry Turret upgraded to Lv.%d (%s)!", newLv, tier.Name))
 
