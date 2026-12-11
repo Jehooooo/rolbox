@@ -9,6 +9,7 @@
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
 local StarterGui = game:GetService("StarterGui")
 local TweenService = game:GetService("TweenService")
 local UserInputService = game:GetService("UserInputService")
@@ -20,6 +21,7 @@ local sharedFolder = ReplicatedStorage:WaitForChild("Shared")
 local GameConfig = require(sharedFolder:WaitForChild("GameConfig"))
 local WeaponIconFactory = require(sharedFolder:WaitForChild("WeaponIconFactory"))
 local WeaponAudio = require(sharedFolder:WaitForChild("WeaponAudio"))
+local TacticalUIKit = require(sharedFolder:WaitForChild("TacticalUIKit"))
 
 local remotes = ReplicatedStorage:WaitForChild("Remotes")
 local gameStateRemote = remotes:WaitForChild("GameStateUpdate") :: RemoteEvent
@@ -55,23 +57,23 @@ task.spawn(function()
 	end
 end)
 
--- Authentic Roblox UI Palette (neutral dark surfaces, hairline strokes, flat semantic colors)
-local COLOR_SURFACE = Color3.fromRGB(25, 27, 29)
-local COLOR_SURFACE_DARK = Color3.fromRGB(18, 20, 22)
-local COLOR_SLOT_EQUIPPED = Color3.fromRGB(48, 52, 58)
-local COLOR_SLOT_HOVER = Color3.fromRGB(36, 39, 44)
-local COLOR_TROUGH = Color3.fromRGB(38, 41, 46)
-local COLOR_BORDER = Color3.fromRGB(64, 68, 74)
-local COLOR_BORDER_SELECTED = Color3.fromRGB(245, 247, 250)
-local COLOR_TEXT_PRIMARY = Color3.fromRGB(242, 244, 247)
-local COLOR_TEXT_SECONDARY = Color3.fromRGB(168, 174, 182)
+-- Realistic Military Hardware Palette (anodized gunmetal, matte steel, muted brass — zero neon!)
+local COLOR_SURFACE = Color3.fromRGB(26, 29, 33)
+local COLOR_SURFACE_DARK = Color3.fromRGB(18, 20, 23)
+local COLOR_SLOT_EQUIPPED = Color3.fromRGB(46, 50, 56)
+local COLOR_SLOT_HOVER = Color3.fromRGB(35, 38, 44)
+local COLOR_TROUGH = Color3.fromRGB(16, 18, 21)
+local COLOR_BORDER = Color3.fromRGB(84, 91, 100)
+local COLOR_BORDER_SELECTED = Color3.fromRGB(204, 168, 92)
+local COLOR_TEXT_PRIMARY = Color3.fromRGB(232, 236, 240)
+local COLOR_TEXT_SECONDARY = Color3.fromRGB(164, 170, 178)
 local COLOR_TEXT_MUTED = Color3.fromRGB(116, 122, 130)
-local COLOR_HEALTHY = Color3.fromRGB(58, 196, 108)
-local COLOR_DAMAGED = Color3.fromRGB(232, 168, 48)
-local COLOR_CRITICAL = Color3.fromRGB(218, 62, 62)
-local COLOR_GOLD = Color3.fromRGB(242, 201, 76)
-local COLOR_BLUE = Color3.fromRGB(0, 118, 224)
-local COLOR_GREEN_BTN = Color3.fromRGB(0, 168, 98)
+local COLOR_HEALTHY = Color3.fromRGB(72, 162, 102)
+local COLOR_DAMAGED = Color3.fromRGB(208, 156, 56)
+local COLOR_CRITICAL = Color3.fromRGB(186, 58, 58)
+local COLOR_GOLD = Color3.fromRGB(212, 178, 92)
+local COLOR_BLUE = Color3.fromRGB(52, 98, 140)
+local COLOR_GREEN_BTN = Color3.fromRGB(48, 122, 78)
 
 local function addCorner(inst: GuiObject, radius: number)
 	local c = Instance.new("UICorner")
@@ -336,7 +338,7 @@ local backpackLayout = Instance.new("UIListLayout")
 backpackLayout.FillDirection = Enum.FillDirection.Horizontal
 backpackLayout.HorizontalAlignment = Enum.HorizontalAlignment.Center
 backpackLayout.VerticalAlignment = Enum.VerticalAlignment.Bottom
-backpackLayout.Padding = UDim.new(0, 6)
+backpackLayout.Padding = UDim.new(0, 4)
 backpackLayout.SortOrder = Enum.SortOrder.LayoutOrder
 backpackLayout.Parent = backpackFrame
 
@@ -357,7 +359,7 @@ for idx, weaponId in ipairs(GameConfig.WeaponOrder) do
 	local slotBtn = Instance.new("TextButton")
 	slotBtn.Name = "Slot_" .. tostring(idx) .. "_" .. weaponId
 	slotBtn.LayoutOrder = idx
-	slotBtn.Size = UDim2.fromOffset(58, 62)
+	slotBtn.Size = UDim2.fromOffset(48, 62)
 	slotBtn.BackgroundColor3 = COLOR_SURFACE
 	slotBtn.BackgroundTransparency = 0.2
 	slotBtn.BorderSizePixel = 0
@@ -374,7 +376,7 @@ for idx, weaponId in ipairs(GameConfig.WeaponOrder) do
 	keyLbl.Size = UDim2.fromOffset(16, 14)
 	keyLbl.BackgroundTransparency = 1
 	keyLbl.Font = Enum.Font.GothamBold
-	keyLbl.Text = tostring(idx)
+	keyLbl.Text = (idx == 10) and "-" or tostring(idx)
 	keyLbl.TextColor3 = COLOR_TEXT_SECONDARY
 	keyLbl.TextSize = 11
 	keyLbl.TextXAlignment = Enum.TextXAlignment.Left
@@ -452,25 +454,25 @@ for idx, weaponId in ipairs(GameConfig.WeaponOrder) do
 	end)
 end
 
--- Dynamic Slot [9]: Mythical Black Market Weapon Slot (cycles all 8 Mythical Black Market guns!)
-local MYTHICAL_ORDER = { "VoidReaper", "HellfireMinigun", "Thunderstrike", "ShadowExecutioner", "ApocalypseLauncher", "HyperionRailgun", "CryoCannon", "SolarisLance" }
+-- Dynamic Slot [0]: Mythical Black Market Weapon Slot (cycles all 10 Mythical Black Market guns!)
+local MYTHICAL_ORDER = { "VoidReaper", "HellfireMinigun", "Thunderstrike", "ShadowExecutioner", "ApocalypseLauncher", "HyperionRailgun", "CryoCannon", "SolarisLance", "NemesisGauss", "AegisValkyrie" }
 local ownedMythicalsList: { string } = {}
 local displayedMythicalId = ""
 local activeWeaponClientId = "Pistol"
 
 local mythBtn = Instance.new("TextButton")
-mythBtn.Name = "Slot_9_Mythical"
-mythBtn.LayoutOrder = 9
-mythBtn.Size = UDim2.fromOffset(58, 62)
-mythBtn.BackgroundColor3 = Color3.fromRGB(32, 20, 44)
+mythBtn.Name = "Slot_0_Mythical"
+mythBtn.LayoutOrder = 11
+mythBtn.Size = UDim2.fromOffset(48, 62)
+mythBtn.BackgroundColor3 = Color3.fromRGB(30, 27, 24)
 mythBtn.BackgroundTransparency = 0.14
 mythBtn.BorderSizePixel = 0
 mythBtn.Text = ""
 mythBtn.AutoButtonColor = false
 mythBtn.Visible = false
 mythBtn.Parent = backpackFrame
-addCorner(mythBtn, 6)
-local mythStroke = addStroke(mythBtn, Color3.fromRGB(204, 86, 255), 1.4, 0.15)
+addCorner(mythBtn, 5)
+local mythStroke = addStroke(mythBtn, Color3.fromRGB(192, 152, 82), 1.3, 0.18)
 
 local mythKeyLbl = Instance.new("TextLabel")
 mythKeyLbl.Name = "SlotNumber"
@@ -478,8 +480,8 @@ mythKeyLbl.Position = UDim2.new(0, 6, 0, 4)
 mythKeyLbl.Size = UDim2.fromOffset(16, 14)
 mythKeyLbl.BackgroundTransparency = 1
 mythKeyLbl.Font = Enum.Font.GothamBold
-mythKeyLbl.Text = "9"
-mythKeyLbl.TextColor3 = Color3.fromRGB(232, 168, 255)
+mythKeyLbl.Text = "0"
+mythKeyLbl.TextColor3 = Color3.fromRGB(224, 188, 112)
 mythKeyLbl.TextSize = 11
 mythKeyLbl.TextXAlignment = Enum.TextXAlignment.Left
 mythKeyLbl.ZIndex = 3
@@ -785,7 +787,7 @@ addCorner(armorBg, 3)
 
 local armorFill = Instance.new("Frame")
 armorFill.Size = UDim2.fromScale(1, 1)
-armorFill.BackgroundColor3 = Color3.fromRGB(68, 196, 255)
+armorFill.BackgroundColor3 = Color3.fromRGB(86, 146, 186)
 armorFill.BorderSizePixel = 0
 armorFill.Parent = armorBg
 addCorner(armorFill, 3)
@@ -1512,22 +1514,22 @@ playerStateRemote.OnClientEvent:Connect(function(state)
 		end
 		mythNameLbl.Text = (mCfg and mCfg.ShortName) or showId
 		if mythEquipped then
-			mythBtn.BackgroundColor3 = Color3.fromRGB(54, 34, 74)
+			mythBtn.BackgroundColor3 = Color3.fromRGB(46, 40, 32)
 			mythBtn.BackgroundTransparency = 0.06
-			mythStroke.Color = Color3.fromRGB(255, 224, 102)
+			mythStroke.Color = Color3.fromRGB(218, 178, 92)
 			mythStroke.Thickness = 2
 			mythStroke.Transparency = 0
-			mythKeyLbl.TextColor3 = Color3.fromRGB(255, 255, 255)
-			mythNameLbl.TextColor3 = Color3.fromRGB(255, 255, 255)
+			mythKeyLbl.TextColor3 = Color3.fromRGB(246, 240, 228)
+			mythNameLbl.TextColor3 = Color3.fromRGB(246, 240, 228)
 			mythSelBar.Visible = true
 		else
-			mythBtn.BackgroundColor3 = Color3.fromRGB(28, 20, 38)
+			mythBtn.BackgroundColor3 = Color3.fromRGB(28, 26, 24)
 			mythBtn.BackgroundTransparency = 0.16
-			mythStroke.Color = mAccent
-			mythStroke.Thickness = 1.4
+			mythStroke.Color = Color3.fromRGB(148, 122, 74)
+			mythStroke.Thickness = 1.3
 			mythStroke.Transparency = 0.18
-			mythKeyLbl.TextColor3 = mAccent
-			mythNameLbl.TextColor3 = mAccent
+			mythKeyLbl.TextColor3 = Color3.fromRGB(218, 184, 114)
+			mythNameLbl.TextColor3 = Color3.fromRGB(218, 184, 114)
 			mythSelBar.Visible = false
 		end
 	else
@@ -2694,140 +2696,168 @@ powerupRemote.OnClientEvent:Connect(function(payload)
 end)
 
 -- =========================================================================
--- LIVE REALISTIC MILITARY HARDWARE CHROME & 10-THEME HUD RESTYLER
+-- MACHINED MILITARY AZIMUTH BEARING COMPASS (Flush above GunInfoPanel)
 -- =========================================================================
-local hardwareAccentBars: { Frame } = {}
-local hardwareBrackets: { Frame } = {}
-local hardwareLeds: { Frame } = {}
+local compassFrame = Instance.new("Frame")
+compassFrame.Name = "TacticalCompass"
+compassFrame.AnchorPoint = Vector2.new(1, 1)
+compassFrame.Position = UDim2.new(1, -16, 1, -112)
+compassFrame.Size = UDim2.fromOffset(224, 24)
+compassFrame.BackgroundColor3 = COLOR_SURFACE
+compassFrame.BackgroundTransparency = 0.14
+compassFrame.BorderSizePixel = 0
+compassFrame.ClipsDescendants = true
+compassFrame.Parent = hudGui
+addCorner(compassFrame, 5)
 
-local function addTacticalHardwareChrome(panel: GuiObject, addCorners: boolean, addLed: boolean)
-	if not panel:FindFirstChild("MilitaryGlassGrad") then
-		local g = Instance.new("UIGradient")
-		g.Name = "MilitaryGlassGrad"
-		g.Rotation = 90
-		g.Color = ColorSequence.new({
-			ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 255, 255)),
-			ColorSequenceKeypoint.new(0.45, Color3.fromRGB(232, 238, 246)),
-			ColorSequenceKeypoint.new(1, Color3.fromRGB(186, 196, 210)),
-		})
-		g.Parent = panel
-	end
+local compassHdgBox = Instance.new("TextLabel")
+compassHdgBox.Name = "HeadingBox"
+compassHdgBox.AnchorPoint = Vector2.new(0, 0.5)
+compassHdgBox.Position = UDim2.new(0, 6, 0.5, 0)
+compassHdgBox.Size = UDim2.fromOffset(58, 16)
+compassHdgBox.BackgroundColor3 = COLOR_SURFACE_DARK
+compassHdgBox.BorderSizePixel = 0
+compassHdgBox.Font = Enum.Font.Code
+compassHdgBox.Text = "HDG 000"
+compassHdgBox.TextColor3 = Color3.fromRGB(214, 178, 98)
+compassHdgBox.TextSize = 10
+compassHdgBox.ZIndex = 6
+compassHdgBox.Parent = compassFrame
+addCorner(compassHdgBox, 3)
 
-	-- Top 2px anodized illuminated trim bar
-	local topBar = Instance.new("Frame")
-	topBar.Name = "HardwareTopAccent"
-	topBar.Position = UDim2.new(0, 6, 0, 0)
-	topBar.Size = UDim2.new(1, -12, 0, 2)
-	topBar.BackgroundColor3 = Color3.fromRGB(78, 206, 255)
-	topBar.BackgroundTransparency = 0.18
-	topBar.BorderSizePixel = 0
-	topBar.ZIndex = 9
-	topBar.Parent = panel
-	table.insert(hardwareAccentBars, topBar)
+local compassTapeLbl = Instance.new("TextLabel")
+compassTapeLbl.Name = "BearingTape"
+compassTapeLbl.AnchorPoint = Vector2.new(1, 0.5)
+compassTapeLbl.Position = UDim2.new(1, -6, 0.5, 0)
+compassTapeLbl.Size = UDim2.new(1, -72, 0, 16)
+compassTapeLbl.BackgroundTransparency = 1
+compassTapeLbl.Font = Enum.Font.Code
+compassTapeLbl.Text = "345  |  N  |  015"
+compassTapeLbl.TextColor3 = Color3.fromRGB(224, 230, 236)
+compassTapeLbl.TextSize = 10
+compassTapeLbl.ZIndex = 5
+compassTapeLbl.Parent = compassFrame
 
-	if addCorners then
-		-- 4 crisp corner tactical reticle L-ticks (authentic military visor optics!)
-		local corners = {
-			{ x = 0, y = 0, ax = 0, ay = 0, ox = 2, oy = 2 },
-			{ x = 1, y = 0, ax = 1, ay = 0, ox = -2, oy = 2 },
-			{ x = 0, y = 1, ax = 0, ay = 1, ox = 2, oy = -2 },
-			{ x = 1, y = 1, ax = 1, ay = 1, ox = -2, oy = -2 },
-		}
-		for idx, c in ipairs(corners) do
-			local hBar = Instance.new("Frame")
-			hBar.Name = "TacBracketH_" .. tostring(idx)
-			hBar.AnchorPoint = Vector2.new(c.ax, c.ay)
-			hBar.Position = UDim2.new(c.x, c.ox, c.y, c.oy)
-			hBar.Size = UDim2.fromOffset(9, 2)
-			hBar.BackgroundColor3 = Color3.fromRGB(78, 206, 255)
-			hBar.BackgroundTransparency = 0.25
-			hBar.BorderSizePixel = 0
-			hBar.ZIndex = 10
-			hBar.Parent = panel
-			table.insert(hardwareBrackets, hBar)
+local compassNotch = Instance.new("Frame")
+compassNotch.Name = "LubberNotch"
+compassNotch.AnchorPoint = Vector2.new(0.5, 0)
+compassNotch.Position = UDim2.new(0.5, 31, 0, 2)
+compassNotch.Size = UDim2.fromOffset(2, 4)
+compassNotch.BackgroundColor3 = Color3.fromRGB(214, 178, 98)
+compassNotch.BorderSizePixel = 0
+compassNotch.ZIndex = 7
+compassNotch.Parent = compassFrame
 
-			local vBar = Instance.new("Frame")
-			vBar.Name = "TacBracketV_" .. tostring(idx)
-			vBar.AnchorPoint = Vector2.new(c.ax, c.ay)
-			vBar.Position = UDim2.new(c.x, c.ox, c.y, c.oy)
-			vBar.Size = UDim2.fromOffset(2, 9)
-			vBar.BackgroundColor3 = Color3.fromRGB(78, 206, 255)
-			vBar.BackgroundTransparency = 0.25
-			vBar.BorderSizePixel = 0
-			vBar.ZIndex = 10
-			vBar.Parent = panel
-			table.insert(hardwareBrackets, vBar)
-		end
-	end
-
-	if addLed then
-		local led = Instance.new("Frame")
-		led.Name = "TelemetryLED"
-		led.AnchorPoint = Vector2.new(1, 0)
-		led.Position = UDim2.new(1, -5, 0, 5)
-		led.Size = UDim2.fromOffset(5, 5)
-		led.BackgroundColor3 = Color3.fromRGB(78, 242, 168)
-		led.BorderSizePixel = 0
-		led.ZIndex = 11
-		led.Parent = panel
-		addCorner(led, 3)
-		table.insert(hardwareLeds, led)
-	end
+local COMPASS_MARKS: { [number]: string } = {
+	[0] = "N", [45] = "NE", [90] = "E", [135] = "SE",
+	[180] = "S", [225] = "SW", [270] = "W", [315] = "NW",
+}
+local function formatBearingMark(deg: number): string
+	local d = ((deg % 360) + 360) % 360
+	return COMPASS_MARKS[d] or string.format("%03d", d)
 end
 
-addTacticalHardwareChrome(baseHud, true, true)
-addTacticalHardwareChrome(survivorPanel, true, false)
-addTacticalHardwareChrome(gunPanel, true, true)
-addTacticalHardwareChrome(streakCard, false, false)
-addTacticalHardwareChrome(debriefCard, true, false)
+local lastCompassHeading = -1
+RunService.RenderStepped:Connect(function()
+	local cam = Workspace.CurrentCamera
+	if not cam then return end
+	local lv = cam.CFrame.LookVector
+	local deg = math.floor((math.deg(math.atan2(lv.X, -lv.Z)) + 360) % 360 + 0.5) % 360
+	if deg == lastCompassHeading then return end
+	lastCompassHeading = deg
+	local card = COMPASS_MARKS[math.floor(((deg + 22.5) % 360) / 45) * 45] or "N"
+	compassHdgBox.Text = string.format("%03d° %s", deg, card)
+	local snap = math.floor((deg + 7.5) / 15) * 15
+	compassTapeLbl.Text = string.format("%s · %s · [%s] · %s · %s",
+		formatBearingMark(snap - 30),
+		formatBearingMark(snap - 15),
+		formatBearingMark(snap),
+		formatBearingMark(snap + 15),
+		formatBearingMark(snap + 30))
+end)
 
--- Subtle 1.2s tactical LED telemetry heartbeat
+-- =========================================================================
+-- LIVE REALISTIC MILITARY HARDWARE CHASSIS & 20-THEME HUD RESTYLER (ZERO NEON!)
+-- =========================================================================
+local hudChassisHandles: { TacticalUIKit.ChassisHandle } = {}
+local hardwareLeds: { Frame } = {}
+
+local function registerHardwarePanel(panel: GuiObject, opts: TacticalUIKit.ChassisOptions)
+	local h = TacticalUIKit.ApplyChassis(panel, opts)
+	table.insert(hudChassisHandles, h)
+	if h.DiodeCore then
+		table.insert(hardwareLeds, h.DiodeCore)
+	end
+	return h
+end
+
+-- Apply machined anodized steel chassis, corner hex-rivets, recessed inner bevels & stencils
+registerHardwarePanel(baseHud, { Rivets = true, Diode = true, EtchLines = true, Stencil = "BASE-CMD // SEC-01", CornerRadius = 6 })
+registerHardwarePanel(survivorPanel, { Rivets = true, Diode = false, EtchLines = true, Stencil = "OP-TELEMETRY", CornerRadius = 6 })
+registerHardwarePanel(gunPanel, { Rivets = true, Diode = true, EtchLines = false, Stencil = "ORDNANCE // STAT", CornerRadius = 6 })
+registerHardwarePanel(compassFrame, { Rivets = true, Diode = false, EtchLines = false, CornerRadius = 5 })
+registerHardwarePanel(streakCard, { Rivets = false, Diode = false, EtchLines = false, CornerRadius = 6 })
+registerHardwarePanel(debriefCard, { Rivets = true, Diode = false, EtchLines = true, Stencil = "AAR // DEBRIEF", CornerRadius = 8 })
+registerHardwarePanel(bossBar, { Rivets = true, Diode = true, EtchLines = false, Stencil = "HVT // PRIORITY", CornerRadius = 6 })
+
+-- Recessed milled military gauges with etched 25% / 50% / 75% segment tick-marks
+TacticalUIKit.ApplyRecessedBar(baseBarBg, baseFill, 3)
+TacticalUIKit.ApplyRecessedBar(hpBg, hpFill, 3)
+TacticalUIKit.ApplyRecessedBar(armorBg, armorFill, 3)
+TacticalUIKit.ApplyRecessedBar(reloadBarBg, reloadBarFill, 0)
+TacticalUIKit.ApplyRecessedBar(bossBarBg, bossFill, 4)
+
+-- Physical machined push-buttons with top highlight rim & bottom bevel lip
+TacticalUIKit.ApplyTacticalButton(shopBtn)
+TacticalUIKit.ApplyTacticalButton(loadoutBtn)
+TacticalUIKit.ApplyTacticalButton(skipBtn)
+TacticalUIKit.ApplyTacticalButton(startEndlessBtn)
+
+-- Subtle brushed gunmetal finish on every backpack weapon slot
+for _, slot in pairs(backpackSlots) do
+	TacticalUIKit.ApplyBrushedMetal(slot.Button, 0.75)
+end
+TacticalUIKit.ApplyBrushedMetal(mythBtn, 0.75)
+mythStroke.Color = Color3.fromRGB(156, 126, 74)
+mythKeyLbl.TextColor3 = Color3.fromRGB(218, 188, 124)
+mythNameLbl.TextColor3 = Color3.fromRGB(218, 188, 124)
+mythSelBar.BackgroundColor3 = Color3.fromRGB(212, 178, 92)
+blackCoinsLabel.TextColor3 = Color3.fromRGB(196, 152, 212)
+
+-- Subtle 1.4s physical hardware diode pulse
 task.spawn(function()
 	local dim = false
 	while true do
-		task.wait(1.1)
+		task.wait(1.4)
 		dim = not dim
 		for _, led in ipairs(hardwareLeds) do
 			if led.Parent then
-				led.BackgroundTransparency = dim and 0.55 or 0.05
+				led.BackgroundTransparency = dim and 0.62 or 0.14
 			end
 		end
 	end
 end)
 
 local function applyUITheme(themeId: string)
-	local theme: any = nil
-	for _, t in ipairs(GameConfig.UIThemes or {}) do
-		if t.Id == themeId then theme = t break end
-	end
-	if not theme then return end
+	local theme = TacticalUIKit.GetTheme(themeId)
 	COLOR_SURFACE = theme.Surface
 	COLOR_SURFACE_DARK = theme.SurfaceDark
 	COLOR_BORDER = theme.Border
+	COLOR_BORDER_SELECTED = theme.Accent
 
-	baseHud.BackgroundColor3 = theme.Surface
-	baseStroke.Color = theme.Border
-	survivorPanel.BackgroundColor3 = theme.Surface
-	local survStroke = survivorPanel:FindFirstChildOfClass("UIStroke")
-	if survStroke then survStroke.Color = theme.Border end
-	gunPanel.BackgroundColor3 = theme.Surface
-	local gunStroke = gunPanel:FindFirstChildOfClass("UIStroke")
-	if gunStroke then gunStroke.Color = theme.Border end
+	for _, h in ipairs(hudChassisHandles) do
+		h:ApplyTheme(theme)
+	end
 	streakCard.BackgroundColor3 = theme.SurfaceDark
 	debriefCard.BackgroundColor3 = theme.SurfaceDark
 	gunNameLabel.TextColor3 = theme.TextPrimary
 	waveLabel.TextColor3 = theme.Accent
-
-	for _, bar in ipairs(hardwareAccentBars) do
-		if bar.Parent then bar.BackgroundColor3 = theme.Accent end
-	end
-	for _, br in ipairs(hardwareBrackets) do
-		if br.Parent then br.BackgroundColor3 = theme.Accent end
-	end
-	for _, led in ipairs(hardwareLeds) do
-		if led.Parent then led.BackgroundColor3 = theme.Accent end
-	end
 	skinTelemetryLabel.TextColor3 = theme.Accent
+	mythSelBar.BackgroundColor3 = theme.Accent
+	compassHdgBox.BackgroundColor3 = theme.SurfaceDark
+	compassHdgBox.TextColor3 = theme.Accent
+	compassNotch.BackgroundColor3 = theme.Accent
+	compassTapeLbl.TextColor3 = theme.TextPrimary
 end
 
 local currentHotbarSkinId = "Standard"
