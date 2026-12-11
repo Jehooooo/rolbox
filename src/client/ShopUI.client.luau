@@ -14,28 +14,29 @@ local playerGui = localPlayer:WaitForChild("PlayerGui")
 local sharedFolder = ReplicatedStorage:WaitForChild("Shared")
 local GameConfig = require(sharedFolder:WaitForChild("GameConfig"))
 local WeaponIconFactory = require(sharedFolder:WaitForChild("WeaponIconFactory"))
+local TacticalUIKit = require(sharedFolder:WaitForChild("TacticalUIKit"))
 
 local remotes = ReplicatedStorage:WaitForChild("Remotes")
 local buyItemRemote = remotes:WaitForChild("BuyItem") :: RemoteFunction
 local playerStateRemote = remotes:WaitForChild("PlayerStateUpdate") :: RemoteEvent
 
--- Cohesive Roblox-native palette matching HUDController
-local COLOR_BG = Color3.fromRGB(25, 27, 29)
-local COLOR_HEADER = Color3.fromRGB(31, 34, 38)
-local COLOR_CARD = Color3.fromRGB(35, 38, 42)
-local COLOR_ICON_BG = Color3.fromRGB(26, 28, 32)
-local COLOR_BORDER = Color3.fromRGB(64, 68, 74)
-local COLOR_BORDER_SUBTLE = Color3.fromRGB(54, 58, 64)
-local COLOR_TEXT_PRIMARY = Color3.fromRGB(242, 244, 247)
-local COLOR_TEXT_SECONDARY = Color3.fromRGB(168, 174, 182)
+-- Realistic Military Requisition Terminal Palette (matte gunmetal, anodized steel & OD green)
+local COLOR_BG = Color3.fromRGB(26, 29, 33)
+local COLOR_HEADER = Color3.fromRGB(18, 20, 23)
+local COLOR_CARD = Color3.fromRGB(32, 36, 41)
+local COLOR_ICON_BG = Color3.fromRGB(16, 18, 21)
+local COLOR_BORDER = Color3.fromRGB(84, 91, 100)
+local COLOR_BORDER_SUBTLE = Color3.fromRGB(58, 63, 70)
+local COLOR_TEXT_PRIMARY = Color3.fromRGB(232, 236, 240)
+local COLOR_TEXT_SECONDARY = Color3.fromRGB(164, 170, 178)
 local COLOR_TEXT_MUTED = Color3.fromRGB(116, 122, 130)
-local COLOR_BUY = Color3.fromRGB(0, 168, 98)
-local COLOR_EQUIP = Color3.fromRGB(0, 118, 224)
-local COLOR_EQUIPPED = Color3.fromRGB(54, 60, 68)
-local COLOR_DISABLED = Color3.fromRGB(48, 52, 58)
-local COLOR_GOLD = Color3.fromRGB(242, 201, 76)
-local COLOR_ERROR = Color3.fromRGB(224, 92, 92)
-local COLOR_OK = Color3.fromRGB(88, 212, 132)
+local COLOR_BUY = Color3.fromRGB(48, 122, 78)
+local COLOR_EQUIP = Color3.fromRGB(52, 98, 140)
+local COLOR_EQUIPPED = Color3.fromRGB(52, 57, 64)
+local COLOR_DISABLED = Color3.fromRGB(44, 48, 54)
+local COLOR_GOLD = Color3.fromRGB(212, 178, 92)
+local COLOR_ERROR = Color3.fromRGB(196, 82, 82)
+local COLOR_OK = Color3.fromRGB(92, 178, 118)
 
 -- Synced player state
 local coins = GameConfig.Match.StartingCoins
@@ -119,29 +120,19 @@ local modal = Instance.new("Frame")
 modal.Name = "ShopModal"
 modal.AnchorPoint = Vector2.new(0.5, 0.5)
 modal.Position = UDim2.fromScale(0.5, 0.5)
-modal.Size = UDim2.fromOffset(660, 464)
+modal.Size = UDim2.fromOffset(676, 496)
 modal.BackgroundColor3 = COLOR_BG
 modal.BackgroundTransparency = 0.03
 modal.BorderSizePixel = 0
 modal.ClipsDescendants = true
 modal.Parent = backdrop
-addCorner(modal, 8)
-local modalStroke = addStroke(modal, COLOR_BORDER, 1, 0.15)
-local modalGrad = Instance.new("UIGradient")
-modalGrad.Rotation = 90
-modalGrad.Color = ColorSequence.new({
-	ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 255, 255)),
-	ColorSequenceKeypoint.new(1, Color3.fromRGB(205, 212, 220)),
+addCorner(modal, 7)
+local shopChassis = TacticalUIKit.ApplyChassis(modal, {
+	Rivets = true, Diode = true, EtchLines = true, Stencil = "ARMORY // REQ-04", CornerRadius = 7,
 })
-modalGrad.Parent = modal
-local shopTopAccent = Instance.new("Frame")
+local modalStroke = shopChassis.Stroke or addStroke(modal, COLOR_BORDER, 1.2, 0.14)
+local shopTopAccent = shopChassis.TopAccent or Instance.new("Frame")
 shopTopAccent.Name = "ShopTopAccent"
-shopTopAccent.Position = UDim2.new(0, 12, 0, 0)
-shopTopAccent.Size = UDim2.new(1, -24, 0, 2)
-shopTopAccent.BackgroundColor3 = COLOR_GOLD
-shopTopAccent.BorderSizePixel = 0
-shopTopAccent.ZIndex = 6
-shopTopAccent.Parent = modal
 
 -- Top Header Bar
 local header = Instance.new("Frame")
@@ -195,7 +186,8 @@ closeBtn.TextColor3 = COLOR_TEXT_PRIMARY
 closeBtn.TextSize = 13
 closeBtn.AutoButtonColor = true
 closeBtn.Parent = header
-addCorner(closeBtn, 6)
+addCorner(closeBtn, 5)
+TacticalUIKit.ApplyTacticalButton(closeBtn)
 
 closeBtn.MouseButton1Click:Connect(function()
 	localPlayer:SetAttribute("ShopOpen", false)
@@ -214,7 +206,7 @@ gridScroll.AutomaticCanvasSize = Enum.AutomaticSize.Y
 gridScroll.Parent = modal
 
 local gridLayout = Instance.new("UIGridLayout")
-gridLayout.CellSize = UDim2.fromOffset(304, 86)
+gridLayout.CellSize = UDim2.fromOffset(312, 102)
 gridLayout.CellPadding = UDim2.fromOffset(10, 10)
 gridLayout.SortOrder = Enum.SortOrder.LayoutOrder
 gridLayout.FillDirectionMaxCells = 2
@@ -334,17 +326,18 @@ for order, item in ipairs(GameConfig.ShopItems) do
 	tile.BorderSizePixel = 0
 	tile.Parent = gridScroll
 	addCorner(tile, 6)
-	addStroke(tile, COLOR_BORDER_SUBTLE, 1, 0.25)
+	addStroke(tile, COLOR_BORDER_SUBTLE, 1, 0.22)
+	TacticalUIKit.ApplyCardPlate(tile)
 
-	-- Native 3D ViewportFrame preview box
+	-- Native 3D ViewportFrame preview box (recessed dark bay)
 	local iconBox = Instance.new("Frame")
-	iconBox.Position = UDim2.new(0, 10, 0.5, -31)
-	iconBox.Size = UDim2.fromOffset(62, 62)
+	iconBox.Position = UDim2.new(0, 10, 0.5, -34)
+	iconBox.Size = UDim2.fromOffset(66, 68)
 	iconBox.BackgroundColor3 = COLOR_ICON_BG
 	iconBox.BorderSizePixel = 0
 	iconBox.Parent = tile
 	addCorner(iconBox, 5)
-	addStroke(iconBox, COLOR_BORDER_SUBTLE, 1, 0.35)
+	addStroke(iconBox, Color3.fromRGB(14, 16, 19), 1.2, 0.2)
 
 	WeaponIconFactory.CreateIcon(
 		item.Id,
@@ -367,8 +360,8 @@ for order, item in ipairs(GameConfig.ShopItems) do
 	nameLbl.Parent = tile
 
 	local descLbl = Instance.new("TextLabel")
-	descLbl.Position = UDim2.new(0, 82, 0, 26)
-	descLbl.Size = UDim2.new(1, -92, 0, 24)
+	descLbl.Position = UDim2.new(0, 84, 0, 25)
+	descLbl.Size = UDim2.new(1, -94, 0, item.Category == "Weapon" and 16 or 34)
 	descLbl.BackgroundTransparency = 1
 	descLbl.Font = Enum.Font.SourceSans
 	descLbl.Text = item.Description
@@ -380,19 +373,75 @@ for order, item in ipairs(GameConfig.ShopItems) do
 	descLbl.TextTruncate = Enum.TextTruncate.AtEnd
 	descLbl.Parent = tile
 
+	-- Real military ballistic spec bars (DMG / RPM / MAG) on every Weapon card!
+	if item.Category == "Weapon" then
+		local wCfg = GameConfig.Weapons[item.Id]
+		if wCfg then
+			local statsRow = Instance.new("Frame")
+			statsRow.Name = "BallisticSpecBars"
+			statsRow.Position = UDim2.new(0, 84, 0, 44)
+			statsRow.Size = UDim2.new(1, -94, 0, 20)
+			statsRow.BackgroundTransparency = 1
+			statsRow.Parent = tile
+
+			local dmgTotal = (wCfg.Damage or 20) * (wCfg.Pellets or 1)
+			local rpm = math.floor(60 / math.max(0.05, wCfg.FireRate or 0.2))
+			local specs = {
+				{ Tag = "DMG", Frac = math.clamp(dmgTotal / 140, 0.12, 1), Col = Color3.fromRGB(198, 126, 78) },
+				{ Tag = "RPM", Frac = math.clamp(rpm / 900, 0.12, 1), Col = Color3.fromRGB(132, 174, 204) },
+				{ Tag = "MAG", Frac = math.clamp((wCfg.MagSize or 12) / 95, 0.10, 1), Col = Color3.fromRGB(118, 178, 128) },
+			}
+			for sIdx, sp in ipairs(specs) do
+				local xFrac = (sIdx - 1) / 3
+				local holder = Instance.new("Frame")
+				holder.Position = UDim2.fromScale(xFrac, 0)
+				holder.Size = UDim2.new(1 / 3, -4, 1, 0)
+				holder.BackgroundTransparency = 1
+				holder.Parent = statsRow
+
+				local sl = Instance.new("TextLabel")
+				sl.Size = UDim2.new(1, 0, 0, 10)
+				sl.BackgroundTransparency = 1
+				sl.Font = Enum.Font.Code
+				sl.Text = sp.Tag
+				sl.TextColor3 = COLOR_TEXT_MUTED
+				sl.TextSize = 9
+				sl.TextXAlignment = Enum.TextXAlignment.Left
+				sl.Parent = holder
+
+				local barBg = Instance.new("Frame")
+				barBg.Position = UDim2.new(0, 0, 0, 12)
+				barBg.Size = UDim2.new(1, 0, 0, 5)
+				barBg.BackgroundColor3 = Color3.fromRGB(16, 18, 21)
+				barBg.BorderSizePixel = 0
+				barBg.Parent = holder
+				addCorner(barBg, 2)
+
+				local barF = Instance.new("Frame")
+				barF.Size = UDim2.fromScale(sp.Frac, 1)
+				barF.BackgroundColor3 = sp.Col
+				barF.BorderSizePixel = 0
+				barF.Parent = barBg
+				addCorner(barF, 2)
+				TacticalUIKit.ApplyRecessedBar(barBg, barF, 0)
+			end
+		end
+	end
+
 	local buyBtn = Instance.new("TextButton")
 	buyBtn.AnchorPoint = Vector2.new(0, 1)
-	buyBtn.Position = UDim2.new(0, 82, 1, -8)
-	buyBtn.Size = UDim2.new(1, -92, 0, 24)
+	buyBtn.Position = UDim2.new(0, 84, 1, -8)
+	buyBtn.Size = UDim2.new(1, -94, 0, 24)
 	buyBtn.BackgroundColor3 = COLOR_BUY
 	buyBtn.BorderSizePixel = 0
 	buyBtn.Font = Enum.Font.GothamBold
 	buyBtn.Text = "Buy"
-	buyBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+	buyBtn.TextColor3 = Color3.fromRGB(240, 244, 248)
 	buyBtn.TextSize = 12
 	buyBtn.AutoButtonColor = true
 	buyBtn.Parent = tile
 	addCorner(buyBtn, 5)
+	TacticalUIKit.ApplyTacticalButton(buyBtn)
 
 	buyBtn.MouseButton1Click:Connect(function()
 		if isPurchasing then
@@ -469,19 +518,13 @@ end)
 
 -- Realistic Military UI Theme & 3D Weapon Skin live sync
 local function applyShopTheme(themeId: string)
-	for _, t in ipairs(GameConfig.UIThemes or {}) do
-		if t.Id == themeId then
-			modal.BackgroundColor3 = t.Surface
-			header.BackgroundColor3 = t.SurfaceDark
-			footer.BackgroundColor3 = t.SurfaceDark
-			modalStroke.Color = t.Border
-			titleLabel.TextColor3 = t.Accent
-			shopTopAccent.BackgroundColor3 = t.Accent
-			headerDivider.BackgroundColor3 = t.Border
-			footerDivider.BackgroundColor3 = t.Border
-			return
-		end
-	end
+	local t = TacticalUIKit.GetTheme(themeId)
+	shopChassis:ApplyTheme(t)
+	header.BackgroundColor3 = t.SurfaceDark
+	footer.BackgroundColor3 = t.SurfaceDark
+	titleLabel.TextColor3 = t.Accent
+	headerDivider.BackgroundColor3 = t.Border
+	footerDivider.BackgroundColor3 = t.Border
 end
 
 local function refreshShopWeaponIcons(skinId: string)
