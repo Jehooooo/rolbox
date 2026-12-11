@@ -73,13 +73,15 @@ end
 
 local function getEffectiveMagSize(player: Player, cfg: any): number
 	local mods = getPlayerMods(player)
-	local mult = (mods and mods.MagMult) or 1.0
+	local perks = getPerkBonuses(player)
+	local mult = ((mods and mods.MagMult) or 1.0) * ((perks and perks.MagMult) or 1.0)
 	return math.max(1, math.floor(cfg.MagSize * mult + 0.5))
 end
 
 local function getEffectiveMaxReserve(player: Player, cfg: any): number
 	local mods = getPlayerMods(player)
-	local mult = (mods and mods.AmmoCapMult) or 1.0
+	local perks = getPerkBonuses(player)
+	local mult = ((mods and mods.AmmoCapMult) or 1.0) * ((perks and perks.AmmoCapMult) or 1.0)
 	local baseRes = cfg.MaxReserve or (cfg.MagSize * 6)
 	return math.max(cfg.MagSize, math.floor(baseRes * mult + 0.5))
 end
@@ -535,6 +537,30 @@ function WeaponService.AttachWeaponModel(player: Player)
 		barrelSize = Vector3.new(0.18, 0.18, 2.15)
 		barrelOffset = CFrame.new(0, 0.06, -1.92)
 		accentSize = Vector3.new(0.38, 0.12, 1.72)
+	elseif weaponId == "ScarHeavy" then
+		bodySize = Vector3.new(0.32, 0.42, 2.04)
+		bodyOffset = CFrame.new(0, 0.36, -0.46)
+		barrelSize = Vector3.new(0.18, 0.18, 1.30)
+		barrelOffset = CFrame.new(0, 0.05, -1.60)
+		accentSize = Vector3.new(0.34, 0.09, 1.42)
+	elseif weaponId == "NemesisGauss" then
+		bodySize = Vector3.new(0.40, 0.46, 1.88)
+		bodyOffset = CFrame.new(0, 0.38, -0.44)
+		barrelSize = Vector3.new(0.20, 0.24, 2.35)
+		barrelOffset = CFrame.new(0, 0.06, -1.98)
+		accentSize = Vector3.new(0.42, 0.10, 1.72)
+	elseif weaponId == "BarrettM82" then
+		bodySize = Vector3.new(0.32, 0.44, 2.36)
+		bodyOffset = CFrame.new(0, 0.36, -0.52)
+		barrelSize = Vector3.new(0.18, 0.18, 1.92)
+		barrelOffset = CFrame.new(0, 0.06, -2.08)
+		accentSize = Vector3.new(0.34, 0.08, 1.65)
+	elseif weaponId == "AegisValkyrie" then
+		bodySize = Vector3.new(0.56, 0.54, 1.60)
+		bodyOffset = CFrame.new(0, 0.32, -0.36)
+		barrelSize = Vector3.new(0.40, 0.40, 2.02)
+		barrelOffset = CFrame.new(0, 0.02, -1.68)
+		accentSize = Vector3.new(0.58, 0.10, 1.35)
 	end
 
 	-- Apply player's equipped 3D Weapon Skin finish cleanly to Body, Accent & Sight!
@@ -732,6 +758,61 @@ function WeaponService.AttachWeaponModel(player: Player)
 		weldParts(body, tip, CFrame.new(0, 0.06, -2.68))
 		local stock = makeGunPart("SolarStock", Vector3.new(0.28, 0.44, 0.96), effBodyCol, Enum.Material.DiamondPlate, gunModel)
 		weldParts(body, stock, CFrame.new(0, -0.05, bodySize.Z * 0.5 + 0.44))
+	elseif weaponId == "ScarHeavy" then
+		local mag = makeGunPart("ScarMag", Vector3.new(0.22, 0.72, 0.36), Color3.fromRGB(118, 102, 76), Enum.Material.Metal, gunModel)
+		weldParts(body, mag, CFrame.new(0, -0.46, -0.26))
+		local suppressor = makeGunPart("ScarSuppressor", Vector3.new(0.22, 0.22, 0.85), Color3.fromRGB(32, 34, 38), Enum.Material.Metal, gunModel)
+		weldParts(barrel, suppressor, CFrame.new(0, 0, -0.82))
+		local acog = makeGunPart("ACOGOptic", Vector3.new(0.22, 0.22, 0.74), Color3.fromRGB(34, 36, 40), Enum.Material.Metal, gunModel)
+		weldParts(body, acog, CFrame.new(0, 0.34, -0.10))
+		local acogLens = makeGunPart("ACOGLens", Vector3.new(0.18, 0.18, 0.06), effAccentCol, Enum.Material.Neon, gunModel)
+		weldParts(body, acogLens, CFrame.new(0, 0.34, -0.48))
+		local foregrip = makeGunPart("AngledForegrip", Vector3.new(0.18, 0.36, 0.22), Color3.fromRGB(38, 40, 44), Enum.Material.SmoothPlastic, gunModel)
+		weldParts(body, foregrip, CFrame.new(0, -0.28, -0.82) * CFrame.Angles(math.rad(-22), 0, 0))
+		local stock = makeGunPart("ScarBootStock", Vector3.new(0.26, 0.44, 0.96), effBodyCol, effBodyMat, gunModel)
+		weldParts(body, stock, CFrame.new(0, -0.05, bodySize.Z * 0.5 + 0.44))
+	elseif weaponId == "NemesisGauss" then
+		local topRail = makeGunPart("GaussTopRail", Vector3.new(0.16, 0.16, 2.38), Color3.fromRGB(34, 36, 40), Enum.Material.DiamondPlate, gunModel)
+		weldParts(body, topRail, CFrame.new(0, 0.24, -1.36))
+		local botRail = makeGunPart("GaussBotRail", Vector3.new(0.16, 0.16, 2.38), Color3.fromRGB(34, 36, 40), Enum.Material.DiamondPlate, gunModel)
+		weldParts(body, botRail, CFrame.new(0, -0.08, -1.36))
+		for idx, zOff in ipairs({ -0.82, -1.44, -2.06 }) do
+			local coil = makeGunPart("GaussCoil_" .. tostring(idx), Vector3.new(0.40, 0.40, 0.16), effAccentCol, Enum.Material.Metal, gunModel)
+			weldParts(body, coil, CFrame.new(0, 0.08, zOff))
+		end
+		local coreChannel = makeGunPart("GaussChannel", Vector3.new(0.10, 0.10, 2.28), effAccentCol, Enum.Material.Neon, gunModel)
+		weldParts(body, coreChannel, CFrame.new(0, 0.08, -1.32))
+		local drum = makeGunPart("GaussCapacitor", Vector3.new(0.46, 0.42, 0.64), Color3.fromRGB(48, 44, 38), Enum.Material.Metal, gunModel)
+		weldParts(body, drum, CFrame.new(0, -0.36, -0.14))
+		local stock = makeGunPart("GaussStock", Vector3.new(0.28, 0.46, 1.02), effBodyCol, Enum.Material.DiamondPlate, gunModel)
+		weldParts(body, stock, CFrame.new(0, -0.05, bodySize.Z * 0.5 + 0.46))
+	elseif weaponId == "BarrettM82" then
+		local mag = makeGunPart("BarrettMag50", Vector3.new(0.24, 0.62, 0.56), Color3.fromRGB(34, 36, 40), Enum.Material.Metal, gunModel)
+		weldParts(body, mag, CFrame.new(0, -0.44, -0.34))
+		local brake = makeGunPart("ArrowheadBrake", Vector3.new(0.46, 0.26, 0.44), effAccentCol, Enum.Material.Metal, gunModel)
+		weldParts(barrel, brake, CFrame.new(0, 0, -1.04))
+		local scope = makeGunPart("BarrettOptic", Vector3.new(0.24, 0.24, 1.22), Color3.fromRGB(28, 30, 34), Enum.Material.Metal, gunModel)
+		weldParts(body, scope, CFrame.new(0, 0.38, -0.22))
+		local bipod = makeGunPart("BarrettBipod", Vector3.new(0.44, 0.16, 0.22), Color3.fromRGB(32, 34, 38), Enum.Material.Metal, gunModel)
+		weldParts(body, bipod, CFrame.new(0, -0.24, -1.06))
+		local stock = makeGunPart("BarrettStock", Vector3.new(0.28, 0.48, 1.08), effBodyCol, effBodyMat, gunModel)
+		weldParts(body, stock, CFrame.new(0, -0.04, bodySize.Z * 0.5 + 0.50))
+	elseif weaponId == "AegisValkyrie" then
+		local drum = makeGunPart("VulcanDrum", Vector3.new(0.74, 0.72, 0.92), Color3.fromRGB(48, 52, 46), Enum.Material.DiamondPlate, gunModel)
+		weldParts(body, drum, CFrame.new(0, -0.48, -0.10))
+		for i = 0, 5 do
+			local ang = math.rad(i * 60)
+			local bx = math.cos(ang) * 0.16
+			local by = math.sin(ang) * 0.16
+			local b = makeGunPart("VulcanBarrel_" .. tostring(i + 1), Vector3.new(0.09, 0.09, 2.08), Color3.fromRGB(34, 38, 42), Enum.Material.Metal, gunModel)
+			weldParts(body, b, CFrame.new(bx, by, -1.52))
+		end
+		for idx, zOff in ipairs({ -1.08, -2.14 }) do
+			local clamp = makeGunPart("VulcanClamp_" .. tostring(idx), Vector3.new(0.52, 0.52, 0.18), effAccentCol, Enum.Material.Metal, gunModel)
+			weldParts(body, clamp, CFrame.new(0, 0, zOff))
+		end
+		local topBar = makeGunPart("VulcanCarryBar", Vector3.new(0.46, 0.16, 0.92), Color3.fromRGB(30, 32, 36), Enum.Material.Metal, gunModel)
+		weldParts(body, topBar, CFrame.new(0, 0.42, -0.18))
 	end
 
 	-- Support-hand grip point (gun-local, relative to the Grip part) so the client can pose the
@@ -745,6 +826,8 @@ function WeaponService.AttachWeaponModel(player: Player)
 		KrissVector = Vector3.new(-0.04, 0.02, -0.86),
 		AutoShotgun = Vector3.new(-0.04, 0.16, -1.12),
 		HeavyLMG = Vector3.new(-0.08, 0.04, -1.16),
+		ScarHeavy = Vector3.new(-0.04, 0.20, -1.06),
+		BarrettM82 = Vector3.new(-0.04, 0.24, -1.26),
 		VoidReaper = Vector3.new(-0.04, 0.22, -1.08),
 		HellfireMinigun = Vector3.new(-0.08, -0.04, -1.12),
 		Thunderstrike = Vector3.new(-0.04, 0.20, -1.08),
@@ -753,6 +836,8 @@ function WeaponService.AttachWeaponModel(player: Player)
 		HyperionRailgun = Vector3.new(-0.04, 0.22, -1.18),
 		CryoCannon = Vector3.new(-0.04, 0.16, -1.08),
 		SolarisLance = Vector3.new(-0.04, 0.22, -1.20),
+		NemesisGauss = Vector3.new(-0.04, 0.22, -1.24),
+		AegisValkyrie = Vector3.new(-0.08, -0.02, -1.14),
 	}
 	gunModel:SetAttribute("SupportGripOffset", supportOffsets[weaponId] or Vector3.new(0, 0.05, -0.45))
 
@@ -1253,6 +1338,12 @@ local function handleFireWeapon(player: Player, shotData: any)
 					totalPen = math.min(0.95, totalPen + 0.60)
 				elseif cfg.SpecialEffect == "SolarMelt" then
 					totalPen = math.min(0.95, totalPen + 0.75)
+				elseif cfg.SpecialEffect == "GaussPenetrator" then
+					totalPen = math.min(0.95, totalPen + 0.85)
+				elseif cfg.SpecialEffect == "HeavyCaliber50" then
+					totalPen = math.min(0.95, totalPen + 0.65)
+				elseif cfg.SpecialEffect == "VulcanShredder" then
+					totalPen = math.min(0.95, totalPen + 0.55)
 				end
 				if totalPen > 0 and zRes > 0 then
 					local pierced = zRes * totalPen
@@ -1315,17 +1406,23 @@ local function handleFireWeapon(player: Player, shotData: any)
 						ChainThermal = 0, FrostShatter = 0,
 					}
 					local combined = {
-						FireRounds = (effMods.FireRounds or 0) + ((cfg.SpecialEffect == "Incendiary" or cfg.SpecialEffect == "SolarMelt") and 2 or 0),
+						FireRounds = (effMods.FireRounds or 0) + ((cfg.SpecialEffect == "Incendiary" or cfg.SpecialEffect == "SolarMelt") and 2 or ((cfg.SpecialEffect == "VulcanShredder") and 1 or 0)),
 						ElectricRounds = (effMods.ElectricRounds or 0) + ((cfg.SpecialEffect == "ChainLightning") and 3 or 0),
 						ExplosiveRounds = (effMods.ExplosiveRounds or 0) + ((cfg.SpecialEffect == "RocketHE") and 3 or ((cfg.SpecialEffect == "SolarMelt") and 1 or 0)),
-						ExplosiveDeath = (effMods.ExplosiveDeath or 0) + ((cfg.SpecialEffect == "VoidPierce") and 1 or 0),
+						ExplosiveDeath = (effMods.ExplosiveDeath or 0) + ((cfg.SpecialEffect == "VoidPierce" or cfg.SpecialEffect == "GaussPenetrator") and 1 or 0),
 						AmmoScavenger = effMods.AmmoScavenger or 0,
 						CryoRounds = (effMods.CryoRounds or 0) + ((cfg.SpecialEffect == "Frostbeam") and 2 or 0),
-						RicochetRounds = effMods.RicochetRounds or 0,
+						RicochetRounds = (effMods.RicochetRounds or 0) + ((cfg.SpecialEffect == "VulcanShredder") and 1 or 0),
 						ChainThermal = (effMods.ChainThermal or 0) + ((cfg.SpecialEffect == "SolarMelt") and 1 or 0),
 						FrostShatter = (effMods.FrostShatter or 0) + ((cfg.SpecialEffect == "Frostbeam") and 1 or 0),
 					}
-					if cfg.SpecialEffect == "RailPierce" then
+					if cfg.SpecialEffect == "GaussPenetrator" then
+						elemTag = "GAUSS"
+					elseif cfg.SpecialEffect == "HeavyCaliber50" then
+						elemTag = "50BMG"
+					elseif cfg.SpecialEffect == "VulcanShredder" then
+						elemTag = "VULCAN"
+					elseif cfg.SpecialEffect == "RailPierce" then
 						elemTag = "RAIL"
 					elseif cfg.SpecialEffect == "SolarMelt" then
 						elemTag = "SOLAR"
@@ -1372,11 +1469,15 @@ local function handleFireWeapon(player: Player, shotData: any)
 						end
 					end
 
-					-- Hyperion X-9 Railcannon: hypersonic beam pierces up to 3 additional zombies behind target!
-					if cfg.SpecialEffect == "RailPierce" then
+					-- Hyperion X-9 Railcannon (3 extra), Nemesis M99 Gauss (4 extra = 5 total), & M82A1 .50 BMG (1 extra = 2-target collateral pierce)!
+					if cfg.SpecialEffect == "RailPierce" or cfg.SpecialEffect == "GaussPenetrator" or cfg.SpecialEffect == "HeavyCaliber50" then
+						local isGauss = (cfg.SpecialEffect == "GaussPenetrator")
+						local is50 = (cfg.SpecialEffect == "HeavyCaliber50")
+						local maxExtraPierce = isGauss and 4 or (is50 and 1 or 3)
+						local pierceRatio = isGauss and 0.90 or (is50 and 0.78 or 0.85)
 						local piercedSet: { [Model]: boolean } = { [zombieModel] = true }
 						local piercedCount = 0
-						local beamDmg = math.floor(dealtDamage * 0.85)
+						local beamDmg = math.floor(dealtDamage * pierceRatio)
 						for _, zm in ipairs(zombieServiceRef.GetActiveModels()) do
 							if not piercedSet[zm] and zm.Parent then
 								local zr = zm.PrimaryPart or zm:FindFirstChild("HumanoidRootPart")
@@ -1385,15 +1486,32 @@ local function handleFireWeapon(player: Player, shotData: any)
 									local proj = toZ:Dot(pelletDir)
 									if proj > 2 and proj <= maxRange then
 										local perp = (toZ - pelletDir * proj).Magnitude
-										if perp <= 3.4 then
+										if perp <= (isGauss and 3.8 or 3.4) then
 											piercedSet[zm] = true
 											piercedCount += 1
 											zombieServiceRef.DamageZombie(zm, beamDmg, player, false)
-											if piercedCount >= 3 then break end
+											if piercedCount >= maxExtraPierce then break end
 										end
 									end
 								end
 							end
+						end
+						if isGauss then
+							local ring = Instance.new("Part")
+							ring.Name = "GaussShockwave"
+							ring.Shape = Enum.PartType.Cylinder
+							ring.Anchored = true; ring.CanCollide = false; ring.CanQuery = false
+							ring.Material = Enum.Material.Neon
+							ring.Color = Color3.fromRGB(224, 186, 104)
+							ring.Transparency = 0.25
+							ring.Size = Vector3.new(0.24, 2.5, 2.5)
+							ring.CFrame = CFrame.new(endPos) * CFrame.Angles(0, 0, math.rad(90))
+							ring.Parent = getVfxParent()
+							game:GetService("TweenService"):Create(ring, TweenInfo.new(0.28, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+								Size = Vector3.new(0.10, 14, 14),
+								Transparency = 1,
+							}):Play()
+							task.delay(0.32, function() if ring.Parent then ring:Destroy() end end)
 						end
 					end
 				end
