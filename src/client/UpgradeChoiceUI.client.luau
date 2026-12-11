@@ -17,6 +17,7 @@ local Workspace = game:GetService("Workspace")
 local localPlayer = Players.LocalPlayer
 local playerGui = localPlayer:WaitForChild("PlayerGui")
 local GameConfig = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("GameConfig"))
+local TacticalUIKit = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("TacticalUIKit"))
 local remotes = ReplicatedStorage:WaitForChild("Remotes")
 local choiceOpenRemote = remotes:WaitForChild("UpgradeChoiceOpen") :: RemoteEvent
 local pickUpgradeRemote = remotes:WaitForChild("PickUpgradeChoice") :: RemoteFunction
@@ -177,27 +178,18 @@ local container = Instance.new("Frame")
 container.Name = "DraftContainer"
 container.AnchorPoint = Vector2.new(0.5, 0.5)
 container.Position = UDim2.new(0.5, 0, 0.5, 0)
-container.Size = UDim2.fromOffset(820, 448)
-container.BackgroundColor3 = Color3.fromRGB(18, 20, 25)
-container.BackgroundTransparency = 0.06
+container.Size = UDim2.fromOffset(824, 452)
+container.BackgroundColor3 = Color3.fromRGB(26, 29, 33)
+container.BackgroundTransparency = 0.04
 container.BorderSizePixel = 0
 container.Parent = backdrop
-addCorner(container, 12)
-local containerStroke = addStroke(container, Color3.fromRGB(242, 186, 62), 2, 0.18)
-local containerGrad = Instance.new("UIGradient")
-containerGrad.Rotation = 90
-containerGrad.Color = ColorSequence.new({
-	ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 255, 255)),
-	ColorSequenceKeypoint.new(1, Color3.fromRGB(198, 206, 218)),
+addCorner(container, 8)
+local draftChassis = TacticalUIKit.ApplyChassis(container, {
+	Rivets = true, Diode = true, EtchLines = true, Stencil = "TAC-OPS // EVOLUTION", CornerRadius = 8,
 })
-containerGrad.Parent = container
-local draftTopAccent = Instance.new("Frame")
+local containerStroke = draftChassis.Stroke or addStroke(container, Color3.fromRGB(148, 124, 78), 1.4, 0.14)
+local draftTopAccent = draftChassis.TopAccent or Instance.new("Frame")
 draftTopAccent.Name = "DraftTopAccent"
-draftTopAccent.Position = UDim2.new(0, 16, 0, 0)
-draftTopAccent.Size = UDim2.new(1, -32, 0, 3)
-draftTopAccent.BackgroundColor3 = Color3.fromRGB(242, 186, 62)
-draftTopAccent.BorderSizePixel = 0
-draftTopAccent.Parent = container
 
 local containerScale = Instance.new("UIScale")
 containerScale.Scale = 1
@@ -245,10 +237,11 @@ addCorner(timerBarBg, 3)
 
 local timerBarFill = Instance.new("Frame")
 timerBarFill.Size = UDim2.fromScale(1, 1)
-timerBarFill.BackgroundColor3 = Color3.fromRGB(242, 188, 62)
+timerBarFill.BackgroundColor3 = Color3.fromRGB(204, 168, 92)
 timerBarFill.BorderSizePixel = 0
 timerBarFill.Parent = timerBarBg
 addCorner(timerBarFill, 3)
+TacticalUIKit.ApplyRecessedBar(timerBarBg, timerBarFill, 4)
 
 local cardsRow = Instance.new("Frame")
 cardsRow.Name = "CardsRow"
@@ -342,13 +335,15 @@ local function openDraft(payload: any)
 		btn.Name = "UpgradeCard_" .. tostring(idx) .. "_" .. tostring(card.Id)
 		btn.LayoutOrder = idx
 		btn.Size = UDim2.fromOffset(244, 316)
-		btn.BackgroundColor3 = Color3.fromRGB(24, 27, 34)
+		btn.BackgroundColor3 = Color3.fromRGB(29, 32, 38)
 		btn.BorderSizePixel = 0
 		btn.Text = ""
 		btn.AutoButtonColor = false
 		btn.Parent = cardsRow
-		addCorner(btn, 10)
-		local cardStroke = addStroke(btn, accent, 2, 0.16)
+		addCorner(btn, 7)
+		local mutedCardCol = accent:Lerp(Color3.fromRGB(140, 146, 154), 0.28)
+		local cardStroke = addStroke(btn, mutedCardCol, 1.4, 0.22)
+		TacticalUIKit.ApplyCardPlate(btn, mutedCardCol)
 
 		-- Top Rarity Banner
 		local topBar = Instance.new("TextLabel")
@@ -526,19 +521,14 @@ choiceOpenRemote.OnClientEvent:Connect(function(payload)
 	end
 end)
 
--- Round 5: Live Military UI Theme integration for Roguelike Draft window!
+-- Round 5/6: Live Military Hardware UI Theme integration for Roguelike Draft window!
 local function applyDraftUITheme(themeId: string)
-	local theme: any = nil
-	for _, t in ipairs(GameConfig.UIThemes or {}) do
-		if t.Id == themeId then theme = t break end
-	end
-	if not theme then return end
-	container.BackgroundColor3 = theme.Surface
-	containerStroke.Color = theme.Border
-	draftTopAccent.BackgroundColor3 = theme.Accent
+	local theme = TacticalUIKit.GetTheme(themeId)
+	draftChassis:ApplyTheme(theme)
 	headerTag.TextColor3 = theme.Accent
 	headerTitle.TextColor3 = theme.TextPrimary
 	timerBarFill.BackgroundColor3 = theme.Accent
+	timerBarBg.BackgroundColor3 = theme.SurfaceDark
 end
 
 localPlayer:GetAttributeChangedSignal("EquippedUITheme"):Connect(function()
