@@ -224,7 +224,7 @@ local function rebuildTurretVisuals(turret: ActiveTurret, animate: boolean)
 		turret.HeadModel.PrimaryPart = headCore
 		turret.MuzzleOffset = CFrame.new(0, 0, -3.9)
 
-	else
+	elseif level == 5 then
 		-- LV.5: Crimson-Gold Hyper-Laser Citadel Turret (QUAD plasma cannons + obsidian-gold armor + crimson reactor fins + crown!)
 		makeAnchoredPart("BasePlinthL5", Vector3.new(3.55, 0.95, 3.55), tier.BodyColor, Enum.Material.DiamondPlate, CFrame.new(baseTop + Vector3.new(0, 0.475, 0)), turret.BaseModel)
 		makeAnchoredPart("BaseGoldTrimL5", Vector3.new(3.65, 0.28, 3.65), tier.AccentColor, Enum.Material.Metal, CFrame.new(baseTop + Vector3.new(0, 0.96, 0)), turret.BaseModel)
@@ -261,6 +261,43 @@ local function rebuildTurretVisuals(turret: ActiveTurret, animate: boolean)
 		light.Parent = sensor
 		turret.HeadModel.PrimaryPart = headCore
 		turret.MuzzleOffset = CFrame.new(0, 0, -4.25)
+
+	else
+		-- LV.6: Aegis Phalanx CIWS Autocannon (authentic naval haze-grey armored steel + brushed titanium radome + 6-barrel Vulcan cluster!)
+		makeAnchoredPart("PhalanxPlinthL6", Vector3.new(3.75, 1.05, 3.75), Color3.fromRGB(54, 60, 68), Enum.Material.DiamondPlate, CFrame.new(baseTop + Vector3.new(0, 0.525, 0)), turret.BaseModel)
+		makeAnchoredPart("PhalanxBrassRingL6", Vector3.new(3.82, 0.26, 3.82), tier.AccentColor, Enum.Material.Metal, CFrame.new(baseTop + Vector3.new(0, 1.06, 0)), turret.BaseModel)
+		makeAnchoredPart("PhalanxCollarL6", Vector3.new(2.35, 0.86, 2.35), tier.BodyColor, Enum.Material.Metal, CFrame.new(baseTop + Vector3.new(0, 2.82, 0)), turret.BaseModel)
+
+		local headCore = makeAnchoredPart("HeadCore", Vector3.new(2.60, 1.72, 3.05), tier.BodyColor, Enum.Material.DiamondPlate, originCF, turret.HeadModel)
+		-- Iconic Phalanx cylindrical tracking radome dome on top
+		local radomeBase = makeAnchoredPart("PhalanxRadomeBase", Vector3.new(1.68, 1.42, 1.68), Color3.fromRGB(168, 174, 180), Enum.Material.SmoothPlastic, originCF * CFrame.new(0, 1.52, 0.25), turret.HeadModel)
+		local radomeCap = makeAnchoredPart("PhalanxRadomeCap", Vector3.new(1.68, 1.24, 1.68), Color3.fromRGB(178, 184, 190), Enum.Material.SmoothPlastic, originCF * CFrame.new(0, 2.24, 0.25), turret.HeadModel)
+		radomeCap.Shape = Enum.PartType.Ball
+		makeAnchoredPart("RadomeBand", Vector3.new(1.76, 0.22, 1.76), tier.AccentColor, Enum.Material.Metal, originCF * CFrame.new(0, 1.12, 0.25), turret.HeadModel)
+		-- Dual armored ammo feed boxes on flanks
+		for _, sx in ipairs({ -1.64, 1.64 }) do
+			makeAnchoredPart("CIWSFeedBox_" .. tostring(sx), Vector3.new(0.68, 1.38, 2.20), Color3.fromRGB(52, 58, 66), Enum.Material.DiamondPlate, originCF * CFrame.new(sx, -0.05, 0.15), turret.HeadModel)
+			makeAnchoredPart("CIWSBrassTrim_" .. tostring(sx), Vector3.new(0.74, 0.22, 2.05), tier.AccentColor, Enum.Material.Metal, originCF * CFrame.new(sx, 0.42, 0.15), turret.HeadModel)
+		end
+		-- 6-barrel circular M61 Vulcan rotary cluster + twin brushed brass clamps
+		for i = 0, 5 do
+			local ang = math.rad(i * 60)
+			local bx = math.cos(ang) * 0.42
+			local by = math.sin(ang) * 0.42
+			makeAnchoredPart("CIWSBarrel_" .. tostring(i + 1), Vector3.new(0.24, 0.24, 3.85), Color3.fromRGB(32, 36, 40), Enum.Material.Metal, originCF * CFrame.new(bx, by, -2.85), turret.HeadModel)
+		end
+		for idx, zOff in ipairs({ -2.25, -4.15 }) do
+			makeAnchoredPart("CIWSClamp_" .. tostring(idx), Vector3.new(1.18, 1.18, 0.28), tier.AccentColor, Enum.Material.Metal, originCF * CFrame.new(0, 0, zOff), turret.HeadModel)
+		end
+		local sensor = makeAnchoredPart("Sensor", Vector3.new(1.42, 0.34, 0.26), tier.VisorColor, Enum.Material.Neon, originCF * CFrame.new(0, 0.64, -1.58), turret.HeadModel)
+		local light = Instance.new("PointLight")
+		light.Color = tier.VisorColor
+		light.Brightness = 1.9
+		light.Range = 24
+		light.Parent = sensor
+		turret.HeadModel.PrimaryPart = headCore
+		turret.MuzzleOffset = CFrame.new(0, 0, -4.85)
+		local _ = radomeBase
 	end
 
 	turret.Model.PrimaryPart = turret.HeadModel.PrimaryPart
