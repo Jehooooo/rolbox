@@ -22,7 +22,7 @@ local TacticalUIKit = require(shared:WaitForChild("TacticalUIKit"))
 local remotes = ReplicatedStorage:WaitForChild("Remotes")
 local scannerPulseRemote = remotes:WaitForChild("TacticalScannerPulse") :: RemoteEvent
 
-local MODAL_ATTRIBUTES = { "ShopOpen", "DefenseUIOpen", "BlackMarketOpen", "UpgradeDraftOpen", "LoadoutOpen", "NoteOpen" }
+local MODAL_ATTRIBUTES = { "ShopOpen", "DefenseUIOpen", "BlackMarketOpen", "UpgradeDraftOpen", "LoadoutOpen", "NoteOpen", "ZombieCodexOpen", "RewardsHubOpen" }
 local function isAnyModalOpen(): boolean
 	for _, attr in ipairs(MODAL_ATTRIBUTES) do
 		if localPlayer:GetAttribute(attr) == true then
@@ -329,7 +329,11 @@ localPlayer:GetAttributeChangedSignal("EquippedUITheme"):Connect(function()
 	if typeof(tid) == "string" and tid ~= "" then applyRadarTheme(tid) end
 end)
 local initRadarTheme = localPlayer:GetAttribute("EquippedUITheme")
-if typeof(initRadarTheme) == "string" and initRadarTheme ~= "" then applyRadarTheme(initRadarTheme) end
+if typeof(initRadarTheme) == "string" and initRadarTheme ~= "" then
+	applyRadarTheme(initRadarTheme)
+else
+	applyRadarTheme("EmeraldArcade")
+end
 
 local function setRadarVisible(vis: boolean)
 	radarVisible = vis
