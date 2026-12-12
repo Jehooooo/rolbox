@@ -684,6 +684,18 @@ def verify_all(check_rbxlx: bool = True) -> int:
     malformed_fn = [rel for rel, src in sources.items() if re.search(r"\blocal\s+function\s*(?:--|\r?\n|\blocal\b)", src)]
     t.check(len(malformed_fn) == 0, f"Zero malformed 'local function' declarations across all {len(sources)} scripts", str(malformed_fn))
 
+    # Luau ambiguous statement guard: forbid lines starting with `(expr :: Type).Prop =` after another statement
+    ambig_paren = []
+    for rel, src in sorted(sources.items()):
+        for ln_no, ln in enumerate(src.splitlines(), 1):
+            if re.match(r"^\s*\([^)]*::[^)]*\)\s*[.:]", ln) and not re.match(r"^\s*return\b", ln):
+                # Only safe if previous non-empty line ends with 'then'/'do'/'function(...)'/'='
+                prev_lines = [p.strip() for p in src.splitlines()[: ln_no - 1] if p.strip() and not p.strip().startswith("--")]
+                prev = prev_lines[-1] if prev_lines else ""
+                if not (prev.endswith("then") or prev.endswith("do") or prev.endswith(")") and "function(" in prev or prev.endswith("else") or prev.endswith(";")):
+                    ambig_paren.append(f"{rel}:{ln_no}")
+    t.check(len(ambig_paren) == 0, "Zero Luau ambiguous '(' cast statements across all scripts", ", ".join(ambig_paren))
+
     print("\n=== 5D. ROUNDS 9–10 VIBRANT CHUNKY CARTOON UI OVERHAUL CHECKS ===")
     icon_src = sources["shared/IconArtFactory.luau"]
     rcs_src = sources["server/RewardsAndCodexService.luau"]
