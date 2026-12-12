@@ -107,7 +107,7 @@ task.spawn(function()
 	end)
 end)
 
-local MODAL_ATTRIBUTES = { "ShopOpen", "DefenseUIOpen", "BlackMarketOpen", "UpgradeDraftOpen", "LoadoutOpen", "NoteOpen" }
+local MODAL_ATTRIBUTES = { "ShopOpen", "DefenseUIOpen", "BlackMarketOpen", "UpgradeDraftOpen", "LoadoutOpen", "NoteOpen", "ZombieCodexOpen", "RewardsHubOpen" }
 local function isAnyModalOpen(): boolean
 	for _, attr in ipairs(MODAL_ATTRIBUTES) do
 		if localPlayer:GetAttribute(attr) == true then return true end
@@ -212,50 +212,49 @@ local bmTopAccent = bmChassis.TopAccent or Instance.new("Frame")
 bmTopAccent.Name = "BlackMarketTopAccent"
 
 local titleLbl = Instance.new("TextLabel")
-titleLbl.Position = UDim2.new(0, 22, 0, 14)
-titleLbl.Size = UDim2.new(0.55, 0, 0, 28)
+titleLbl.Position = UDim2.new(0, 22, 0, 10)
+titleLbl.Size = UDim2.new(0.55, 0, 0, 32)
 titleLbl.BackgroundTransparency = 1
-titleLbl.Font = Enum.Font.GothamBlack
-titleLbl.Text = "UNDERGROUND BLACK MARKET"
-titleLbl.TextColor3 = Color3.fromRGB(212, 178, 98)
-titleLbl.TextSize = 19
+titleLbl.Text = "BLACK MARKET"
+titleLbl.TextColor3 = Color3.fromRGB(255, 214, 62)
+titleLbl.TextSize = 26
 titleLbl.TextXAlignment = Enum.TextXAlignment.Left
 titleLbl.ZIndex = 41
 titleLbl.Parent = bmModal
+TacticalUIKit.StyleText(titleLbl, 2.8, Color3.fromRGB(255, 214, 62))
 
 local bcBalanceLbl = Instance.new("TextLabel")
 bcBalanceLbl.Name = "BlackCoinsBalance"
-bcBalanceLbl.Position = UDim2.new(0.55, 0, 0, 14)
-bcBalanceLbl.Size = UDim2.new(0.32, 0, 0, 28)
-bcBalanceLbl.BackgroundTransparency = 1
-bcBalanceLbl.Font = Enum.Font.GothamBlack
+bcBalanceLbl.Position = UDim2.new(0.54, 0, 0, 12)
+bcBalanceLbl.Size = UDim2.new(0.32, 0, 0, 30)
 bcBalanceLbl.Text = "BLACK COINS: 0"
-bcBalanceLbl.TextColor3 = Color3.fromRGB(198, 168, 218)
-bcBalanceLbl.TextSize = 14
-bcBalanceLbl.TextXAlignment = Enum.TextXAlignment.Right
+bcBalanceLbl.TextColor3 = Color3.new(1, 1, 1)
+bcBalanceLbl.TextSize = 15
 bcBalanceLbl.ZIndex = 41
 bcBalanceLbl.Parent = bmModal
+TacticalUIKit.ApplyGlossyPill(bcBalanceLbl, Color3.fromRGB(162, 48, 224), 2.4, 9)
+TacticalUIKit.StyleText(bcBalanceLbl, 2.0, Color3.new(1, 1, 1))
 
 local closeBtn = Instance.new("TextButton")
 closeBtn.Name = "CloseBlackMarketBtn"
 closeBtn.AnchorPoint = Vector2.new(1, 0)
-closeBtn.Position = UDim2.new(1, -14, 0, 14)
-closeBtn.Size = UDim2.fromOffset(66, 28)
-closeBtn.BackgroundColor3 = Color3.fromRGB(58, 34, 38)
-closeBtn.BorderSizePixel = 0
-closeBtn.Font = Enum.Font.GothamBold
+closeBtn.Position = UDim2.new(1, -14, 0, 12)
+closeBtn.Size = UDim2.fromOffset(72, 32)
 closeBtn.Text = "CLOSE"
-closeBtn.TextColor3 = Color3.fromRGB(238, 224, 226)
-closeBtn.TextSize = 11
+closeBtn.TextColor3 = Color3.new(1, 1, 1)
+closeBtn.TextSize = 14
 closeBtn.ZIndex = 42
 closeBtn.Parent = bmModal
-addCorner(closeBtn, 5)
-TacticalUIKit.ApplyTacticalButton(closeBtn, Color3.fromRGB(124, 72, 78))
+TacticalUIKit.ApplyGlossyPill(closeBtn, Color3.fromRGB(242, 46, 62), 2.6, 9)
+TacticalUIKit.StyleText(closeBtn, 2.0, Color3.new(1, 1, 1))
+TacticalUIKit.CreateCartoonDivider(bmModal, 50, 42)
 local function setBlackMarketVisible(visible: boolean)
 	if visible then
 		localPlayer:SetAttribute("ShopOpen", false)
 		localPlayer:SetAttribute("LoadoutOpen", false)
 		localPlayer:SetAttribute("DefenseUIOpen", false)
+		localPlayer:SetAttribute("ZombieCodexOpen", false)
+		localPlayer:SetAttribute("RewardsHubOpen", false)
 	end
 	bmModal.Visible = visible
 	localPlayer:SetAttribute("BlackMarketOpen", visible)
@@ -503,7 +502,11 @@ task.spawn(function()
 end)
 
 localPlayer:GetAttributeChangedSignal("BlackMarketOpen"):Connect(function()
-	if localPlayer:GetAttribute("BlackMarketOpen") ~= true and bmModal.Visible then
+	local wantsOpen = localPlayer:GetAttribute("BlackMarketOpen") == true
+	if wantsOpen and not bmModal.Visible then
+		setBlackMarketVisible(true)
+		renderCatalogTab()
+	elseif not wantsOpen and bmModal.Visible then
 		bmModal.Visible = false
 	end
 end)
