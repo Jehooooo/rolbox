@@ -391,4 +391,6 @@ end)
 local initNotifTheme = localPlayer:GetAttribute("EquippedUITheme")
 if typeof(initNotifTheme) == "string" and initNotifTheme ~= "" then
 	applyNotificationUITheme(initNotifTheme)
+else
+	applyNotificationUITheme("EmeraldArcade")
 end
