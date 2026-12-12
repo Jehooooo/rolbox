@@ -19416,22 +19416,26 @@ function TacticalUIKit.ApplyGlossyPill(frame: GuiObject, fillColor: Color3, stro
 	end
 	corner.CornerRadius = UDim.new(0, rad)
 
-	local stroke = frame:FindFirstChild("CartoonBorderStroke") :: UIStroke?
-	if not stroke then
+	local strokeObj = frame:FindFirstChild("CartoonBorderStroke")
+	local stroke: UIStroke
+	if strokeObj and strokeObj:IsA("UIStroke") then
+		stroke = strokeObj
+	else
 		local existing = frame:FindFirstChildOfClass("UIStroke")
 		if existing and existing.ApplyStrokeMode == Enum.ApplyStrokeMode.Border then
 			stroke = existing
 		else
-			stroke = Instance.new("UIStroke")
-			stroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
-			stroke.LineJoinMode = Enum.LineJoinMode.Round
-			stroke.Parent = frame
+			local created = Instance.new("UIStroke")
+			created.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+			created.LineJoinMode = Enum.LineJoinMode.Round
+			created.Parent = frame
+			stroke = created
 		end
-		(stroke :: UIStroke).Name = "CartoonBorderStroke"
+		stroke.Name = "CartoonBorderStroke"
 	end
-	(stroke :: UIStroke).Color = BLACK_INK
-	(stroke :: UIStroke).Thickness = strokeThickness or 2.8
-	(stroke :: UIStroke).Transparency = 0
+	stroke.Color = BLACK_INK
+	stroke.Thickness = strokeThickness or 2.8
+	stroke.Transparency = 0
 
 	-- Glossy vertical bright-to-rich shading gradient
 	local oldGrad = frame:FindFirstChild("TacticalMetalGrad")
@@ -19949,22 +19953,26 @@ function TacticalUIKit.ApplyTacticalButton(btn: GuiObject, _borderCol: Color3?)
 	local baseZ = math.max(1, btn.ZIndex)
 	TacticalUIKit.ApplyBrushedMetal(btn, 0.85)
 
-	local stroke = btn:FindFirstChild("CartoonBorderStroke") :: UIStroke?
-	if not stroke then
+	local strokeObj = btn:FindFirstChild("CartoonBorderStroke")
+	local stroke: UIStroke
+	if strokeObj and strokeObj:IsA("UIStroke") then
+		stroke = strokeObj
+	else
 		local existing = btn:FindFirstChildOfClass("UIStroke")
 		if existing and existing.ApplyStrokeMode == Enum.ApplyStrokeMode.Border then
 			stroke = existing
 		else
-			stroke = Instance.new("UIStroke")
-			stroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
-			stroke.LineJoinMode = Enum.LineJoinMode.Round
-			stroke.Parent = btn
+			local created = Instance.new("UIStroke")
+			created.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+			created.LineJoinMode = Enum.LineJoinMode.Round
+			created.Parent = btn
+			stroke = created
 		end
-		(stroke :: UIStroke).Name = "CartoonBorderStroke"
+		stroke.Name = "CartoonBorderStroke"
 	end
-	(stroke :: UIStroke).Color = BLACK_INK
-	(stroke :: UIStroke).Thickness = 2.5
-	(stroke :: UIStroke).Transparency = 0
+	stroke.Color = BLACK_INK
+	stroke.Thickness = 2.5
+	stroke.Transparency = 0
 
 	if not btn:FindFirstChild("BtnTopRim") then
 		local topRim = Instance.new("Frame")
@@ -20010,22 +20018,26 @@ function TacticalUIKit.ApplyCardPlate(card: GuiObject, accentCol: Color3?)
 	local baseZ = math.max(1, card.ZIndex)
 	TacticalUIKit.ApplyBrushedMetal(card, 0.72)
 
-	local stroke = card:FindFirstChild("CartoonCardStroke") :: UIStroke?
-	if not stroke then
+	local strokeObj = card:FindFirstChild("CartoonCardStroke")
+	local stroke: UIStroke
+	if strokeObj and strokeObj:IsA("UIStroke") then
+		stroke = strokeObj
+	else
 		local existing = card:FindFirstChildOfClass("UIStroke")
 		if existing and existing.ApplyStrokeMode == Enum.ApplyStrokeMode.Border then
 			stroke = existing
 		else
-			stroke = Instance.new("UIStroke")
-			stroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
-			stroke.LineJoinMode = Enum.LineJoinMode.Round
-			stroke.Parent = card
+			local created = Instance.new("UIStroke")
+			created.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+			created.LineJoinMode = Enum.LineJoinMode.Round
+			created.Parent = card
+			stroke = created
 		end
-		(stroke :: UIStroke).Name = "CartoonCardStroke"
+		stroke.Name = "CartoonCardStroke"
 	end
-	(stroke :: UIStroke).Color = BLACK_INK
-	(stroke :: UIStroke).Thickness = 2.4
-	(stroke :: UIStroke).Transparency = 0
+	stroke.Color = BLACK_INK
+	stroke.Thickness = 2.4
+	stroke.Transparency = 0
 
 	if not card:FindFirstChild("CardTopBevel") then
 		local top = Instance.new("Frame")
