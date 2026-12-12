@@ -28,6 +28,7 @@ local DataService = require(ServerScriptService:WaitForChild("DataService"))
 local AchievementService = require(ServerScriptService:WaitForChild("AchievementService"))
 local CosmeticService = require(ServerScriptService:WaitForChild("CosmeticService"))
 local PowerupService = require(ServerScriptService:WaitForChild("PowerupService"))
+local RewardsAndCodexService = require(ServerScriptService:WaitForChild("RewardsAndCodexService"))
 
 -- Take clean control of player respawns (revive on wave clear & match reset)
 Players.CharacterAutoLoads = false
@@ -75,6 +76,7 @@ local function ensureRemotes(): Folder
 		"ContractUpdate",
 		"CosmeticUpdate",
 		"PowerupStateUpdate",
+		"RewardsCodexUpdate",
 	}
 	for _, name in ipairs(eventNames) do
 		if not folder:FindFirstChild(name) then
@@ -112,6 +114,11 @@ local function ensureRemotes(): Folder
 	if not folder:FindFirstChild("CosmeticAction") then
 		local fn = Instance.new("RemoteFunction")
 		fn.Name = "CosmeticAction"
+		fn.Parent = folder
+	end
+	if not folder:FindFirstChild("RewardsAction") then
+		local fn = Instance.new("RemoteFunction")
+		fn.Name = "RewardsAction"
 		fn.Parent = folder
 	end
 
@@ -441,11 +448,119 @@ local function syncLeaderstats(player: Player)
 	end
 end
 
+local function getPlayerLevelAndRank(player: Player): (number, number)
+	local prof = DataService.GetProfile(player)
+	local careerKills = (prof and prof.CareerKills) or (playerKills[player] or 0)
+	local totalK = math.max(careerKills, playerKills[player] or 0)
+	return GameConfig.ComputeLevelAndRank(totalK)
+end
+
+local function updatePlayerOverheadNameplate(player: Player)
+	local char = player.Character
+	if not char then return end
+	local head = char:FindFirstChild("Head")
+	if not head or not head:IsA("BasePart") then return end
+	local bb = head:FindFirstChild("SurvivorNameplate")
+	if not bb or not bb:IsA("BillboardGui") then return end
+	local nameLbl = bb:FindFirstChild("NameLabel", true)
+	if nameLbl and nameLbl:IsA("TextLabel") then
+		local lvl, rnk = getPlayerLevelAndRank(player)
+		nameLbl.Text = string.format("%s [Level %d] [Rank %d]", player.DisplayName ~= "" and player.DisplayName or player.Name, lvl, rnk)
+	end
+	local hum = char:FindFirstChildOfClass("Humanoid")
+	local hpFill = bb:FindFirstChild("HPFill", true)
+	if hum and hpFill and hpFill:IsA("Frame") then
+		local ratio = math.clamp(hum.Health / math.max(1, hum.MaxHealth), 0, 1)
+		hpFill.Size = UDim2.fromScale(ratio, 1)
+	end
+end
+
+local function attachPlayerOverheadNameplate(player: Player, character: Model, hum: Humanoid)
+	local head = character:WaitForChild("Head", 4)
+	if not head or not head:IsA("BasePart") then
+		return
+	end
+	hum.DisplayDistanceType = Enum.HumanoidDisplayDistanceType.None
+	local old = head:FindFirstChild("SurvivorNameplate")
+	if old then old:Destroy() end
+
+	local bb = Instance.new("BillboardGui")
+	bb.Name = "SurvivorNameplate"
+	bb.Adornee = head
+	bb.Size = UDim2.fromOffset(224, 42)
+	bb.StudsOffset = Vector3.new(0, 2.35, 0)
+	bb.AlwaysOnTop = false
+	bb.MaxDistance = 120
+	bb.Parent = head
+
+	local lvl, rnk = getPlayerLevelAndRank(player)
+	local nameLbl = Instance.new("TextLabel")
+	nameLbl.Name = "NameLabel"
+	nameLbl.Position = UDim2.fromOffset(0, 0)
+	nameLbl.Size = UDim2.new(1, 0, 0, 22)
+	nameLbl.BackgroundTransparency = 1
+	nameLbl.Font = Enum.Font.FredokaOne
+	nameLbl.Text = string.format("%s [Level %d] [Rank %d]", player.DisplayName ~= "" and player.DisplayName or player.Name, lvl, rnk)
+	nameLbl.TextColor3 = Color3.fromRGB(255, 255, 255)
+	nameLbl.TextSize = 16
+	nameLbl.Parent = bb
+	local nStroke = Instance.new("UIStroke")
+	nStroke.Color = Color3.fromRGB(10, 12, 16)
+	nStroke.Thickness = 2.4
+	nStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Contextual
+	nStroke.LineJoinMode = Enum.LineJoinMode.Round
+	nStroke.Parent = nameLbl
+
+	-- Exact Image-2 Chunky Vivid Neon-Green over Red Health Bar framed in pure black!
+	local barBg = Instance.new("Frame")
+	barBg.Name = "HPBarBg"
+	barBg.AnchorPoint = Vector2.new(0.5, 0)
+	barBg.Position = UDim2.new(0.5, 0, 0, 24)
+	barBg.Size = UDim2.fromOffset(146, 13)
+	barBg.BackgroundColor3 = Color3.fromRGB(232, 34, 34)
+	barBg.BorderSizePixel = 0
+	barBg.ClipsDescendants = true
+	barBg.Parent = bb
+	local bCor = Instance.new("UICorner")
+	bCor.CornerRadius = UDim.new(0, 3)
+	bCor.Parent = barBg
+	local bStr = Instance.new("UIStroke")
+	bStr.Color = Color3.fromRGB(10, 12, 16)
+	bStr.Thickness = 2.4
+	bStr.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	bStr.Parent = barBg
+
+	local fill = Instance.new("Frame")
+	fill.Name = "HPFill"
+	fill.Size = UDim2.fromScale(math.clamp(hum.Health / math.max(1, hum.MaxHealth), 0, 1), 1)
+	fill.BackgroundColor3 = Color3.fromRGB(28, 232, 46)
+	fill.BorderSizePixel = 0
+	fill.Parent = barBg
+
+	local gloss = Instance.new("Frame")
+	gloss.Size = UDim2.new(1, 0, 0, 3)
+	gloss.BackgroundColor3 = Color3.new(1, 1, 1)
+	gloss.BackgroundTransparency = 0.72
+	gloss.BorderSizePixel = 0
+	gloss.ZIndex = 3
+	gloss.Parent = barBg
+
+	hum.HealthChanged:Connect(function()
+		updatePlayerOverheadNameplate(player)
+	end)
+	hum:GetPropertyChangedSignal("MaxHealth"):Connect(function()
+		updatePlayerOverheadNameplate(player)
+	end)
+end
+
 local function pushPlayerState(player: Player)
 	if player.Parent ~= Players then
 		return
 	end
 	syncLeaderstats(player)
+	updatePlayerOverheadNameplate(player)
+	local pLevel, pRank = getPlayerLevelAndRank(player)
+	AchievementService.SetMaxProgress(player, "SurvivorLevel", pLevel)
 	local ws = WeaponService.GetState(player)
 	local activeCfg = GameConfig.Weapons[ws.ActiveWeapon] or GameConfig.Weapons.Pistol
 	local ownedList: { string } = {}
@@ -475,6 +590,8 @@ local function pushPlayerState(player: Player)
 		Armor = math.floor(playerArmor[player] or 0),
 		MaxArmor = math.floor(playerMaxArmor[player] or 0),
 		Kills = playerKills[player] or 0,
+		Level = pLevel,
+		Rank = pRank,
 		DamageBonusLevel = ws.DamageBonusLevel,
 		TurretsPlaced = TurretService.GetCount(),
 		MaxTurrets = GameConfig.Match.MaxTurrets,
@@ -580,9 +697,10 @@ local function setupCharacterConnections(player: Player, character: Model)
 		end
 	end)
 
-	-- Attach current gun slightly after limbs settle
+	-- Attach current gun slightly after limbs settle + chunky overhead Level/Rank Nameplate!
 	task.defer(function()
 		if player.Character == character then
+			attachPlayerOverheadNameplate(player, character, hum)
 			WeaponService.AttachWeaponModel(player)
 			pushPlayerState(player)
 		end
@@ -674,6 +792,7 @@ local function onPlayerAdded(player: Player)
 	AchievementService.OnPlayerJoined(player)
 	CosmeticService.OnPlayerJoined(player)
 	PowerupService.OnPlayerJoined(player)
+	RewardsAndCodexService.OnPlayerJoined(player)
 	task.delay(1.0, function()
 		if player.Parent == Players then
 			gameStateRemote:FireClient(player, buildGameStatePayload())
@@ -699,6 +818,7 @@ local function onPlayerRemoving(player: Player)
 	local savedMythicals = BlackMarketService.GetOwnedMythicals(player)
 	DataService.UpdateProgress(player, savedBC, savedMythicals, currentWave, 0)
 	DataService.RemovePlayer(player)
+	RewardsAndCodexService.OnPlayerRemoving(player)
 
 	registeredPlayers[player] = nil
 	playerCoins[player] = nil
@@ -915,6 +1035,7 @@ ZombieService.Init({
 		if killer and killer.Parent == Players then
 			DataService.UpdateProgress(killer, playerBlackCoins[killer] or 0, BlackMarketService.GetOwnedMythicals(killer), currentWave, 1)
 			AchievementService.AddProgress(killer, "Kills", 1)
+			RewardsAndCodexService.RecordZombieKill(killer, zombieType)
 		end
 		local isBloodMoon = WorldEventService.IsBloodMoonActive()
 		local isDoubleCoins = PowerupService.IsDoubleCoinsActive()
@@ -1464,6 +1585,31 @@ PowerupService.Init(remotesFolder, {
 				end
 			end
 		end
+	end,
+})
+RewardsAndCodexService.Init(remotesFolder, {
+	GrantCoins = function(p: Player, amount: number)
+		playerCoins[p] = (playerCoins[p] or 0) + amount
+		pushPlayerState(p)
+	end,
+	GrantBlackCoins = function(p: Player, amount: number)
+		playerBlackCoins[p] = (playerBlackCoins[p] or 0) + amount
+		DataService.UpdateProgress(p, playerBlackCoins[p], BlackMarketService.GetOwnedMythicals(p), currentWave, 0)
+		pushPlayerState(p)
+	end,
+	GrantArmor = function(p: Player, amount: number)
+		playerMaxArmor[p] = math.max(playerMaxArmor[p] or 0, amount)
+		playerArmor[p] = math.min(playerMaxArmor[p], (playerArmor[p] or 0) + amount)
+		pushPlayerState(p)
+	end,
+	NotifyFeed = function(text: string, color: Color3?)
+		sendFeed(text, color)
+	end,
+	OnCodexDiscovered = function(p: Player, discoveredCount: number)
+		AchievementService.SetMaxProgress(p, "CodexDiscovered", discoveredCount)
+	end,
+	OnGiftClaimed = function(p: Player, claimedCount: number)
+		AchievementService.SetMaxProgress(p, "GiftsClaimed", claimedCount)
 	end,
 })
 WeaponService.SetOnHeadshotKill(function(player: Player)
