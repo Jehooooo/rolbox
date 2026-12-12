@@ -48,8 +48,8 @@ local function ensureState(player: Player): PlayerCosmetics
 		st = {
 			OwnedSkins = { Standard = true },
 			EquippedSkin = "Standard",
-			OwnedThemes = { TacticalCharcoal = true },
-			EquippedTheme = "TacticalCharcoal",
+			OwnedThemes = { TacticalCharcoal = true, EmeraldArcade = true },
+			EquippedTheme = "EmeraldArcade",
 		}
 		states[player] = st
 	end
