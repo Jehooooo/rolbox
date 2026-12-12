@@ -20,6 +20,7 @@ local playerGui = localPlayer:WaitForChild("PlayerGui")
 local sharedFolder = ReplicatedStorage:WaitForChild("Shared")
 local GameConfig = require(sharedFolder:WaitForChild("GameConfig"))
 local WeaponIconFactory = require(sharedFolder:WaitForChild("WeaponIconFactory"))
+local IconArtFactory = require(sharedFolder:WaitForChild("IconArtFactory"))
 local WeaponAudio = require(sharedFolder:WaitForChild("WeaponAudio"))
 local TacticalUIKit = require(sharedFolder:WaitForChild("TacticalUIKit"))
 
@@ -43,6 +44,7 @@ local waveDebriefRemote = remotes:WaitForChild("WaveDebrief") :: RemoteEvent
 local baseUnderAttackRemote = remotes:WaitForChild("BaseUnderAttack") :: RemoteEvent
 local cosmeticRemote = remotes:WaitForChild("CosmeticUpdate") :: RemoteEvent
 local powerupRemote = remotes:WaitForChild("PowerupStateUpdate") :: RemoteEvent
+local rewardsCodexRemote = remotes:WaitForChild("RewardsCodexUpdate") :: RemoteEvent
 
 -- Disable empty default CoreGui Backpack so our custom native-style Backpack occupies bottom-center cleanly
 task.spawn(function()
@@ -57,23 +59,23 @@ task.spawn(function()
 	end
 end)
 
--- Realistic Military Hardware Palette (anodized gunmetal, matte steel, muted brass — zero neon!)
-local COLOR_SURFACE = Color3.fromRGB(26, 29, 33)
-local COLOR_SURFACE_DARK = Color3.fromRGB(18, 20, 23)
-local COLOR_SLOT_EQUIPPED = Color3.fromRGB(46, 50, 56)
-local COLOR_SLOT_HOVER = Color3.fromRGB(35, 38, 44)
-local COLOR_TROUGH = Color3.fromRGB(16, 18, 21)
-local COLOR_BORDER = Color3.fromRGB(84, 91, 100)
-local COLOR_BORDER_SELECTED = Color3.fromRGB(204, 168, 92)
-local COLOR_TEXT_PRIMARY = Color3.fromRGB(232, 236, 240)
-local COLOR_TEXT_SECONDARY = Color3.fromRGB(164, 170, 178)
-local COLOR_TEXT_MUTED = Color3.fromRGB(116, 122, 130)
-local COLOR_HEALTHY = Color3.fromRGB(72, 162, 102)
-local COLOR_DAMAGED = Color3.fromRGB(208, 156, 56)
-local COLOR_CRITICAL = Color3.fromRGB(186, 58, 58)
-local COLOR_GOLD = Color3.fromRGB(212, 178, 92)
-local COLOR_BLUE = Color3.fromRGB(52, 98, 140)
-local COLOR_GREEN_BTN = Color3.fromRGB(48, 122, 78)
+-- Vibrant Cartoon Arcade-Defense Palette (glossy emerald, pure-black outlines, vivid green/red HP!)
+local COLOR_SURFACE = Color3.fromRGB(42, 212, 102)
+local COLOR_SURFACE_DARK = Color3.fromRGB(16, 94, 46)
+local COLOR_SLOT_EQUIPPED = Color3.fromRGB(48, 224, 108)
+local COLOR_SLOT_HOVER = Color3.fromRGB(44, 152, 84)
+local COLOR_TROUGH = Color3.fromRGB(232, 34, 34)
+local COLOR_BORDER = Color3.fromRGB(12, 14, 18)
+local COLOR_BORDER_SELECTED = Color3.fromRGB(255, 214, 48)
+local COLOR_TEXT_PRIMARY = Color3.fromRGB(255, 255, 255)
+local COLOR_TEXT_SECONDARY = Color3.fromRGB(236, 250, 240)
+local COLOR_TEXT_MUTED = Color3.fromRGB(196, 224, 206)
+local COLOR_HEALTHY = Color3.fromRGB(28, 232, 46)
+local COLOR_DAMAGED = Color3.fromRGB(252, 198, 36)
+local COLOR_CRITICAL = Color3.fromRGB(236, 46, 54)
+local COLOR_GOLD = Color3.fromRGB(255, 224, 58)
+local COLOR_BLUE = Color3.fromRGB(46, 162, 246)
+local COLOR_GREEN_BTN = Color3.fromRGB(42, 224, 96)
 
 local function addCorner(inst: GuiObject, radius: number)
 	local c = Instance.new("UICorner")
@@ -1333,11 +1335,34 @@ end)
 -- BACKPACK & GUN INFO SYNC
 -- =========================================================================
 local activeReloadTween: Tween? = nil
+local lastCoinsCount: number? = nil
+local lastBlackCoinsCount: number? = nil
+local currentSurvivorLevel = 1
+local currentSurvivorRank = 1
+local spawnFloatingGain: ((text: string, color: Color3) -> ())? = nil
+local syncGlossyPills: ((coins: number, bc: number, lvl: number, rnk: number) -> ())? = nil
+
 playerStateRemote.OnClientEvent:Connect(function(state)
-	coinsLabel.Text = "$" .. tostring(state.Coins or 0)
-	blackCoinsLabel.Text = "BC: " .. tostring(state.BlackCoins or 0)
+	local newCoins = tonumber(state.Coins) or 0
+	local newBC = tonumber(state.BlackCoins) or 0
+	if lastCoinsCount ~= nil and newCoins > lastCoinsCount and spawnFloatingGain then
+		spawnFloatingGain("+$" .. tostring(newCoins - lastCoinsCount), Color3.fromRGB(255, 224, 62))
+	end
+	if lastBlackCoinsCount ~= nil and newBC > lastBlackCoinsCount and spawnFloatingGain then
+		spawnFloatingGain("+" .. tostring(newBC - lastBlackCoinsCount) .. " BC", Color3.fromRGB(224, 126, 255))
+	end
+	lastCoinsCount = newCoins
+	lastBlackCoinsCount = newBC
+	currentSurvivorLevel = tonumber(state.Level) or currentSurvivorLevel
+	currentSurvivorRank = tonumber(state.Rank) or currentSurvivorRank
+
+	coinsLabel.Text = "$" .. tostring(newCoins)
+	blackCoinsLabel.Text = "BC: " .. tostring(newBC)
+	if syncGlossyPills then
+		syncGlossyPills(newCoins, newBC, currentSurvivorLevel, currentSurvivorRank)
+	end
 	currentStatTrakKills = tonumber(state.Kills) or 0
-	killsLabel.Text = "Kills: " .. tostring(currentStatTrakKills)
+	killsLabel.Text = string.format("Lv.%d R%d • %dK", currentSurvivorLevel, currentSurvivorRank, currentStatTrakKills)
 	refreshSkinTelemetry()
 
 	local maxAr = tonumber(state.MaxArmor) or 0
@@ -2124,11 +2149,15 @@ bossWarnLabel.ZIndex = 19
 bossWarnLabel.Parent = bossBar
 
 local prevBossHp = 0
+local lastSplashedBossName = ""
+local showBossSplash: ((bossName: string, subtitle: string, bossType: string, accent: Color3) -> ())? = nil
+
 bossStateRemote.OnClientEvent:Connect(function(payload)
 	if typeof(payload) ~= "table" or payload.Active ~= true then
 		bossBar.Visible = false
 		expansionNotice.Position = UDim2.new(0.5, 0, 0, 108)
 		prevBossHp = 0
+		lastSplashedBossName = ""
 		return
 	end
 	local hp = math.max(0, tonumber(payload.HP) or 0)
@@ -2136,6 +2165,13 @@ bossStateRemote.OnClientEvent:Connect(function(payload)
 	local ratio = math.clamp(hp / maxHp, 0, 1)
 	local accent = (typeof(payload.AccentColor) == "Color3") and payload.AccentColor or Color3.fromRGB(255, 68, 92)
 	local phaseNum = tonumber(payload.Phase) or 1
+	local bName = tostring(payload.Name or "BOSS")
+	if bName ~= lastSplashedBossName then
+		lastSplashedBossName = bName
+		if showBossSplash then
+			showBossSplash(bName, tostring(payload.Subtitle or "APEX THREAT DETECTED"), tostring(payload.BossType or "Boss_Butcher"), accent)
+		end
+	end
 
 	bossTitleLabel.Text = string.format("%s • %s", string.upper(tostring(payload.Name or "BOSS")), tostring(payload.Subtitle or ""))
 	if payload.ShieldActive then
@@ -2791,38 +2827,458 @@ local function registerHardwarePanel(panel: GuiObject, opts: TacticalUIKit.Chass
 	return h
 end
 
--- Apply machined anodized steel chassis, corner hex-rivets, recessed inner bevels & stencils
-registerHardwarePanel(baseHud, { Rivets = true, Diode = true, EtchLines = true, Stencil = "BASE-CMD // SEC-01", CornerRadius = 6 })
-registerHardwarePanel(survivorPanel, { Rivets = true, Diode = false, EtchLines = true, Stencil = "OP-TELEMETRY", CornerRadius = 6 })
-registerHardwarePanel(gunPanel, { Rivets = true, Diode = true, EtchLines = false, Stencil = "ORDNANCE // STAT", CornerRadius = 6 })
-registerHardwarePanel(compassFrame, { Rivets = true, Diode = false, EtchLines = false, CornerRadius = 5 })
-registerHardwarePanel(streakCard, { Rivets = false, Diode = false, EtchLines = false, CornerRadius = 6 })
-registerHardwarePanel(debriefCard, { Rivets = true, Diode = false, EtchLines = true, Stencil = "AAR // DEBRIEF", CornerRadius = 8 })
-registerHardwarePanel(bossBar, { Rivets = true, Diode = true, EtchLines = false, Stencil = "HVT // PRIORITY", CornerRadius = 6 })
+-- Apply vibrant glossy thick-outlined Cartoon Chassis to every primary HUD widget!
+registerHardwarePanel(baseHud, { Rivets = true, Diode = true, EtchLines = false, Stencil = "", CornerRadius = 12 })
+registerHardwarePanel(survivorPanel, { Rivets = true, Diode = false, EtchLines = false, Stencil = "", CornerRadius = 12 })
+registerHardwarePanel(gunPanel, { Rivets = true, Diode = true, EtchLines = false, Stencil = "", CornerRadius = 12 })
+registerHardwarePanel(compassFrame, { Rivets = false, Diode = false, EtchLines = false, CornerRadius = 8 })
+registerHardwarePanel(streakCard, { Rivets = false, Diode = false, EtchLines = false, CornerRadius = 10 })
+registerHardwarePanel(debriefCard, { Rivets = true, Diode = false, EtchLines = false, Stencil = "", CornerRadius = 14 })
+registerHardwarePanel(bossBar, { Rivets = true, Diode = true, EtchLines = false, Stencil = "", CornerRadius = 12 })
 
--- Recessed milled military gauges with etched 25% / 50% / 75% segment tick-marks
-TacticalUIKit.ApplyRecessedBar(baseBarBg, baseFill, 3)
-TacticalUIKit.ApplyRecessedBar(hpBg, hpFill, 3)
-TacticalUIKit.ApplyRecessedBar(armorBg, armorFill, 3)
+-- Chunky Vivid Neon-Green over Red Health Bars & High-Contrast Cartoon Gauges!
+TacticalUIKit.ApplyChunkyHPBar(baseBarBg, baseFill)
+TacticalUIKit.ApplyChunkyHPBar(hpBg, hpFill)
+TacticalUIKit.ApplyRecessedBar(armorBg, armorFill, 0)
 TacticalUIKit.ApplyRecessedBar(reloadBarBg, reloadBarFill, 0)
-TacticalUIKit.ApplyRecessedBar(bossBarBg, bossFill, 4)
+TacticalUIKit.ApplyRecessedBar(bossBarBg, bossFill, 0)
 
--- Physical machined push-buttons with top highlight rim & bottom bevel lip
-TacticalUIKit.ApplyTacticalButton(shopBtn)
-TacticalUIKit.ApplyTacticalButton(loadoutBtn)
-TacticalUIKit.ApplyTacticalButton(skipBtn)
-TacticalUIKit.ApplyTacticalButton(startEndlessBtn)
+-- Glossy 3D-Beveled Cartoon Buttons
+TacticalUIKit.ApplyGlossyPill(shopBtn, Color3.fromRGB(48, 168, 246), 2.2, 7)
+TacticalUIKit.ApplyGlossyPill(loadoutBtn, Color3.fromRGB(122, 86, 224), 2.2, 7)
+TacticalUIKit.ApplyGlossyPill(skipBtn, Color3.fromRGB(42, 224, 96), 2.6, 9)
+TacticalUIKit.ApplyGlossyPill(startEndlessBtn, Color3.fromRGB(246, 152, 32), 2.6, 9)
 
--- Subtle brushed gunmetal finish on every backpack weapon slot
-for _, slot in pairs(backpackSlots) do
-	TacticalUIKit.ApplyBrushedMetal(slot.Button, 0.75)
+-- Bold FredokaOne Pure-Black Outlined Typography on ALL Primary HUD Readouts!
+for _, lbl in ipairs({
+	waveLabel, phaseStatusLabel, baseTitleOverlay, baseValueOverlay,
+	coinsLabel, blackCoinsLabel, killsLabel, hpText, armorText, metaLabel,
+	gunNameLabel, magLabel, reserveLabel, modeLabel, reloadStatusLabel,
+	bossTitleLabel, bossPhaseBadge, bossHpLabel, bossWarnLabel,
+	shopBtn, loadoutBtn, skipBtn, startEndlessBtn,
+}) do
+	if lbl then
+		TacticalUIKit.StyleText(lbl, 2.0)
+	end
 end
-TacticalUIKit.ApplyBrushedMetal(mythBtn, 0.75)
-mythStroke.Color = Color3.fromRGB(156, 126, 74)
-mythKeyLbl.TextColor3 = Color3.fromRGB(218, 188, 124)
-mythNameLbl.TextColor3 = Color3.fromRGB(218, 188, 124)
-mythSelBar.BackgroundColor3 = Color3.fromRGB(212, 178, 92)
-blackCoinsLabel.TextColor3 = Color3.fromRGB(196, 152, 212)
+TacticalUIKit.StyleText(waveLabel, 2.2, Color3.fromRGB(255, 232, 76))
+TacticalUIKit.StyleText(baseValueOverlay, 2.0, Color3.new(1, 1, 1))
+TacticalUIKit.StyleText(hpText, 2.0, Color3.new(1, 1, 1))
+TacticalUIKit.StyleText(coinsLabel, 2.0, Color3.fromRGB(255, 228, 62))
+TacticalUIKit.StyleText(blackCoinsLabel, 2.0, Color3.fromRGB(232, 154, 255))
+
+-- Chunky Outlined Glossy Backpack Hotbar Slots
+for _, slot in pairs(backpackSlots) do
+	TacticalUIKit.ApplyCardPlate(slot.Button, Color3.fromRGB(255, 224, 72))
+	local numLbl = slot.Button:FindFirstChild("SlotNumber")
+	local nameLbl = slot.Button:FindFirstChild("SlotLabel")
+	if numLbl then TacticalUIKit.StyleText(numLbl, 1.8) end
+	if nameLbl then TacticalUIKit.StyleText(nameLbl, 1.8) end
+end
+TacticalUIKit.ApplyCardPlate(mythBtn, Color3.fromRGB(224, 126, 255))
+TacticalUIKit.StyleText(mythKeyLbl, 1.8, Color3.fromRGB(255, 224, 92))
+TacticalUIKit.StyleText(mythNameLbl, 1.8, Color3.fromRGB(238, 174, 255))
+mythSelBar.BackgroundColor3 = Color3.fromRGB(255, 224, 72)
+
+-- =========================================================================
+-- LEFT-SIDE 2-COLUMN CHECKERED ICON DOCK (Exact Match to Reference Image 1!)
+--   Row 1: Guns (Teal)       | Store (Purple, Gold text)
+--   Row 2: Gears (Amber)     | Tasks (Crimson-Pink)
+--   Row 3: Zombies (Emerald) | Rewards (Golden-Yellow)
+--   Row 4: Inventory (Periwinkle-Blue)
+-- =========================================================================
+local ALL_MODALS = {
+	"ShopOpen",
+	"DefenseUIOpen",
+	"BlackMarketOpen",
+	"UpgradeDraftOpen",
+	"LoadoutOpen",
+	"NoteOpen",
+	"ZombieCodexOpen",
+	"RewardsHubOpen",
+}
+
+local function toggleExclusiveModal(targetAttr: string, extraSetup: (() -> ())?)
+	local alreadyOpen = localPlayer:GetAttribute(targetAttr) == true
+	for _, attr in ipairs(ALL_MODALS) do
+		if localPlayer:GetAttribute(attr) == true then
+			localPlayer:SetAttribute(attr, false)
+		end
+	end
+	if not alreadyOpen then
+		if extraSetup then
+			extraSetup()
+		end
+		localPlayer:SetAttribute(targetAttr, true)
+	end
+end
+
+local leftDock = Instance.new("Frame")
+leftDock.Name = "LeftActionDock"
+leftDock.AnchorPoint = Vector2.new(0, 0.5)
+leftDock.Position = UDim2.new(0, 12, 0.43, 0)
+leftDock.Size = UDim2.fromOffset(146, 312)
+leftDock.BackgroundTransparency = 1
+leftDock.BorderSizePixel = 0
+leftDock.ZIndex = 6
+leftDock.Parent = hudGui
+
+local dockGrid = Instance.new("UIGridLayout")
+dockGrid.CellSize = UDim2.fromOffset(66, 72)
+dockGrid.CellPadding = UDim2.fromOffset(10, 6)
+dockGrid.FillDirection = Enum.FillDirection.Horizontal
+dockGrid.FillDirectionMaxCells = 2
+dockGrid.SortOrder = Enum.SortOrder.LayoutOrder
+dockGrid.Parent = leftDock
+
+local dockGuns = TacticalUIKit.CreateDockTile({
+	Name = "Guns",
+	Label = "Guns",
+	IconKind = "Guns",
+	ColorA = Color3.fromRGB(76, 146, 168),
+	ColorB = Color3.fromRGB(102, 178, 200),
+	LayoutOrder = 1,
+	OnClick = function()
+		toggleExclusiveModal("ShopOpen", function()
+			localPlayer:SetAttribute("ShopTab", "Guns")
+		end)
+	end,
+})
+dockGuns.Container.Parent = leftDock
+
+local dockStore = TacticalUIKit.CreateDockTile({
+	Name = "Store",
+	Label = "Store",
+	IconKind = "Store",
+	ColorA = Color3.fromRGB(142, 32, 174),
+	ColorB = Color3.fromRGB(174, 56, 208),
+	LabelColor = Color3.fromRGB(255, 208, 74),
+	LayoutOrder = 2,
+	OnClick = function()
+		toggleExclusiveModal("ShopOpen", function()
+			localPlayer:SetAttribute("ShopTab", "Store")
+		end)
+	end,
+})
+dockStore.Container.Parent = leftDock
+
+local dockGears = TacticalUIKit.CreateDockTile({
+	Name = "Gears",
+	Label = "Gears",
+	IconKind = "Gears",
+	ColorA = Color3.fromRGB(184, 128, 44),
+	ColorB = Color3.fromRGB(212, 156, 68),
+	LayoutOrder = 3,
+	OnClick = function()
+		toggleExclusiveModal("DefenseUIOpen")
+	end,
+})
+dockGears.Container.Parent = leftDock
+
+local dockTasks = TacticalUIKit.CreateDockTile({
+	Name = "Tasks",
+	Label = "Tasks",
+	IconKind = "Tasks",
+	ColorA = Color3.fromRGB(154, 22, 74),
+	ColorB = Color3.fromRGB(192, 42, 100),
+	LayoutOrder = 4,
+	OnClick = function()
+		toggleExclusiveModal("LoadoutOpen", function()
+			localPlayer:SetAttribute("LoadoutTab", "Contracts")
+		end)
+	end,
+})
+dockTasks.Container.Parent = leftDock
+
+local dockZombies = TacticalUIKit.CreateDockTile({
+	Name = "Zombies",
+	Label = "Zombies",
+	IconKind = "Zombies",
+	ColorA = Color3.fromRGB(32, 142, 68),
+	ColorB = Color3.fromRGB(54, 178, 92),
+	LayoutOrder = 5,
+	OnClick = function()
+		toggleExclusiveModal("ZombieCodexOpen")
+	end,
+})
+dockZombies.Container.Parent = leftDock
+
+local dockRewards = TacticalUIKit.CreateDockTile({
+	Name = "Rewards",
+	Label = "Rewards",
+	IconKind = "Rewards",
+	ColorA = Color3.fromRGB(184, 168, 36),
+	ColorB = Color3.fromRGB(218, 202, 58),
+	LayoutOrder = 6,
+	OnClick = function()
+		toggleExclusiveModal("RewardsHubOpen")
+	end,
+})
+dockRewards.Container.Parent = leftDock
+
+local dockInventory = TacticalUIKit.CreateDockTile({
+	Name = "Inventory",
+	Label = "Inventory",
+	IconKind = "Inventory",
+	ColorA = Color3.fromRGB(92, 112, 188),
+	ColorB = Color3.fromRGB(118, 138, 214),
+	LayoutOrder = 7,
+	OnClick = function()
+		toggleExclusiveModal("LoadoutOpen", function()
+			localPlayer:SetAttribute("LoadoutTab", "Arsenal")
+		end)
+	end,
+})
+dockInventory.Container.Parent = leftDock
+
+rewardsCodexRemote.OnClientEvent:Connect(function(payload)
+	if typeof(payload) ~= "table" then return end
+	dockRewards.SetBadge(tonumber(payload.ReadyGifts) or 0)
+	dockZombies.SetBadge(tonumber(payload.ReadyCodex) or 0)
+end)
+
+-- =========================================================================
+-- BOTTOM-LEFT GLOSSY EMERALD CURRENCY PILL & CHUNKY UPGRADE BUTTON (Image 3!)
+-- Docked cleanly above SurvivorPanel with animated floating +$ / +BC gain popups!
+-- =========================================================================
+local glossyActionStack = Instance.new("Frame")
+glossyActionStack.Name = "GlossyCurrencyStack"
+glossyActionStack.AnchorPoint = Vector2.new(0, 1)
+glossyActionStack.Position = UDim2.new(0, 16, 1, -110)
+glossyActionStack.Size = UDim2.fromOffset(252, 74)
+glossyActionStack.BackgroundTransparency = 1
+glossyActionStack.ZIndex = 7
+glossyActionStack.Parent = hudGui
+
+local coinsPill = Instance.new("Frame")
+coinsPill.Name = "CoinsPill"
+coinsPill.Position = UDim2.fromOffset(0, 0)
+coinsPill.Size = UDim2.fromOffset(148, 34)
+coinsPill.ZIndex = 8
+coinsPill.Parent = glossyActionStack
+TacticalUIKit.ApplyGlossyPill(coinsPill, Color3.fromRGB(46, 224, 106), 2.8, 10)
+
+local coinIcon = IconArtFactory.CreateVectorIcon("Coin", coinsPill, 26, 11)
+coinIcon.AnchorPoint = Vector2.new(0, 0.5)
+coinIcon.Position = UDim2.new(0, 6, 0.5, 0)
+
+local coinsPillValue = Instance.new("TextLabel")
+coinsPillValue.Name = "CoinsValue"
+coinsPillValue.Position = UDim2.fromOffset(36, 0)
+coinsPillValue.Size = UDim2.new(1, -42, 1, 0)
+coinsPillValue.BackgroundTransparency = 1
+coinsPillValue.Text = "100,000"
+coinsPillValue.TextColor3 = Color3.new(1, 1, 1)
+coinsPillValue.TextSize = 20
+coinsPillValue.TextXAlignment = Enum.TextXAlignment.Left
+coinsPillValue.ZIndex = 12
+coinsPillValue.Parent = coinsPill
+TacticalUIKit.StyleText(coinsPillValue, 2.4, Color3.new(1, 1, 1))
+
+local bcPill = Instance.new("Frame")
+bcPill.Name = "BlackCoinPill"
+bcPill.Position = UDim2.fromOffset(156, 0)
+bcPill.Size = UDim2.fromOffset(96, 34)
+bcPill.ZIndex = 8
+bcPill.Parent = glossyActionStack
+TacticalUIKit.ApplyGlossyPill(bcPill, Color3.fromRGB(168, 52, 224), 2.8, 10)
+
+local bcIcon = IconArtFactory.CreateVectorIcon("BlackCoin", bcPill, 24, 11)
+bcIcon.AnchorPoint = Vector2.new(0, 0.5)
+bcIcon.Position = UDim2.new(0, 6, 0.5, 0)
+
+local bcPillValue = Instance.new("TextLabel")
+bcPillValue.Name = "BCValue"
+bcPillValue.Position = UDim2.fromOffset(32, 0)
+bcPillValue.Size = UDim2.new(1, -38, 1, 0)
+bcPillValue.BackgroundTransparency = 1
+bcPillValue.Text = "0"
+bcPillValue.TextColor3 = Color3.new(1, 1, 1)
+bcPillValue.TextSize = 19
+bcPillValue.TextXAlignment = Enum.TextXAlignment.Left
+bcPillValue.ZIndex = 12
+bcPillValue.Parent = bcPill
+TacticalUIKit.StyleText(bcPillValue, 2.4, Color3.new(1, 1, 1))
+
+-- Exact Image-3 Chunky Glossy Green "Upgrade" Button directly underneath the Coins Pill!
+local quickUpgradeBtn = Instance.new("TextButton")
+quickUpgradeBtn.Name = "QuickUpgradeButton"
+quickUpgradeBtn.Position = UDim2.fromOffset(0, 40)
+quickUpgradeBtn.Size = UDim2.fromOffset(148, 34)
+quickUpgradeBtn.Text = "Upgrade"
+quickUpgradeBtn.TextColor3 = Color3.new(1, 1, 1)
+quickUpgradeBtn.TextSize = 22
+quickUpgradeBtn.ZIndex = 9
+quickUpgradeBtn.Parent = glossyActionStack
+TacticalUIKit.ApplyGlossyPill(quickUpgradeBtn, Color3.fromRGB(46, 224, 106), 2.8, 10)
+TacticalUIKit.StyleText(quickUpgradeBtn, 2.6, Color3.new(1, 1, 1))
+quickUpgradeBtn.MouseButton1Click:Connect(function()
+	toggleExclusiveModal("DefenseUIOpen")
+end)
+
+local rankBadgePill = Instance.new("Frame")
+rankBadgePill.Name = "RankBadgePill"
+rankBadgePill.Position = UDim2.fromOffset(156, 40)
+rankBadgePill.Size = UDim2.fromOffset(96, 34)
+rankBadgePill.ZIndex = 8
+rankBadgePill.Parent = glossyActionStack
+TacticalUIKit.ApplyGlossyPill(rankBadgePill, Color3.fromRGB(48, 152, 242), 2.8, 10)
+
+local rankPillLbl = Instance.new("TextLabel")
+rankPillLbl.Size = UDim2.fromScale(1, 1)
+rankPillLbl.BackgroundTransparency = 1
+rankPillLbl.Text = "Lv.1 • R1"
+rankPillLbl.TextColor3 = Color3.new(1, 1, 1)
+rankPillLbl.TextSize = 16
+rankPillLbl.ZIndex = 12
+rankPillLbl.Parent = rankBadgePill
+TacticalUIKit.StyleText(rankPillLbl, 2.2, Color3.new(1, 1, 1))
+
+-- Shift ActiveUpgradesStrip slightly higher so it never touches GlossyCurrencyStack!
+activeUpgradesStrip.Position = UDim2.new(0, 16, 1, -190)
+
+local function formatCommaInt(n: number): string
+	local s = tostring(math.floor(n))
+	local rev = string.reverse(s)
+	local grouped = string.gsub(rev, "(%d%d%d)", "%1,")
+	local res = string.reverse(grouped)
+	if string.sub(res, 1, 1) == "," then
+		res = string.sub(res, 2)
+	end
+	return res
+end
+
+syncGlossyPills = function(coins: number, bc: number, lvl: number, rnk: number)
+	coinsPillValue.Text = formatCommaInt(coins)
+	bcPillValue.Text = formatCommaInt(bc)
+	rankPillLbl.Text = string.format("Lv.%d • R%d", lvl, rnk)
+end
+
+spawnFloatingGain = function(text: string, color: Color3)
+	local pop = Instance.new("TextLabel")
+	pop.AnchorPoint = Vector2.new(0.5, 1)
+	pop.Position = UDim2.new(0, 74 + math.random(-22, 22), 0, -4)
+	pop.Size = UDim2.fromOffset(130, 24)
+	pop.BackgroundTransparency = 1
+	pop.Text = text
+	pop.TextColor3 = color
+	pop.TextSize = 18
+	pop.ZIndex = 24
+	pop.Parent = glossyActionStack
+	TacticalUIKit.StyleText(pop, 2.2, color)
+	TweenService:Create(pop, TweenInfo.new(0.95, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+		Position = pop.Position - UDim2.fromOffset(0, 46),
+		TextTransparency = 1,
+	}):Play()
+	local st = pop:FindFirstChild("CartoonTextStroke")
+	if st and st:IsA("UIStroke") then
+		TweenService:Create(st, TweenInfo.new(0.95, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+			Transparency = 1,
+		}):Play()
+	end
+	task.delay(1.0, function()
+		if pop.Parent then pop:Destroy() end
+	end)
+end
+
+-- =========================================================================
+-- DRAMATIC CARTOON BOSS ENTRANCE SPLASH CARD (3D Boss Head + Animated Slam!)
+-- =========================================================================
+local bossSplash = Instance.new("Frame")
+bossSplash.Name = "BossEntranceSplash"
+bossSplash.AnchorPoint = Vector2.new(0.5, 0)
+bossSplash.Position = UDim2.new(0.5, 0, 0, 126)
+bossSplash.Size = UDim2.fromOffset(410, 96)
+bossSplash.BackgroundColor3 = Color3.fromRGB(218, 34, 52)
+bossSplash.BorderSizePixel = 0
+bossSplash.Visible = false
+bossSplash.ZIndex = 26
+bossSplash.Parent = hudGui
+TacticalUIKit.ApplyChassis(bossSplash, { Rivets = false, Diode = false, AccentTrim = false, CornerRadius = 14 })
+TacticalUIKit.ApplyCheckerBg(bossSplash, Color3.fromRGB(186, 24, 42), Color3.fromRGB(224, 44, 62), 6, 2, 27)
+
+local bossSplashScale = Instance.new("UIScale")
+bossSplashScale.Scale = 1
+bossSplashScale.Parent = bossSplash
+
+local bossSplashPortrait = Instance.new("Frame")
+bossSplashPortrait.Position = UDim2.fromOffset(10, 10)
+bossSplashPortrait.Size = UDim2.fromOffset(76, 76)
+bossSplashPortrait.BackgroundColor3 = Color3.fromRGB(26, 16, 22)
+bossSplashPortrait.BorderSizePixel = 0
+bossSplashPortrait.ZIndex = 29
+bossSplashPortrait.Parent = bossSplash
+local bspC = Instance.new("UICorner")
+bspC.CornerRadius = UDim.new(0, 10)
+bspC.Parent = bossSplashPortrait
+local bspS = Instance.new("UIStroke")
+bspS.Color = Color3.fromRGB(12, 14, 18)
+bspS.Thickness = 2.6
+bspS.Parent = bossSplashPortrait
+
+local bossSplashTag = Instance.new("TextLabel")
+bossSplashTag.Position = UDim2.fromOffset(96, 10)
+bossSplashTag.Size = UDim2.new(1, -108, 0, 18)
+bossSplashTag.BackgroundTransparency = 1
+bossSplashTag.Text = "⚠ BOSS APPROACHING ⚠"
+bossSplashTag.TextColor3 = Color3.fromRGB(255, 228, 76)
+bossSplashTag.TextSize = 14
+bossSplashTag.TextXAlignment = Enum.TextXAlignment.Left
+bossSplashTag.ZIndex = 30
+bossSplashTag.Parent = bossSplash
+TacticalUIKit.StyleText(bossSplashTag, 2.0, Color3.fromRGB(255, 228, 76))
+
+local bossSplashTitle = Instance.new("TextLabel")
+bossSplashTitle.Position = UDim2.fromOffset(96, 28)
+bossSplashTitle.Size = UDim2.new(1, -108, 0, 32)
+bossSplashTitle.BackgroundTransparency = 1
+bossSplashTitle.Text = "THE BUTCHER"
+bossSplashTitle.TextColor3 = Color3.new(1, 1, 1)
+bossSplashTitle.TextSize = 26
+bossSplashTitle.TextXAlignment = Enum.TextXAlignment.Left
+bossSplashTitle.ZIndex = 30
+bossSplashTitle.Parent = bossSplash
+TacticalUIKit.StyleText(bossSplashTitle, 2.8, Color3.new(1, 1, 1))
+
+local bossSplashSub = Instance.new("TextLabel")
+bossSplashSub.Position = UDim2.fromOffset(96, 62)
+bossSplashSub.Size = UDim2.new(1, -108, 0, 22)
+bossSplashSub.BackgroundTransparency = 1
+bossSplashSub.Text = "STAGE BOSS"
+bossSplashSub.TextColor3 = Color3.fromRGB(255, 232, 182)
+bossSplashSub.TextSize = 14
+bossSplashSub.TextXAlignment = Enum.TextXAlignment.Left
+bossSplashSub.ZIndex = 30
+bossSplashSub.Parent = bossSplash
+TacticalUIKit.StyleText(bossSplashSub, 2.0, Color3.fromRGB(255, 232, 182))
+
+local bossSplashToken = 0
+showBossSplash = function(bossName: string, subtitle: string, bossType: string, accent: Color3)
+	bossSplashToken += 1
+	local tok = bossSplashToken
+	bossSplashTitle.Text = string.upper(bossName)
+	bossSplashSub.Text = subtitle
+	bossSplashTag.TextColor3 = accent
+	for _, ch in ipairs(bossSplashPortrait:GetChildren()) do
+		if ch:IsA("ViewportFrame") then ch:Destroy() end
+	end
+	IconArtFactory.CreateZombieHead(bossType, bossSplashPortrait, 30)
+
+	bossSplash.Visible = true
+	bossSplashScale.Scale = 0.65
+	TweenService:Create(bossSplashScale, TweenInfo.new(0.28, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = 1.0 }):Play()
+	task.delay(3.4, function()
+		if bossSplashToken == tok and bossSplash.Parent then
+			local outTw = TweenService:Create(bossSplashScale, TweenInfo.new(0.24, Enum.EasingStyle.Quad, Enum.EasingDirection.In), { Scale = 0.72 })
+			outTw:Play()
+			outTw.Completed:Connect(function()
+				if bossSplashToken == tok then
+					bossSplash.Visible = false
+				end
+			end)
+		end
+	end)
+end
 
 -- Subtle 1.4s physical hardware diode pulse
 task.spawn(function()
@@ -2919,6 +3375,8 @@ end)
 local initTheme = localPlayer:GetAttribute("EquippedUITheme")
 if typeof(initTheme) == "string" and initTheme ~= "" then
 	applyUITheme(initTheme)
+else
+	applyUITheme("EmeraldArcade")
 end
 local initSkin = localPlayer:GetAttribute("EquippedWeaponSkin")
 if typeof(initSkin) == "string" and initSkin ~= "" then
