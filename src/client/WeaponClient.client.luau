@@ -39,7 +39,7 @@ local lastLocalFire = 0
 local lastEmptyTrigger = 0
 
 local MYTHICAL_ORDER = { "VoidReaper", "HellfireMinigun", "Thunderstrike", "ShadowExecutioner", "ApocalypseLauncher", "HyperionRailgun", "CryoCannon", "SolarisLance", "NemesisGauss", "AegisValkyrie" }
-local MODAL_ATTRIBUTES = { "ShopOpen", "DefenseUIOpen", "BlackMarketOpen", "UpgradeDraftOpen", "LoadoutOpen", "NoteOpen" }
+local MODAL_ATTRIBUTES = { "ShopOpen", "DefenseUIOpen", "BlackMarketOpen", "UpgradeDraftOpen", "LoadoutOpen", "NoteOpen", "ZombieCodexOpen", "RewardsHubOpen" }
 
 local function isAnyModalOpen(): boolean
 	for _, attr in ipairs(MODAL_ATTRIBUTES) do
