@@ -3649,6 +3649,30 @@ GameConfig.Contracts = {
 		Accent = Color3.fromRGB(204, 174, 108),
 		Desc = "Unlock 15 realistic 3D Weapon Finishes or Military Hardware UI Skins.",
 	},
+	{
+		Id = "CodexHunter", Title = "Bestiary Field Scout", Rarity = "Uncommon",
+		StatKey = "CodexDiscovered", Target = 5, Coins = 550, BlackCoins = 6,
+		Accent = Color3.fromRGB(48, 224, 106),
+		Desc = "Discover 5 distinct Zombie or Boss archetypes in the Zombie Codex.",
+	},
+	{
+		Id = "BossCataloger", Title = "Apex Zombie Biologist", Rarity = "Epic",
+		StatKey = "CodexDiscovered", Target = 12, Coins = 1600, BlackCoins = 24,
+		Accent = Color3.fromRGB(242, 68, 102),
+		Desc = "Discover 12 distinct Zombie & Boss archetypes across the campaign.",
+	},
+	{
+		Id = "GiftCollector", Title = "Supply Drop Regular", Rarity = "Uncommon",
+		StatKey = "GiftsClaimed", Target = 2, Coins = 650, BlackCoins = 8,
+		Accent = Color3.fromRGB(255, 214, 48),
+		Desc = "Claim 2 timed Playtime Gift Chests inside the Rewards Hub.",
+	},
+	{
+		Id = "LevelAscendant", Title = "Veteran Survivor Rank", Rarity = "Rare",
+		StatKey = "SurvivorLevel", Target = 5, Coins = 1100, BlackCoins = 14,
+		Accent = Color3.fromRGB(58, 178, 252),
+		Desc = "Reach Survivor Level 5 by eliminating infected hordes.",
+	},
 }
 
 -- =========================================================================
@@ -3862,6 +3886,38 @@ GameConfig.WeaponSkins = {
 		Swatch = Color3.fromRGB(182, 184, 188),
 		Desc = "Satin brushed nickel-steel receiver matched with oiled dark American walnut furniture.",
 	},
+	{
+		Id = "EmeraldArcadeGloss", Name = "Emerald Arcade Gloss", Rarity = "Common",
+		Currency = "Coins", Price = 280,
+		BodyColor = Color3.fromRGB(42, 212, 102), AccentColor = Color3.fromRGB(255, 218, 48),
+		Material = Enum.Material.SmoothPlastic, TrimMaterial = Enum.Material.Neon,
+		Swatch = Color3.fromRGB(46, 224, 106),
+		Desc = "Glossy emerald-green arcade finish accented with gleaming golden sights.",
+	},
+	{
+		Id = "BubblegumPop", Name = "Berry Pop Arcade", Rarity = "Uncommon",
+		Currency = "Coins", Price = 440,
+		BodyColor = Color3.fromRGB(194, 58, 232), AccentColor = Color3.fromRGB(88, 214, 255),
+		Material = Enum.Material.SmoothPlastic, TrimMaterial = Enum.Material.Neon,
+		Swatch = Color3.fromRGB(204, 72, 242),
+		Desc = "Bright berry-magenta gloss housing paired with icy sky-blue highlights.",
+	},
+	{
+		Id = "ToxicSlimeOutline", Name = "Slime Lab Striker", Rarity = "Rare",
+		Currency = "Coins", Price = 680,
+		BodyColor = Color3.fromRGB(64, 234, 72), AccentColor = Color3.fromRGB(18, 20, 26),
+		Material = Enum.Material.SmoothPlastic, TrimMaterial = Enum.Material.Metal,
+		Swatch = Color3.fromRGB(68, 242, 78),
+		Desc = "Vibrant zombie-slime green polymer frame contrasted by jet-black ink hardware.",
+	},
+	{
+		Id = "GoldenCrownTycoon", Name = "Royal Crown Gold", Rarity = "Epic",
+		Currency = "Coins", Price = 960,
+		BodyColor = Color3.fromRGB(246, 192, 34), AccentColor = Color3.fromRGB(242, 46, 72),
+		Material = Enum.Material.Metal, TrimMaterial = Enum.Material.Neon,
+		Swatch = Color3.fromRGB(255, 206, 42),
+		Desc = "Polished royal tycoon gold chassis inlaid with ruby-crimson victory rails.",
+	},
 }
 
 -- =========================================================================
@@ -4068,6 +4124,46 @@ GameConfig.UIThemes = {
 		TextPrimary = Color3.fromRGB(238, 240, 244),
 		Desc = "Zero-reflection bead-blasted stealth aluminum housing with dull titanium-silver numerals.",
 	},
+	{
+		Id = "EmeraldArcade", Name = "Emerald Arcade (Cartoon Classic)", Rarity = "Common",
+		Currency = "Coins", Price = 0,
+		Surface = Color3.fromRGB(42, 212, 102),
+		SurfaceDark = Color3.fromRGB(16, 94, 46),
+		Border = Color3.fromRGB(12, 14, 18),
+		Accent = Color3.fromRGB(255, 214, 48),
+		TextPrimary = Color3.fromRGB(255, 255, 255),
+		Desc = "Signature glossy emerald-green arcade frame with chunky ink outlines and bold gold accents.",
+	},
+	{
+		Id = "RoyalTycoonGold", Name = "Royal Gold Tycoon", Rarity = "Epic",
+		Currency = "Coins", Price = 880,
+		Surface = Color3.fromRGB(238, 178, 36),
+		SurfaceDark = Color3.fromRGB(118, 72, 12),
+		Border = Color3.fromRGB(12, 14, 18),
+		Accent = Color3.fromRGB(255, 242, 128),
+		TextPrimary = Color3.fromRGB(255, 255, 255),
+		Desc = "Gleaming royal gold arcade chassis with rich mahogany recesses and jewel-bright highlights.",
+	},
+	{
+		Id = "CandyPopSimulator", Name = "Berry Pop Simulator", Rarity = "Rare",
+		Currency = "Coins", Price = 650,
+		Surface = Color3.fromRGB(174, 58, 224),
+		SurfaceDark = Color3.fromRGB(78, 22, 112),
+		Border = Color3.fromRGB(12, 14, 18),
+		Accent = Color3.fromRGB(255, 112, 186),
+		TextPrimary = Color3.fromRGB(255, 255, 255),
+		Desc = "Playful vivid berry-violet simulator panels with bubblegum glossy catchlights and bold black ink.",
+	},
+	{
+		Id = "OceanCobaltArcade", Name = "Sky Cobalt Arcade", Rarity = "Rare",
+		Currency = "Coins", Price = 590,
+		Surface = Color3.fromRGB(52, 152, 242),
+		SurfaceDark = Color3.fromRGB(22, 68, 126),
+		Border = Color3.fromRGB(12, 14, 18),
+		Accent = Color3.fromRGB(255, 218, 62),
+		TextPrimary = Color3.fromRGB(255, 255, 255),
+		Desc = "Bright ocean-cobalt glossy panels with high-visibility golden yellow accents and chunky borders.",
+	},
 }
 
 -- =========================================================================
@@ -4174,6 +4270,52 @@ GameConfig.Powerups = {
 		Desc = "Deep-freezes ALL active infected (-55% speed) for 10 seconds!",
 	},
 }
+
+-- =========================================================================
+-- PLAYTIME SURVIVAL GIFTS (Rewards Hub — Live Countdown Gift Chests!)
+-- =========================================================================
+GameConfig.PlaytimeRewards = {
+	{ Id = "Gift_1m", Title = "Starter Supply Box", Seconds = 60, Coins = 250, BlackCoins = 2, ArmorBonus = 15, Rarity = "Common", Color = Color3.fromRGB(58, 214, 108) },
+	{ Id = "Gift_3m", Title = "Outbreak Crate", Seconds = 180, Coins = 450, BlackCoins = 4, ArmorBonus = 25, Rarity = "Uncommon", Color = Color3.fromRGB(58, 178, 245) },
+	{ Id = "Gift_6m", Title = "Tactical Drop", Seconds = 360, Coins = 750, BlackCoins = 6, ArmorBonus = 35, Rarity = "Rare", Color = Color3.fromRGB(162, 82, 245) },
+	{ Id = "Gift_10m", Title = "Fortress Chest", Seconds = 600, Coins = 1200, BlackCoins = 10, ArmorBonus = 50, Rarity = "Epic", Color = Color3.fromRGB(242, 74, 122) },
+	{ Id = "Gift_15m", Title = "Survivor Vault", Seconds = 900, Coins = 1800, BlackCoins = 16, ArmorBonus = 75, Rarity = "Legendary", Color = Color3.fromRGB(255, 188, 36) },
+	{ Id = "Gift_25m", Title = "Apex Mythic Gift", Seconds = 1500, Coins = 3000, BlackCoins = 28, ArmorBonus = 100, Rarity = "Mythical", Color = Color3.fromRGB(255, 76, 152) },
+}
+
+-- =========================================================================
+-- ZOMBIE CODEX / BESTIARY CATALOG (All 20 Zombie & Boss Archetypes!)
+-- =========================================================================
+GameConfig.ZombieCodexOrder = {
+	{ Id = "Walker", DebutWave = 1, DiscoveryCoins = 150, DiscoveryBC = 1, Tier = "Common", Blurb = "Relentless infected shambler. Targets entrances and breaches perimeter walls." },
+	{ Id = "Runner", DebutWave = 2, DiscoveryCoins = 180, DiscoveryBC = 1, Tier = "Uncommon", Blurb = "Fast sprinting infected with aggressive chase speed and rapid claw strikes." },
+	{ Id = "Strong", DebutWave = 3, DiscoveryCoins = 220, DiscoveryBC = 2, Tier = "Uncommon", Blurb = "Armored SWAT enforcer with ballistic resistance and heavy gate damage." },
+	{ Id = "Brute", DebutWave = 4, DiscoveryCoins = 260, DiscoveryBC = 2, Tier = "Rare", Blurb = "Towering armored juggernaut that crushes wooden barricades and shakes the yard." },
+	{ Id = "Elite", DebutWave = 5, DiscoveryCoins = 320, DiscoveryBC = 3, Tier = "Epic", Blurb = "Apex predator infected with rapid attack recovery and lethal damage output." },
+	{ Id = "Explosive", DebutWave = 6, DiscoveryCoins = 280, DiscoveryBC = 2, Tier = "Rare", Blurb = "Volatile bloater packed with unstable pressure sacs that detonate on death!" },
+	{ Id = "Toxic", DebutWave = 7, DiscoveryCoins = 300, DiscoveryBC = 2, Tier = "Rare", Blurb = "Hazmat spitter that leaves corrosive acid pools burning survivors over time." },
+	{ Id = "Mutant", DebutWave = 8, DiscoveryCoins = 350, DiscoveryBC = 3, Tier = "Epic", Blurb = "Bone-plated bull charger that rushes defenses at blinding speed." },
+	{ Id = "FrostStalker", DebutWave = 16, DiscoveryCoins = 380, DiscoveryBC = 3, Tier = "Epic", Blurb = "Cryogenic hunter whose chilling strikes slow survivor movement speed." },
+	{ Id = "VoidWraith", DebutWave = 18, DiscoveryCoins = 420, DiscoveryBC = 4, Tier = "Epic", Blurb = "Phase-shifting rift stalker that blinks forward through defensive crossfire." },
+	{ Id = "PyroJuggernaut", DebutWave = 26, DiscoveryCoins = 480, DiscoveryBC = 4, Tier = "Legendary", Blurb = "Incendiary furnace brute that erupts in molten blasts when shattered." },
+	{ Id = "AetherSentinel", DebutWave = 28, DiscoveryCoins = 520, DiscoveryBC = 5, Tier = "Legendary", Blurb = "Armored cosmic guardian shielded by regenerating Aether barriers." },
+	{ Id = "Boss", DebutWave = 5, DiscoveryCoins = 500, DiscoveryBC = 5, Tier = "Boss", Blurb = "Necro-Titan Overlord leading early siege assaults against the Main Power Core." },
+	{ Id = "Boss_Butcher", DebutWave = 5, DiscoveryCoins = 550, DiscoveryBC = 6, Tier = "Boss", Blurb = "STAGE 1 BOSS — Cleaver-wielding juggernaut that unleashes ground-slam shockwaves." },
+	{ Id = "Boss_Abomination", DebutWave = 10, DiscoveryCoins = 700, DiscoveryBC = 8, Tier = "Boss", Blurb = "STAGE 2 BOSS — Bio-mutated colossus spraying toxic barrages and toxic spawns." },
+	{ Id = "Boss_Warlord", DebutWave = 15, DiscoveryCoins = 900, DiscoveryBC = 10, Tier = "Boss", Blurb = "STAGE 3 BOSS — Shielded armored commander rallying elite reinforcements." },
+	{ Id = "Boss_ApocalypseTitan", DebutWave = 20, DiscoveryCoins = 1200, DiscoveryBC = 14, Tier = "Boss", Blurb = "STAGE 4 BOSS — Enraged titan summoning firestorms and seismic shockwaves." },
+	{ Id = "Boss_OmegaOverlord", DebutWave = 25, DiscoveryCoins = 1500, DiscoveryBC = 18, Tier = "Boss", Blurb = "STAGE 5 BOSS — Cybernetic dreadnought wielding omega plasma storms." },
+	{ Id = "Boss_SingularityEmperor", DebutWave = 30, DiscoveryCoins = 1800, DiscoveryBC = 22, Tier = "Boss", Blurb = "STAGE 6 BOSS — Gravity-warping emperor that pulls survivors toward rift cores." },
+	{ Id = "Boss_AbyssalSovereign", DebutWave = 35, DiscoveryCoins = 2500, DiscoveryBC = 30, Tier = "Boss", Blurb = "STAGE 7 FINAL BOSS — Apex void deity commanding dual cosmic annihilation phases." },
+}
+
+-- Player Level & Rank formula (Matches overhead nameplate: PlayerName [Level X] [Rank Y])
+function GameConfig.ComputeLevelAndRank(careerKills: number): (number, number)
+	local k = math.max(0, math.floor(careerKills or 0))
+	local level = 1 + math.floor(math.sqrt(k / 2))
+	local rank = 1 + math.floor((level - 1) / 5)
+	return level, rank
+end
 
 return GameConfig
 
