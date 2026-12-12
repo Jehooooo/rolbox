@@ -11,17 +11,18 @@
     "round5VanguardFinal": 85,
     "round6HardwareUI": 87,
     "round7OmegaHorizon": 89,
-    "round8IroncladVanguard": 90
+    "round8IroncladVanguard": 90,
+    "rounds9To11CartoonUIOverhaul": 95
   },
-  "lastSavedCloudVersion": 90,
-  "syncStatus": "100_PERCENT_SYNCED_PLAYTESTED_AND_SAVED_IN_CLOUD_V90",
-  "generatedAt": "2026-12-11",
+  "lastSavedCloudVersion": 95,
+  "syncStatus": "100_PERCENT_SYNCED_PLAYTESTED_AND_SAVED_IN_CLOUD_V95",
+  "generatedAt": "2026-12-12",
   "metrics": {
-    "totalScripts": 33,
-    "totalRemotes": 39,
+    "totalScripts": 37,
+    "totalRemotes": 41,
     "weapons": 20,
-    "weaponSkins3D": 26,
-    "militaryUIThemes": 20,
+    "weaponSkins3D": 30,
+    "uiThemes": 24,
     "perkStations": 8,
     "fieldPowerups": 9,
     "turretMaxLevel": 6,
@@ -29,28 +30,30 @@
     "campaignWaves": 35,
     "apocalypseStages": 7,
     "zombieAndBossArchetypes": 20,
+    "playtimeGiftChests": 6,
     "worldEvents": 9,
     "waveMilestones": 12,
-    "tacticalContracts": 28,
+    "tacticalContracts": 32,
     "workspaceParts": 2045,
     "unanchoredParts": 0,
-    "verifierScore": "101/101 PASSED (0 FAILED)",
+    "verifierScore": "115/115 PASSED (0 FAILED)",
     "balanceSimulatorScore": "9/9 INVARIANTS PASSED (Waves 1-40 Solo/Duo/Squad)",
-    "livePlaytestScore": "5/5 R8 + 6/6 R7 + 4/4 R6 E2E PASSED (0 Console Errors)",
+    "livePlaytestScore": "LIVE R9-11 VERIFIED PASS (0 Console Errors)",
     "rbxlxFile": "ZombieWaveDefense.rbxlx",
-    "rbxlxBytes": 1880853
+    "rbxlxBytes": 2001373
   },
-  "rounds6To8SyncedScripts": [
+  "rounds9To11SyncedScripts": [
+    "ReplicatedStorage/Shared/IconArtFactory",
     "ReplicatedStorage/Shared/TacticalUIKit",
     "ReplicatedStorage/Shared/GameConfig",
-    "ReplicatedStorage/Shared/WeaponIconFactory",
+    "ServerScriptService/RewardsAndCodexService",
     "ServerScriptService/GameManager",
-    "ServerScriptService/WeaponService",
-    "ServerScriptService/PowerupService",
     "ServerScriptService/ZombieService",
-    "ServerScriptService/TurretService",
-    "ServerScriptService/DefenseUpgradeService",
+    "ServerScriptService/CosmeticService",
+    "ServerScriptService/DataService",
     "StarterPlayer/StarterPlayerScripts/HUDController",
+    "StarterPlayer/StarterPlayerScripts/ZombiesIndexUI",
+    "StarterPlayer/StarterPlayerScripts/RewardsHubUI",
     "StarterPlayer/StarterPlayerScripts/ShopUI",
     "StarterPlayer/StarterPlayerScripts/DefenseUI",
     "StarterPlayer/StarterPlayerScripts/BlackMarketUI",
@@ -59,12 +62,11 @@
     "StarterPlayer/StarterPlayerScripts/MilestoneAndEventUI",
     "StarterPlayer/StarterPlayerScripts/TacticalRadar",
     "StarterPlayer/StarterPlayerScripts/WeaponClient",
-    "StarterPlayer/StarterPlayerScripts/WeaponAnimController"
+    "StarterPlayer/StarterPlayerScripts/SprintController"
   ],
   "studioHealth": {
     "mode": "Edit",
-    "serverMemoryMB": 459,
-    "consoleErrors": 0,
-    "notesSaved": true
+    "serverMemoryMB": 467,
+    "consoleErrors": 0
   }
 }
