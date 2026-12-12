@@ -285,20 +285,20 @@ local function makeMotor(name: string, part0: BasePart, part1: BasePart, c0: CFr
 	return m
 end
 
--- Clean Roblox-native floating zombie health bar with distinct threat tags (Strong / Heavy / Special / ELITE / Boss)
-local function createHealthBar(head: BasePart, displayName: string, zombieType: string, scale: number): Frame
+-- Clean Bold Chunky Cartoon Overhead Zombie Nameplate & Neon-Green/Red HP Bar (Exact Image-2 Style!)
+local function createHealthBar(head: BasePart, displayName: string, zombieType: string, scale: number, wave: number?): Frame
 	local isBoss = isBossType(zombieType)
 	local isElite = (zombieType == "Elite")
-	local isSpecial = (zombieType == "Explosive" or zombieType == "Toxic" or zombieType == "Mutant")
-	local hasTag = isBoss or isElite or isSpecial or zombieType == "Brute" or zombieType == "Strong"
+	local isSpecial = (zombieType == "Explosive" or zombieType == "Toxic" or zombieType == "Mutant" or zombieType == "FrostStalker" or zombieType == "VoidWraith" or zombieType == "PyroJuggernaut" or zombieType == "AetherSentinel")
+	local lvlNum = math.max(1, math.floor(wave or 1))
 
 	local billboard = Instance.new("BillboardGui")
 	billboard.Name = "HealthBar"
 	billboard.Adornee = head
-	billboard.Size = isBoss and UDim2.fromOffset(152, 34) or ((isElite or isSpecial) and UDim2.fromOffset(116, 28) or (hasTag and UDim2.fromOffset(88, 24) or UDim2.fromOffset(66, 18)))
-	billboard.StudsOffset = Vector3.new(0, 1.44 * scale, 0)
+	billboard.Size = isBoss and UDim2.fromOffset(220, 48) or ((isElite or isSpecial) and UDim2.fromOffset(172, 40) or UDim2.fromOffset(144, 36))
+	billboard.StudsOffset = Vector3.new(0, 1.56 * scale, 0)
 	billboard.AlwaysOnTop = false
-	billboard.MaxDistance = isBoss and 190 or ((isElite or isSpecial) and 130 or 90)
+	billboard.MaxDistance = isBoss and 210 or ((isElite or isSpecial) and 140 or 98)
 	billboard.Parent = head
 
 	local container = Instance.new("Frame")
@@ -307,45 +307,42 @@ local function createHealthBar(head: BasePart, displayName: string, zombieType: 
 	container.Parent = billboard
 
 	local cfg = GameConfig.Zombies[zombieType]
-	local accent = (cfg and cfg.AccentColor) or Color3.fromRGB(230, 175, 255)
+	local accent = (cfg and cfg.AccentColor) or Color3.fromRGB(255, 214, 62)
 
-	if hasTag then
-		local title = Instance.new("TextLabel")
-		title.Size = UDim2.new(1, 0, 0, 13)
-		title.BackgroundTransparency = 1
-		title.Font = Enum.Font.GothamBold
-		if isBoss then
-			title.Text = "BOSS • " .. string.upper(displayName)
-			title.TextColor3 = accent
-		elseif isElite then
-			title.Text = "ELITE • " .. displayName
-			title.TextColor3 = Color3.fromRGB(255, 118, 138)
-		elseif zombieType == "Explosive" then
-			title.Text = "VOLATILE BLOATER"
-			title.TextColor3 = Color3.fromRGB(255, 132, 48)
-		elseif zombieType == "Toxic" then
-			title.Text = "CORROSIVE SPITTER"
-			title.TextColor3 = Color3.fromRGB(122, 255, 86)
-		elseif zombieType == "Mutant" then
-			title.Text = "BONE CHARGER"
-			title.TextColor3 = Color3.fromRGB(255, 198, 72)
-		elseif zombieType == "Brute" then
-			title.Text = "HEAVY BRUTE"
-			title.TextColor3 = Color3.fromRGB(255, 186, 98)
-		else
-			title.Text = "ARMORED"
-			title.TextColor3 = Color3.fromRGB(242, 212, 118)
-		end
-		title.TextStrokeTransparency = 0.35
-		title.TextSize = isBoss and 11 or 10
-		title.Parent = container
+	-- Bold white FredokaOne nameplate with thick pure-black UIStroke: e.g. "Walker (Lvl. 1)" or "The Butcher [BOSS]"
+	local title = Instance.new("TextLabel")
+	title.Name = "ZombieTitle"
+	title.Size = UDim2.new(1, 0, 0, isBoss and 24 or 20)
+	title.BackgroundTransparency = 1
+	title.Font = Enum.Font.FredokaOne
+	if isBoss then
+		title.Text = string.format("%s [BOSS Lv.%d]", displayName, lvlNum)
+		title.TextColor3 = accent
+	elseif isElite then
+		title.Text = string.format("%s (Lvl. %d)", displayName, lvlNum)
+		title.TextColor3 = Color3.fromRGB(255, 198, 206)
+	else
+		title.Text = string.format("%s (Lvl. %d)", displayName, lvlNum)
+		title.TextColor3 = Color3.fromRGB(255, 255, 255)
 	end
+	title.TextSize = isBoss and 18 or 15
+	title.Parent = container
+	local titleStroke = Instance.new("UIStroke")
+	titleStroke.Color = Color3.fromRGB(10, 12, 16)
+	titleStroke.Thickness = isBoss and 2.8 or 2.4
+	titleStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Contextual
+	titleStroke.LineJoinMode = Enum.LineJoinMode.Round
+	titleStroke.Parent = title
 
+	-- Vivid Red missing-HP trough + Vivid Neon-Green Fill with thick pure-black outline (exact Image 2!)
 	local bg = Instance.new("Frame")
-	bg.Size = isBoss and UDim2.new(1, 0, 0, 10) or ((isElite or isSpecial) and UDim2.new(1, 0, 0, 8) or UDim2.new(1, 0, 0, 7))
-	bg.Position = hasTag and UDim2.new(0, 0, 0, 15) or UDim2.new(0, 0, 0.5, -3)
-	bg.BackgroundColor3 = Color3.fromRGB(25, 27, 29)
+	bg.Name = "BarBg"
+	bg.AnchorPoint = Vector2.new(0.5, 0)
+	bg.Size = isBoss and UDim2.new(0.92, 0, 0, 15) or UDim2.new(0.76, 0, 0, 11)
+	bg.Position = UDim2.new(0.5, 0, 0, isBoss and 26 or 21)
+	bg.BackgroundColor3 = Color3.fromRGB(232, 34, 34)
 	bg.BorderSizePixel = 0
+	bg.ClipsDescendants = true
 	bg.Parent = container
 
 	local corner = Instance.new("UICorner")
@@ -353,25 +350,25 @@ local function createHealthBar(head: BasePart, displayName: string, zombieType: 
 	corner.Parent = bg
 
 	local stroke = Instance.new("UIStroke")
-	stroke.Color = isBoss and accent
-		or (isElite and Color3.fromRGB(235, 68, 96)
-		or (zombieType == "Explosive" and Color3.fromRGB(255, 118, 36)
-		or (zombieType == "Toxic" and Color3.fromRGB(115, 255, 72)
-		or (zombieType == "Mutant" and Color3.fromRGB(255, 188, 52) or Color3.fromRGB(64, 68, 74)))))
-	stroke.Thickness = 1
+	stroke.Color = Color3.fromRGB(10, 12, 16)
+	stroke.Thickness = isBoss and 2.8 or 2.2
+	stroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 	stroke.Parent = bg
 
 	local fill = Instance.new("Frame")
 	fill.Name = "Fill"
 	fill.Size = UDim2.fromScale(1, 1)
-	fill.BackgroundColor3 = isBoss and accent
-		or (isElite and Color3.fromRGB(235, 64, 92) or Color3.fromRGB(58, 196, 108))
+	fill.BackgroundColor3 = Color3.fromRGB(28, 232, 46)
 	fill.BorderSizePixel = 0
 	fill.Parent = bg
 
-	local fillCorner = Instance.new("UICorner")
-	fillCorner.CornerRadius = UDim.new(0, 3)
-	fillCorner.Parent = fill
+	local gloss = Instance.new("Frame")
+	gloss.Size = UDim2.new(1, 0, 0, 3)
+	gloss.BackgroundColor3 = Color3.new(1, 1, 1)
+	gloss.BackgroundTransparency = 0.72
+	gloss.BorderSizePixel = 0
+	gloss.ZIndex = 3
+	gloss.Parent = bg
 
 	return fill
 end
@@ -1752,7 +1749,7 @@ local function buildZombieRig(zombieType: string, wave: number, spawnCFrame: CFr
 	humanoid.Parent = model
 
 	model.PrimaryPart = root
-	local fill = createHealthBar(head, cfg.Name, zombieType, s)
+	local fill = createHealthBar(head, cfg.Name, zombieType, s, wave)
 
 	-- Positional ambient groan emitter in the head (longer audible reach for Elite/Boss)
 	local groanSound = Instance.new("Sound")
@@ -1931,15 +1928,7 @@ local function updateHealthBarUI(z: ActiveZombie)
 	end
 	local ratio = math.clamp(z.Humanoid.Health / math.max(1, z.Humanoid.MaxHealth), 0, 1)
 	z.HealthBarFill.Size = UDim2.fromScale(ratio, 1)
-	if not z.IsBoss and z.ZombieType ~= "Elite" then
-		if ratio > 0.55 then
-			z.HealthBarFill.BackgroundColor3 = Color3.fromRGB(58, 196, 108)
-		elseif ratio > 0.25 then
-			z.HealthBarFill.BackgroundColor3 = Color3.fromRGB(232, 168, 48)
-		else
-			z.HealthBarFill.BackgroundColor3 = Color3.fromRGB(218, 62, 62)
-		end
-	end
+	z.HealthBarFill.BackgroundColor3 = Color3.fromRGB(28, 232, 46)
 end
 
 local function flashZombieHit(z: ActiveZombie)
@@ -2977,6 +2966,7 @@ local function broadcastLiveBossState(now: number)
 		local warnText = (now < topBoss.AbilityWarningUntil) and topBoss.AbilityWarning or ""
 		bossStateRemote:FireAllClients({
 			Active = true,
+			BossType = topBoss.ZombieType,
 			Name = cfg.Name or topBoss.ZombieType,
 			Subtitle = cfg.Subtitle or "Campaign Boss",
 			HP = math.max(0, math.floor(topBoss.Humanoid.Health)),
