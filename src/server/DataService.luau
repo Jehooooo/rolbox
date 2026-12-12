@@ -38,8 +38,8 @@ local function makeDefaultProfile(): SurvivorProfile
 		CompletedContracts = {},
 		OwnedWeaponSkins = { "Standard" },
 		EquippedWeaponSkin = "Standard",
-		OwnedUIThemes = { "TacticalCharcoal" },
-		EquippedUITheme = "TacticalCharcoal",
+		OwnedUIThemes = { "TacticalCharcoal", "EmeraldArcade" },
+		EquippedUITheme = "EmeraldArcade",
 		BestWave = 0,
 		CareerKills = 0,
 		Title = "SURVIVOR",
@@ -118,7 +118,7 @@ function DataService.LoadPlayer(player: Player): SurvivorProfile
 				prof.EquippedWeaponSkin = raw.EquippedWeaponSkin
 			end
 			if typeof(raw.OwnedUIThemes) == "table" then
-				local seenT: { [string]: boolean } = { TacticalCharcoal = true }
+				local seenT: { [string]: boolean } = { TacticalCharcoal = true, EmeraldArcade = true }
 				for _, tid in ipairs(raw.OwnedUIThemes) do
 					if typeof(tid) == "string" and not seenT[tid] then
 						seenT[tid] = true
