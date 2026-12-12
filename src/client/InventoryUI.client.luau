@@ -36,8 +36,8 @@ local profileState = { BestWave = 0, CareerKills = 0, BlackCoins = 0, Title = "S
 local contractsList: { any } = {}
 local ownedSkinsMap: { [string]: boolean } = { Standard = true }
 local equippedSkinId = "Standard"
-local ownedThemesMap: { [string]: boolean } = { TacticalCharcoal = true }
-local equippedThemeId = "TacticalCharcoal"
+local ownedThemesMap: { [string]: boolean } = { TacticalCharcoal = true, EmeraldArcade = true }
+local equippedThemeId = "EmeraldArcade"
 local activeTab = "Arsenal" -- "Arsenal" | "Contracts" | "Skins"
 local skinsFilter = "All" -- "All" | "Weapons" | "Themes"
 local previewSkinId = "Standard"
@@ -107,15 +107,16 @@ local modalTopBar = loadoutChassis.TopAccent or Instance.new("Frame")
 modalTopBar.Name = "LoadoutTopAccent"
 
 local titleLbl = Instance.new("TextLabel")
-titleLbl.Position = UDim2.new(0, 22, 0, 14)
-titleLbl.Size = UDim2.new(0.55, 0, 0, 26)
+titleLbl.Position = UDim2.new(0, 22, 0, 10)
+titleLbl.Size = UDim2.new(0.65, 0, 0, 32)
 titleLbl.BackgroundTransparency = 1
-titleLbl.Font = Enum.Font.GothamBlack
-titleLbl.Text = "TACTICAL ARSENAL & SURVIVOR PROFILE"
-titleLbl.TextColor3 = Color3.fromRGB(242, 246, 252)
-titleLbl.TextSize = 18
+titleLbl.Text = "INVENTORY, TASKS & SKINS"
+titleLbl.TextColor3 = Color3.new(1, 1, 1)
+titleLbl.TextSize = 24
 titleLbl.TextXAlignment = Enum.TextXAlignment.Left
 titleLbl.Parent = modal
+TacticalUIKit.StyleText(titleLbl, 2.8, Color3.new(1, 1, 1))
+TacticalUIKit.CreateCartoonDivider(modal, 44, 10)
 
 local closeBtn = Instance.new("TextButton")
 closeBtn.AnchorPoint = Vector2.new(1, 0)
@@ -175,7 +176,7 @@ tabContractsBtn.Size = UDim2.fromOffset(196, 26)
 tabContractsBtn.BackgroundColor3 = Color3.fromRGB(32, 36, 44)
 tabContractsBtn.BorderSizePixel = 0
 tabContractsBtn.Font = Enum.Font.GothamBlack
-tabContractsBtn.Text = "TACTICAL CONTRACTS (0/28)"
+tabContractsBtn.Text = "TACTICAL CONTRACTS (0/32)"
 tabContractsBtn.TextColor3 = Color3.fromRGB(186, 196, 210)
 tabContractsBtn.TextSize = 11
 tabContractsBtn.Parent = tabRow
@@ -188,7 +189,7 @@ tabSkinsBtn.Size = UDim2.fromOffset(204, 26)
 tabSkinsBtn.BackgroundColor3 = Color3.fromRGB(32, 36, 44)
 tabSkinsBtn.BorderSizePixel = 0
 tabSkinsBtn.Font = Enum.Font.GothamBlack
-tabSkinsBtn.Text = "SKINS & UI THEMES (46)"
+tabSkinsBtn.Text = "SKINS & UI THEMES (54)"
 tabSkinsBtn.TextColor3 = Color3.fromRGB(186, 196, 210)
 tabSkinsBtn.TextSize = 11
 tabSkinsBtn.Parent = tabRow
@@ -723,6 +724,12 @@ localPlayer:GetAttributeChangedSignal("LoadoutOpen"):Connect(function()
 		localPlayer:SetAttribute("ShopOpen", false)
 		localPlayer:SetAttribute("BlackMarketOpen", false)
 		localPlayer:SetAttribute("DefenseUIOpen", false)
+		localPlayer:SetAttribute("ZombieCodexOpen", false)
+		localPlayer:SetAttribute("RewardsHubOpen", false)
+		local reqTab = localPlayer:GetAttribute("LoadoutTab")
+		if reqTab == "Contracts" or reqTab == "Skins" or reqTab == "Arsenal" then
+			activeTab = reqTab
+		end
 	end
 	modal.Visible = isOpen
 	if isOpen then
@@ -818,7 +825,11 @@ localPlayer:GetAttributeChangedSignal("EquippedUITheme"):Connect(function()
 	if typeof(tid) == "string" and tid ~= "" then applyLoadoutTheme(tid) end
 end)
 local initInvTheme = localPlayer:GetAttribute("EquippedUITheme")
-if typeof(initInvTheme) == "string" and initInvTheme ~= "" then applyLoadoutTheme(initInvTheme) end
+if typeof(initInvTheme) == "string" and initInvTheme ~= "" then
+	applyLoadoutTheme(initInvTheme)
+else
+	applyLoadoutTheme("EmeraldArcade")
+end
 
 profileRemote.OnClientEvent:Connect(function(prof)
 	if typeof(prof) ~= "table" then return end
