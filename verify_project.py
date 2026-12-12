@@ -18,11 +18,12 @@ SRC_DIR = ROOT_DIR / "src"
 RBXLX_PATH = ROOT_DIR / "ZombieWaveDefense.rbxlx"
 
 EXPECTED_FILES = {
-    # Shared (3)
+    # Shared (4)
     "shared/GameConfig.luau",
+    "shared/IconArtFactory.luau",
     "shared/TacticalUIKit.luau",
     "shared/WeaponIconFactory.luau",
-    # Server (17)
+    # Server (18)
     "server/AchievementService.luau",
     "server/BaseEvolutionService.luau",
     "server/BaseExpansionService.luau",
@@ -35,17 +36,19 @@ EXPECTED_FILES = {
     "server/LootService.luau",
     "server/MilestoneService.luau",
     "server/PowerupService.luau",
+    "server/RewardsAndCodexService.luau",
     "server/TurretService.luau",
     "server/UpgradeChoiceService.luau",
     "server/WeaponService.luau",
     "server/WorldEventService.luau",
     "server/ZombieService.luau",
-    # Client (13: 12 LocalScripts + WeaponAudio shared module)
+    # Client (15: 14 LocalScripts + WeaponAudio shared module)
     "client/BlackMarketUI.client.luau",
     "client/DefenseUI.client.luau",
     "client/HUDController.client.luau",
     "client/InventoryUI.client.luau",
     "client/MilestoneAndEventUI.client.luau",
+    "client/RewardsHubUI.client.luau",
     "client/ShopUI.client.luau",
     "client/SprintController.client.luau",
     "client/TacticalRadar.client.luau",
@@ -54,6 +57,7 @@ EXPECTED_FILES = {
     "client/WeaponAudio.luau",
     "client/WeaponClient.client.luau",
     "client/WeatherController.client.luau",
+    "client/ZombiesIndexUI.client.luau",
 }
 
 ALL_WEAPONS = [
@@ -393,8 +397,8 @@ def verify_all(check_rbxlx: bool = True) -> int:
     declared_events = set(re.findall(r'"([^"]+)"', ev_block_match.group(1))) if ev_block_match else set()
     declared_funcs = set(re.findall(r'FindFirstChild\("([^"]+)"\)\s+then\s+local fn = Instance\.new\("RemoteFunction"\)', gm))
     all_declared_remotes = declared_events | declared_funcs
-    t.check(len(declared_events) == 33 and len(declared_funcs) == 6,
-            f"GameManager declares 33 RemoteEvents & 6 RemoteFunctions (found {len(declared_events)} / {len(declared_funcs)})")
+    t.check(len(declared_events) == 34 and len(declared_funcs) == 7,
+            f"GameManager declares 34 RemoteEvents & 7 RemoteFunctions (found {len(declared_events)} / {len(declared_funcs)})")
 
     waited_remotes: dict[str, list[str]] = {}
     for rel, code in sources.items():
@@ -599,8 +603,8 @@ def verify_all(check_rbxlx: bool = True) -> int:
     inv_ui = sources["client/InventoryUI.client.luau"]
     mile_ui = sources["client/MilestoneAndEventUI.client.luau"]
     contract_ids = re.findall(r'Id\s*=\s*"(\w+)",\s*Title\s*=', gc[gc.find("GameConfig.Contracts"):gc.find("GameConfig.WeaponSkins")])
-    t.check(len(contract_ids) == 28 and len(set(contract_ids)) == 28,
-            f"GameConfig.Contracts defines 28 unique Tactical Contracts (found {len(contract_ids)})",
+    t.check(len(contract_ids) == 32 and len(set(contract_ids)) == 32,
+            f"GameConfig.Contracts defines 32 unique Tactical Contracts (found {len(contract_ids)})",
             str(contract_ids))
     t.check("CompletedContracts" in ds and "MarkContractCompleted" in ds,
             "DataService persists CompletedContracts backward-compatibly")
@@ -619,8 +623,8 @@ def verify_all(check_rbxlx: bool = True) -> int:
     theme_ids = re.findall(r'Id\s*=\s*"(\w+)",\s*Name\s*=', gc[gc.find("GameConfig.UIThemes"):gc.find("GameConfig.Perks")])
     perk_ids = re.findall(r'Id\s*=\s*"(\w+)",\s*Name\s*=', gc[gc.find("GameConfig.Perks"):gc.find("GameConfig.Powerups")])
     powerup_ids = re.findall(r'Id\s*=\s*"(\w+)",\s*Name\s*=', gc[gc.find("GameConfig.Powerups"):])
-    t.check(len(skin_ids) == 26 and len(set(skin_ids)) == 26, f"GameConfig.WeaponSkins defines 26 unique 3D Weapon Skins (found {len(skin_ids)})")
-    t.check(len(theme_ids) == 20 and len(set(theme_ids)) == 20, f"GameConfig.UIThemes defines 20 realistic matte Military UI Themes (found {len(theme_ids)})")
+    t.check(len(skin_ids) == 30 and len(set(skin_ids)) == 30, f"GameConfig.WeaponSkins defines 30 unique 3D Weapon Skins (found {len(skin_ids)})")
+    t.check(len(theme_ids) == 24 and len(set(theme_ids)) == 24, f"GameConfig.UIThemes defines 24 Military & Cartoon Arcade UI Themes (found {len(theme_ids)})")
     t.check(len(perk_ids) == 8 and len(set(perk_ids)) == 8, f"GameConfig.Perks defines 8 Compound Perk Machines (found {len(perk_ids)})")
     t.check(len(powerup_ids) == 9 and len(set(powerup_ids)) == 9, f"GameConfig.Powerups defines 9 Tactical Field Power-Ups (found {len(powerup_ids)})")
     t.check('"PyroJuggernaut", "AetherSentinel"' in gc[gc.find("BuildWaveQueue"):gc.find("GetHealthScale")],
@@ -658,8 +662,8 @@ def verify_all(check_rbxlx: bool = True) -> int:
             "ZombieService implements Stage 6 & Stage 7 enemies + Wave 30 Emperor & Wave 35 Boss_AbyssalSovereign")
     t.check("ExecuteBonus" in ucs_src and "FrostShatter" in ucs_src and "ChainThermal" in ucs_src and "ArmorSiphon" in ucs_src and "ValkyrieProtocol" in ucs_src and "CryoNova" in ucs_src and "ArmorRegenRate" in ucs_src,
             "UpgradeChoiceService computes all Roguelike upgrade modifiers across all 60 cards")
-    t.check("ARSENAL (20 WEAPONS)" in inv_ui and "TACTICAL CONTRACTS (0/28)" in inv_ui and "SKINS & UI THEMES (46)" in inv_ui,
-            "InventoryUI exposes 20 Weapons, 28 Tactical Contracts & 46 Cosmetics (26 3D Skins + 20 Matte UI Themes)")
+    t.check("ARSENAL (20 WEAPONS)" in inv_ui and "TACTICAL CONTRACTS (0/32)" in inv_ui and "SKINS & UI THEMES (54)" in inv_ui,
+            "InventoryUI exposes 20 Weapons, 32 Tactical Contracts & 54 Cosmetics (30 3D Skins + 24 UI Themes)")
     t.check("Enum.KeyCode.Zero" in wc and "Enum.KeyCode.Minus" in wc and "BarrettM82" in wc and "AegisValkyrie" in wc,
             "WeaponClient binds [9] ScarHeavy, [-] BarrettM82 & [0] Mythical cycler across all 10 Mythicals")
     t.check("TacticalCompass" in hud and "BearingTape" in hud and "HeadingBox" in hud,
@@ -679,6 +683,38 @@ def verify_all(check_rbxlx: bool = True) -> int:
             "ValkyrieProtocol cheat-death burst, CryoNova frost pulse & WorldEventsTriggered contract wired")
     malformed_fn = [rel for rel, src in sources.items() if re.search(r"\blocal\s+function\s*(?:--|\r?\n|\blocal\b)", src)]
     t.check(len(malformed_fn) == 0, f"Zero malformed 'local function' declarations across all {len(sources)} scripts", str(malformed_fn))
+
+    print("\n=== 5D. ROUNDS 9–10 VIBRANT CHUNKY CARTOON UI OVERHAUL CHECKS ===")
+    icon_src = sources["shared/IconArtFactory.luau"]
+    rcs_src = sources["server/RewardsAndCodexService.luau"]
+    zidx_src = sources["client/ZombiesIndexUI.client.luau"]
+    rhub_src = sources["client/RewardsHubUI.client.luau"]
+    t.check("CreateDockIcon" in icon_src and "CreateZombieHead" in icon_src and "CreateVectorIcon" in icon_src,
+            "IconArtFactory provides all 7 3D Dock Icons, 20 Zombie Portrait Heads & Rhos-style Outlined 2D Icons")
+    t.check("ApplyCheckerBg" in uikit_src and "ApplyGlossyPill" in uikit_src and "CreateDockTile" in uikit_src and "StyleText" in uikit_src and "ApplyChunkyHPBar" in uikit_src,
+            "TacticalUIKit implements Checkered Tiles, Glossy 3D Pills, FredokaOne Outlines & Chunky Green/Red HP Bars")
+    t.check("LeftActionDock" in hud and "GlossyCurrencyStack" in hud and "QuickUpgradeButton" in hud and "BossEntranceSplash" in hud,
+            "HUDController mounts Left 7-Tile Checkered Dock, Glossy Currency/Upgrade Stack & 3D Boss Entrance Splash")
+    t.check("SurvivorNameplate" in gm and "ComputeLevelAndRank" in gc and "RewardsAndCodexService" in gm,
+            "GameManager attaches overhead [Level X] [Rank Y] green/red Nameplates & wires RewardsAndCodexService")
+    t.check("ZombieTitle" in zs and "(Lvl. %d)" in zs and "Color3.fromRGB(28, 232, 46)" in zs and "Color3.fromRGB(232, 34, 34)" in zs,
+            "ZombieService renders bold FredokaOne (Lvl. X) nameplates & vivid green-over-red HP bars")
+    t.check("ClaimPlaytimeGift" in rcs_src and "ClaimCodexReward" in rcs_src and "RecordZombieKill" in rcs_src,
+            "RewardsAndCodexService handles server-authoritative Playtime Gifts (6) & Zombie Codex Discovery Rewards (20)")
+    t.check("ZOMBIE CODEX" in zidx_src and "CreateZombieHead" in zidx_src and "ZombieCodexOpen" in zidx_src,
+            "ZombiesIndexUI renders searchable 20-Archetype 3D Bestiary with live discovery claims")
+    t.check("REWARDS & GIFTS" in rhub_src and "Playtime Gifts (6)" in rhub_src and "Wave Milestones (12)" in rhub_src,
+            "RewardsHubUI renders live Playtime Gift countdown chests & all 12 Wave Milestones")
+    t.check("QuickShopSwitchBtn" in def_ui and "DefenseTargetStrip" in def_ui and "OpenBlackMarketQuickBtn" in shop_ui,
+            "DefenseUI has UPGRADES quick station tabs + Shop switcher & ShopUI has Black Market quick jump")
+    t.check("EmeraldArcade" in gc and "RoyalTycoonGold" in gc and "CandyPopSimulator" in gc and "OceanCobaltArcade" in gc,
+            "GameConfig.UIThemes adds 4 vibrant Cartoon Arcade UI themes (EmeraldArcade default + 23 alternates)")
+    t.check("EmeraldArcadeGloss" in gc and "BubblegumPop" in gc and "ToxicSlimeOutline" in gc and "GoldenCrownTycoon" in gc,
+            "GameConfig.WeaponSkins adds 4 glossy Cartoon 3D Weapon Skins (30 total skins)")
+    t.check("CodexHunter" in gc and "BossCataloger" in gc and "GiftCollector" in gc and "LevelAscendant" in gc,
+            "GameConfig.Contracts adds 4 Codex/Gifts/Level contracts (32 total contracts) wired into GameManager")
+    t.check("ApplyCheckerBg" in shop_ui and "ApplyChunkyHPBar" in def_ui and "AttachButtonJuice" in uc_ui,
+            "Round 11 Card Polish: Checkered ShopUI icon bays, Chunky Green/Red DefenseUI HP bars & bouncy Draft cards")
 
     if check_rbxlx:
         print("\n=== 6. ZOMBIEWAVEDEFENSE.RBXLX XML & BUILD PARITY ===")
