@@ -21,7 +21,7 @@ local SPRINT_SPEED = GameConfig.Movement.SprintSpeed
 local DEFAULT_FOV = GameConfig.Movement.DefaultFOV
 local SPRINT_FOV = GameConfig.Movement.SprintFOV
 
-local MODAL_ATTRIBUTES = { "ShopOpen", "DefenseUIOpen", "BlackMarketOpen", "UpgradeDraftOpen", "LoadoutOpen", "NoteOpen" }
+local MODAL_ATTRIBUTES = { "ShopOpen", "DefenseUIOpen", "BlackMarketOpen", "UpgradeDraftOpen", "LoadoutOpen", "NoteOpen", "ZombieCodexOpen", "RewardsHubOpen" }
 local function isAnyModalOpen(): boolean
 	for _, attr in ipairs(MODAL_ATTRIBUTES) do
 		if localPlayer:GetAttribute(attr) == true then
