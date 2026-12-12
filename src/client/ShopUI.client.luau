@@ -151,43 +151,59 @@ headerDivider.Parent = header
 
 local titleLabel = Instance.new("TextLabel")
 titleLabel.Position = UDim2.new(0, 16, 0, 0)
-titleLabel.Size = UDim2.new(0.5, 0, 1, 0)
+titleLabel.Size = UDim2.new(0.42, 0, 1, 0)
 titleLabel.BackgroundTransparency = 1
-titleLabel.Font = Enum.Font.GothamBold
-titleLabel.Text = "Armory & Upgrades"
-titleLabel.TextColor3 = COLOR_TEXT_PRIMARY
-titleLabel.TextSize = 16
+titleLabel.Font = Enum.Font.FredokaOne
+titleLabel.Text = "GUNS & STORE"
+titleLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+titleLabel.TextSize = 24
 titleLabel.TextXAlignment = Enum.TextXAlignment.Left
 titleLabel.Parent = header
+TacticalUIKit.StyleText(titleLabel, 2.6, Color3.fromRGB(255, 255, 255))
+
+local bmJumpBtn = Instance.new("TextButton")
+bmJumpBtn.Name = "OpenBlackMarketQuickBtn"
+bmJumpBtn.AnchorPoint = Vector2.new(1, 0.5)
+bmJumpBtn.Position = UDim2.new(1, -186, 0.5, 0)
+bmJumpBtn.Size = UDim2.fromOffset(124, 30)
+bmJumpBtn.Text = "Black Market"
+bmJumpBtn.TextColor3 = Color3.fromRGB(255, 224, 86)
+bmJumpBtn.TextSize = 14
+bmJumpBtn.ZIndex = 4
+bmJumpBtn.Parent = header
+TacticalUIKit.ApplyGlossyPill(bmJumpBtn, Color3.fromRGB(142, 34, 184), 2.4, 8)
+TacticalUIKit.StyleText(bmJumpBtn, 2.0, Color3.fromRGB(255, 224, 86))
+bmJumpBtn.MouseButton1Click:Connect(function()
+	localPlayer:SetAttribute("ShopOpen", false)
+	localPlayer:SetAttribute("BlackMarketOpen", true)
+end)
 
 local shopCoinsLabel = Instance.new("TextLabel")
 shopCoinsLabel.AnchorPoint = Vector2.new(1, 0.5)
 shopCoinsLabel.Position = UDim2.new(1, -54, 0.5, 0)
-shopCoinsLabel.Size = UDim2.fromOffset(124, 26)
-shopCoinsLabel.BackgroundColor3 = COLOR_ICON_BG
+shopCoinsLabel.Size = UDim2.fromOffset(124, 30)
+shopCoinsLabel.BackgroundColor3 = Color3.fromRGB(46, 224, 106)
 shopCoinsLabel.BorderSizePixel = 0
-shopCoinsLabel.Font = Enum.Font.GothamBold
+shopCoinsLabel.Font = Enum.Font.FredokaOne
 shopCoinsLabel.Text = "Coins: 60"
-shopCoinsLabel.TextColor3 = COLOR_GOLD
-shopCoinsLabel.TextSize = 13
+shopCoinsLabel.TextColor3 = Color3.new(1, 1, 1)
+shopCoinsLabel.TextSize = 15
 shopCoinsLabel.Parent = header
-addCorner(shopCoinsLabel, 5)
-addStroke(shopCoinsLabel, COLOR_BORDER_SUBTLE, 1, 0.25)
+TacticalUIKit.ApplyGlossyPill(shopCoinsLabel, Color3.fromRGB(46, 224, 106), 2.4, 8)
+TacticalUIKit.StyleText(shopCoinsLabel, 2.0, Color3.new(1, 1, 1))
 
 local closeBtn = Instance.new("TextButton")
 closeBtn.AnchorPoint = Vector2.new(1, 0.5)
 closeBtn.Position = UDim2.new(1, -12, 0.5, 0)
-closeBtn.Size = UDim2.fromOffset(30, 30)
-closeBtn.BackgroundColor3 = Color3.fromRGB(48, 52, 58)
-closeBtn.BorderSizePixel = 0
-closeBtn.Font = Enum.Font.GothamBold
+closeBtn.Size = UDim2.fromOffset(34, 32)
 closeBtn.Text = "X"
-closeBtn.TextColor3 = COLOR_TEXT_PRIMARY
-closeBtn.TextSize = 13
-closeBtn.AutoButtonColor = true
+closeBtn.TextColor3 = Color3.new(1, 1, 1)
+closeBtn.TextSize = 18
+closeBtn.AutoButtonColor = false
 closeBtn.Parent = header
-addCorner(closeBtn, 5)
-TacticalUIKit.ApplyTacticalButton(closeBtn)
+TacticalUIKit.ApplyGlossyPill(closeBtn, Color3.fromRGB(242, 46, 62), 2.6, 8)
+TacticalUIKit.StyleText(closeBtn, 2.2, Color3.new(1, 1, 1))
+TacticalUIKit.CreateCartoonDivider(modal, 48, 8)
 
 closeBtn.MouseButton1Click:Connect(function()
 	localPlayer:SetAttribute("ShopOpen", false)
@@ -329,35 +345,43 @@ for order, item in ipairs(GameConfig.ShopItems) do
 	addStroke(tile, COLOR_BORDER_SUBTLE, 1, 0.22)
 	TacticalUIKit.ApplyCardPlate(tile)
 
-	-- Native 3D ViewportFrame preview box (recessed dark bay)
+	-- Native 3D ViewportFrame preview box with vibrant 2-tone checkered cartoon backdrop (Image 1 Style!)
 	local iconBox = Instance.new("Frame")
 	iconBox.Position = UDim2.new(0, 10, 0.5, -34)
 	iconBox.Size = UDim2.fromOffset(66, 68)
 	iconBox.BackgroundColor3 = COLOR_ICON_BG
 	iconBox.BorderSizePixel = 0
 	iconBox.Parent = tile
-	addCorner(iconBox, 5)
-	addStroke(iconBox, Color3.fromRGB(14, 16, 19), 1.2, 0.2)
+	addCorner(iconBox, 7)
+	addStroke(iconBox, Color3.fromRGB(12, 14, 18), 2.4, 0)
+	if item.Category == "Weapon" then
+		TacticalUIKit.ApplyCheckerBg(iconBox, Color3.fromRGB(68, 138, 162), Color3.fromRGB(94, 168, 194), 4, 4, 2)
+	elseif item.Id == "DamageUpgrade" then
+		TacticalUIKit.ApplyCheckerBg(iconBox, Color3.fromRGB(192, 128, 38), Color3.fromRGB(224, 158, 62), 4, 4, 2)
+	else
+		TacticalUIKit.ApplyCheckerBg(iconBox, Color3.fromRGB(134, 42, 172), Color3.fromRGB(164, 66, 202), 4, 4, 2)
+	end
 
-	WeaponIconFactory.CreateIcon(
+	local itemVp = WeaponIconFactory.CreateIcon(
 		item.Id,
 		iconBox,
 		UDim2.new(1, -6, 1, -6),
 		UDim2.new(0, 3, 0, 3)
 	)
+	itemVp.ZIndex = 6
 
 	-- Item text + action button on right
 	local nameLbl = Instance.new("TextLabel")
 	nameLbl.Position = UDim2.new(0, 82, 0, 8)
-	nameLbl.Size = UDim2.new(1, -92, 0, 16)
+	nameLbl.Size = UDim2.new(1, -92, 0, 18)
 	nameLbl.BackgroundTransparency = 1
-	nameLbl.Font = Enum.Font.GothamBold
 	nameLbl.Text = item.Name
-	nameLbl.TextColor3 = COLOR_TEXT_PRIMARY
-	nameLbl.TextSize = 13
+	nameLbl.TextColor3 = Color3.new(1, 1, 1)
+	nameLbl.TextSize = 15
 	nameLbl.TextXAlignment = Enum.TextXAlignment.Left
 	nameLbl.TextTruncate = Enum.TextTruncate.AtEnd
 	nameLbl.Parent = tile
+	TacticalUIKit.StyleText(nameLbl, 2.0, Color3.new(1, 1, 1))
 
 	local descLbl = Instance.new("TextLabel")
 	descLbl.Position = UDim2.new(0, 84, 0, 25)
@@ -468,13 +492,23 @@ for order, item in ipairs(GameConfig.ShopItems) do
 	})
 end
 
--- Visibility sync via LocalPlayer attribute (mutually exclusive with Loadout / BlackMarket / Defense modals)
+-- Visibility sync via LocalPlayer attribute (mutually exclusive with all other modals)
 local function syncVisibility()
 	local open = localPlayer:GetAttribute("ShopOpen") == true
 	if open then
 		localPlayer:SetAttribute("LoadoutOpen", false)
 		localPlayer:SetAttribute("BlackMarketOpen", false)
 		localPlayer:SetAttribute("DefenseUIOpen", false)
+		localPlayer:SetAttribute("ZombieCodexOpen", false)
+		localPlayer:SetAttribute("RewardsHubOpen", false)
+		local sTab = localPlayer:GetAttribute("ShopTab")
+		if sTab == "Store" then
+			titleLabel.Text = "STORE & SUPPLIES"
+			gridScroll.CanvasPosition = Vector2.new(0, 420)
+		else
+			titleLabel.Text = "GUNS & ARMORY"
+			gridScroll.CanvasPosition = Vector2.new(0, 0)
+		end
 	end
 	backdrop.Visible = open
 	if open then
@@ -553,7 +587,11 @@ localPlayer:GetAttributeChangedSignal("EquippedWeaponSkin"):Connect(function()
 	if typeof(sid) == "string" and sid ~= "" then refreshShopWeaponIcons(sid) end
 end)
 local initTheme = localPlayer:GetAttribute("EquippedUITheme")
-if typeof(initTheme) == "string" and initTheme ~= "" then applyShopTheme(initTheme) end
+if typeof(initTheme) == "string" and initTheme ~= "" then
+	applyShopTheme(initTheme)
+else
+	applyShopTheme("EmeraldArcade")
+end
 local initSkin = localPlayer:GetAttribute("EquippedWeaponSkin")
 if typeof(initSkin) == "string" and initSkin ~= "" then refreshShopWeaponIcons(initSkin) end
 
