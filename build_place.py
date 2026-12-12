@@ -1151,6 +1151,7 @@ def build_place_xml() -> str:
         "ContractUpdate",
         "CosmeticUpdate",
         "PowerupStateUpdate",
+        "RewardsCodexUpdate",
     )
     remote_function_names = (
         "BuyItem",
@@ -1159,6 +1160,7 @@ def build_place_xml() -> str:
         "BlackMarketAction",
         "ClaimMilestoneReward",
         "CosmeticAction",
+        "RewardsAction",
     )
     remotes_children = [b.item("RemoteEvent", [b.prop_string("Name", name)]) for name in remote_event_names]
     remotes_children.extend(b.item("RemoteFunction", [b.prop_string("Name", name)]) for name in remote_function_names)
@@ -1173,6 +1175,7 @@ def build_place_xml() -> str:
                     b.script_item("ModuleScript", "GameConfig", SRC_DIR / "shared" / "GameConfig.luau"),
                     b.script_item("ModuleScript", "WeaponAudio", SRC_DIR / "client" / "WeaponAudio.luau"),
                     b.script_item("ModuleScript", "WeaponIconFactory", SRC_DIR / "shared" / "WeaponIconFactory.luau"),
+                    b.script_item("ModuleScript", "IconArtFactory", SRC_DIR / "shared" / "IconArtFactory.luau"),
                     b.script_item("ModuleScript", "TacticalUIKit", SRC_DIR / "shared" / "TacticalUIKit.luau"),
                 ],
             ),
@@ -1193,6 +1196,7 @@ def build_place_xml() -> str:
         "LootService",
         "MilestoneService",
         "PowerupService",
+        "RewardsAndCodexService",
         "TurretService",
         "UpgradeChoiceService",
         "WeaponService",
@@ -1217,6 +1221,7 @@ def build_place_xml() -> str:
         "HUDController",
         "InventoryUI",
         "MilestoneAndEventUI",
+        "RewardsHubUI",
         "ShopUI",
         "SprintController",
         "TacticalRadar",
@@ -1224,6 +1229,7 @@ def build_place_xml() -> str:
         "WeaponAnimController",
         "WeaponClient",
         "WeatherController",
+        "ZombiesIndexUI",
     )
     starter_player_scripts = b.item(
         "StarterPlayerScripts",
