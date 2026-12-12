@@ -457,7 +457,7 @@ def verify_all(check_rbxlx: bool = True) -> int:
     t.check(not missing_ev, "All 9 World Events implemented in WorldEventService", f"missing: {missing_ev}")
 
     print("\n=== 5. CRITICAL REGRESSION & BUG-FIX GUARDS ===")
-    t.check("StartingCoins = 100000" in gc, "Preserved user StartingCoins = 100000")
+    t.check("StartingCoins = 1000000" in gc, "Preserved user StartingCoins = 1000000")
     t.check("0.005" in gc, "Preserved dynamic 0.50% MaxHealth zombie melee rule")
 
     # DataStore Black Coins save BEFORE nil-clear in onPlayerRemoving
