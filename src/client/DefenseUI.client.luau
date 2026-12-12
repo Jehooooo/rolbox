@@ -124,89 +124,110 @@ local modal = Instance.new("Frame")
 modal.Name = "DefenseModal"
 modal.AnchorPoint = Vector2.new(0.5, 0.5)
 modal.Position = UDim2.fromScale(0.5, 0.5)
-modal.Size = UDim2.fromOffset(476, 412)
+modal.Size = UDim2.fromOffset(510, 456)
 modal.BackgroundColor3 = COLOR_BG
-modal.BackgroundTransparency = 0.03
+modal.BackgroundTransparency = 0.02
 modal.BorderSizePixel = 0
 modal.ClipsDescendants = true
 modal.Parent = backdrop
-addCorner(modal, 7)
+addCorner(modal, 14)
 local defChassis = TacticalUIKit.ApplyChassis(modal, {
-	Rivets = true, Diode = true, EtchLines = true, Stencil = "FORT-CMD // GRID", CornerRadius = 7,
+	Rivets = false, Diode = false, EtchLines = false, Stencil = "", CornerRadius = 14,
 })
-local modalStroke = defChassis.Stroke or addStroke(modal, COLOR_BORDER, 1.2, 0.14)
+local modalStroke = defChassis.Stroke or addStroke(modal, COLOR_BORDER, 2.8, 0)
 local defTopAccent = defChassis.TopAccent or Instance.new("Frame")
 defTopAccent.Name = "DefenseTopAccent"
 
--- Header
+-- Header (Image-4 Bold Outlined UPGRADES Header + Glossy Shop Button!)
 local header = Instance.new("Frame")
-header.Size = UDim2.new(1, 0, 0, 50)
+header.Size = UDim2.new(1, 0, 0, 54)
 header.BackgroundColor3 = COLOR_HEADER
 header.BorderSizePixel = 0
 header.Parent = modal
 
-local headerDivider = Instance.new("Frame")
-headerDivider.AnchorPoint = Vector2.new(0, 1)
-headerDivider.Position = UDim2.fromScale(0, 1)
-headerDivider.Size = UDim2.new(1, 0, 0, 1)
-headerDivider.BackgroundColor3 = COLOR_BORDER_SUBTLE
-headerDivider.BorderSizePixel = 0
-headerDivider.Parent = header
+local headerDivider = TacticalUIKit.CreateCartoonDivider(modal, 54, 10)
 
 local titleLabel = Instance.new("TextLabel")
-titleLabel.Position = UDim2.fromOffset(16, 6)
-titleLabel.Size = UDim2.fromOffset(250, 20)
+titleLabel.Position = UDim2.fromOffset(16, 4)
+titleLabel.Size = UDim2.fromOffset(230, 26)
 titleLabel.BackgroundTransparency = 1
-titleLabel.Font = Enum.Font.GothamBold
-titleLabel.Text = "BASE DEFENSE STATION"
-titleLabel.TextColor3 = COLOR_TEXT_PRIMARY
-titleLabel.TextSize = 15
+titleLabel.Text = "UPGRADES"
+titleLabel.TextColor3 = Color3.new(1, 1, 1)
+titleLabel.TextSize = 24
 titleLabel.TextXAlignment = Enum.TextXAlignment.Left
 titleLabel.Parent = header
+TacticalUIKit.StyleText(titleLabel, 2.8, Color3.new(1, 1, 1))
 
 local subHeaderLabel = Instance.new("TextLabel")
-subHeaderLabel.Position = UDim2.fromOffset(16, 26)
-subHeaderLabel.Size = UDim2.fromOffset(250, 16)
+subHeaderLabel.Position = UDim2.fromOffset(16, 30)
+subHeaderLabel.Size = UDim2.fromOffset(240, 18)
 subHeaderLabel.BackgroundTransparency = 1
-subHeaderLabel.Font = Enum.Font.GothamMedium
 subHeaderLabel.Text = "Level 1 / 5 • Wave 1"
-subHeaderLabel.TextColor3 = COLOR_TEXT_SECONDARY
-subHeaderLabel.TextSize = 11
+subHeaderLabel.TextColor3 = Color3.fromRGB(255, 240, 142)
+subHeaderLabel.TextSize = 13
 subHeaderLabel.TextXAlignment = Enum.TextXAlignment.Left
 subHeaderLabel.Parent = header
+TacticalUIKit.StyleText(subHeaderLabel, 1.8, Color3.fromRGB(255, 240, 142))
+
+local quickShopSwitchBtn = Instance.new("TextButton")
+quickShopSwitchBtn.Name = "QuickShopSwitchBtn"
+quickShopSwitchBtn.AnchorPoint = Vector2.new(1, 0.5)
+quickShopSwitchBtn.Position = UDim2.new(1, -162, 0.5, 0)
+quickShopSwitchBtn.Size = UDim2.fromOffset(74, 30)
+quickShopSwitchBtn.Text = "Shop"
+quickShopSwitchBtn.TextColor3 = Color3.new(1, 1, 1)
+quickShopSwitchBtn.TextSize = 16
+quickShopSwitchBtn.ZIndex = 6
+quickShopSwitchBtn.Parent = header
+TacticalUIKit.ApplyGlossyPill(quickShopSwitchBtn, Color3.fromRGB(46, 224, 106), 2.4, 8)
+TacticalUIKit.StyleText(quickShopSwitchBtn, 2.2, Color3.new(1, 1, 1))
+quickShopSwitchBtn.MouseButton1Click:Connect(function()
+	localPlayer:SetAttribute("DefenseUIOpen", false)
+	localPlayer:SetAttribute("ShopTab", "Guns")
+	localPlayer:SetAttribute("ShopOpen", true)
+end)
 
 local coinsBadge = Instance.new("TextLabel")
 coinsBadge.AnchorPoint = Vector2.new(1, 0.5)
 coinsBadge.Position = UDim2.new(1, -54, 0.5, 0)
-coinsBadge.Size = UDim2.fromOffset(104, 28)
-coinsBadge.BackgroundColor3 = COLOR_CARD
-coinsBadge.BorderSizePixel = 0
-coinsBadge.Font = Enum.Font.GothamBold
+coinsBadge.Size = UDim2.fromOffset(100, 30)
 coinsBadge.Text = "$60"
-coinsBadge.TextColor3 = COLOR_GOLD
-coinsBadge.TextSize = 13
+coinsBadge.TextColor3 = Color3.new(1, 1, 1)
+coinsBadge.TextSize = 15
 coinsBadge.Parent = header
-addCorner(coinsBadge, 6)
-addStroke(coinsBadge, COLOR_BORDER_SUBTLE, 1, 0.2)
+TacticalUIKit.ApplyGlossyPill(coinsBadge, Color3.fromRGB(46, 224, 106), 2.4, 8)
+TacticalUIKit.StyleText(coinsBadge, 2.0, Color3.new(1, 1, 1))
 
 local closeBtn = Instance.new("TextButton")
 closeBtn.AnchorPoint = Vector2.new(1, 0.5)
 closeBtn.Position = UDim2.new(1, -12, 0.5, 0)
-closeBtn.Size = UDim2.fromOffset(30, 30)
-closeBtn.BackgroundColor3 = COLOR_CARD
-closeBtn.BorderSizePixel = 0
-closeBtn.Font = Enum.Font.GothamBold
+closeBtn.Size = UDim2.fromOffset(34, 32)
 closeBtn.Text = "X"
-closeBtn.TextColor3 = COLOR_TEXT_PRIMARY
-closeBtn.TextSize = 13
+closeBtn.TextColor3 = Color3.new(1, 1, 1)
+closeBtn.TextSize = 18
 closeBtn.Parent = header
-addCorner(closeBtn, 6)
-addStroke(closeBtn, COLOR_BORDER_SUBTLE, 1, 0.25)
+TacticalUIKit.ApplyGlossyPill(closeBtn, Color3.fromRGB(242, 46, 62), 2.6, 8)
+TacticalUIKit.StyleText(closeBtn, 2.2, Color3.new(1, 1, 1))
 
--- Body container
+-- Quick Defense Station Switcher Strip (lets players upgrade Core / Ring / Gates / Lasers / Turrets from anywhere!)
+local targetStrip = Instance.new("Frame")
+targetStrip.Name = "DefenseTargetStrip"
+targetStrip.Position = UDim2.fromOffset(14, 64)
+targetStrip.Size = UDim2.new(1, -28, 0, 30)
+targetStrip.BackgroundTransparency = 1
+targetStrip.ZIndex = 6
+targetStrip.Parent = modal
+
+local tsLayout = Instance.new("UIListLayout")
+tsLayout.FillDirection = Enum.FillDirection.Horizontal
+tsLayout.Padding = UDim.new(0, 6)
+tsLayout.SortOrder = Enum.SortOrder.LayoutOrder
+tsLayout.Parent = targetStrip
+
+-- Body container (shifted 36px below Target Strip)
 local body = Instance.new("Frame")
-body.Position = UDim2.fromOffset(14, 60)
-body.Size = UDim2.new(1, -28, 1, -98)
+body.Position = UDim2.fromOffset(14, 100)
+body.Size = UDim2.new(1, -28, 1, -138)
 body.BackgroundTransparency = 1
 body.Parent = modal
 
@@ -256,18 +277,24 @@ hpTextLbl.Parent = statusCard
 
 local hpTrack = Instance.new("Frame")
 hpTrack.Position = UDim2.fromOffset(12, 51)
-hpTrack.Size = UDim2.new(1, -24, 0, 12)
-hpTrack.BackgroundColor3 = Color3.fromRGB(22, 24, 28)
+hpTrack.Size = UDim2.new(1, -24, 0, 14)
+hpTrack.BackgroundColor3 = Color3.fromRGB(232, 34, 34)
 hpTrack.BorderSizePixel = 0
+hpTrack.ClipsDescendants = true
 hpTrack.Parent = statusCard
 addCorner(hpTrack, 4)
 
 local hpFill = Instance.new("Frame")
 hpFill.Size = UDim2.fromScale(1, 1)
-hpFill.BackgroundColor3 = COLOR_OK
+hpFill.BackgroundColor3 = Color3.fromRGB(28, 232, 46)
 hpFill.BorderSizePixel = 0
 hpFill.Parent = hpTrack
 addCorner(hpFill, 4)
+TacticalUIKit.ApplyChunkyHPBar(hpTrack, hpFill)
+TacticalUIKit.ApplyCardPlate(statusCard, Color3.fromRGB(255, 224, 72))
+TacticalUIKit.StyleText(tierNameLbl, 2.0, Color3.new(1, 1, 1))
+TacticalUIKit.StyleText(armorLbl, 1.8, Color3.fromRGB(132, 232, 255))
+TacticalUIKit.StyleText(hpTextLbl, 1.8, Color3.fromRGB(236, 252, 240))
 
 -- 2. Repair Action Card
 local repairCard = Instance.new("Frame")
@@ -315,15 +342,18 @@ repairDesc.Parent = repairCard
 
 local repairBtn = Instance.new("TextButton")
 repairBtn.Position = UDim2.fromOffset(12, 50)
-repairBtn.Size = UDim2.new(1, -24, 0, 28)
-repairBtn.BackgroundColor3 = COLOR_REPAIR
+repairBtn.Size = UDim2.new(1, -24, 0, 30)
+repairBtn.BackgroundColor3 = Color3.fromRGB(48, 168, 246)
 repairBtn.BorderSizePixel = 0
-repairBtn.Font = Enum.Font.GothamBold
 repairBtn.Text = "Repair"
-repairBtn.TextColor3 = COLOR_TEXT_PRIMARY
-repairBtn.TextSize = 12
+repairBtn.TextColor3 = Color3.new(1, 1, 1)
+repairBtn.TextSize = 15
 repairBtn.Parent = repairCard
-addCorner(repairBtn, 5)
+TacticalUIKit.ApplyGlossyPill(repairBtn, Color3.fromRGB(48, 168, 246), 2.4, 8)
+TacticalUIKit.StyleText(repairBtn, 2.0, Color3.new(1, 1, 1))
+TacticalUIKit.ApplyCardPlate(repairCard, Color3.fromRGB(88, 198, 255))
+TacticalUIKit.StyleText(repairTitle, 2.0, Color3.new(1, 1, 1))
+TacticalUIKit.StyleText(repairCostTag, 2.0, Color3.fromRGB(255, 224, 62))
 
 -- 3. Upgrade Action Card
 local upgradeCard = Instance.new("Frame")
@@ -351,12 +381,14 @@ upgradeCostTag.AnchorPoint = Vector2.new(1, 0)
 upgradeCostTag.Position = UDim2.new(1, -12, 0, 10)
 upgradeCostTag.Size = UDim2.fromOffset(110, 18)
 upgradeCostTag.BackgroundTransparency = 1
-upgradeCostTag.Font = Enum.Font.GothamBold
 upgradeCostTag.Text = "$120"
 upgradeCostTag.TextColor3 = COLOR_GOLD
-upgradeCostTag.TextSize = 13
+upgradeCostTag.TextSize = 15
 upgradeCostTag.TextXAlignment = Enum.TextXAlignment.Right
 upgradeCostTag.Parent = upgradeCard
+TacticalUIKit.ApplyCardPlate(upgradeCard, Color3.fromRGB(46, 224, 106))
+TacticalUIKit.StyleText(upgradeTitle, 2.0, Color3.new(1, 1, 1))
+TacticalUIKit.StyleText(upgradeCostTag, 2.0, Color3.fromRGB(255, 224, 62))
 
 local upgradeDesc = Instance.new("TextLabel")
 upgradeDesc.Position = UDim2.fromOffset(12, 30)
@@ -790,18 +822,53 @@ local function openPanel(targetType: string, targetId: string, promptParent: Bas
 	localPlayer:SetAttribute("ShopOpen", false)
 	localPlayer:SetAttribute("LoadoutOpen", false)
 	localPlayer:SetAttribute("BlackMarketOpen", false)
+	localPlayer:SetAttribute("ZombieCodexOpen", false)
+	localPlayer:SetAttribute("RewardsHubOpen", false)
 	activeTargetType = targetType
 	activeTargetId = targetId
 	activePromptParent = promptParent
-	feedbackLbl.Text = "Select Repair or Upgrade below  •  Press [ESC] to close"
-	feedbackLbl.TextColor3 = COLOR_TEXT_MUTED
+	feedbackLbl.Text = "Switch stations above or click Upgrade/Repair • [ESC] closes"
+	feedbackLbl.TextColor3 = Color3.fromRGB(232, 246, 236)
 	backdrop.Visible = true
 	localPlayer:SetAttribute("DefenseUIOpen", true)
 	renderPanel()
 end
 
+-- Populate Quick Defense Station Switcher Buttons (Image-4 vibrant color-coded buttons!)
+local quickTargets = {
+	{ Label = "Core", Type = "Core", Id = "MainCore", Col = Color3.fromRGB(48, 168, 246), W = 62 },
+	{ Label = "Ring", Type = "CircularBarricade", Id = "RingWall", Col = Color3.fromRGB(242, 46, 92), W = 62 },
+	{ Label = "North", Type = "Entrance", Id = "North", Col = Color3.fromRGB(238, 134, 34), W = 64 },
+	{ Label = "South", Type = "Entrance", Id = "South", Col = Color3.fromRGB(238, 134, 34), W = 64 },
+	{ Label = "East", Type = "Entrance", Id = "East", Col = Color3.fromRGB(238, 134, 34), W = 58 },
+	{ Label = "West", Type = "Entrance", Id = "West", Col = Color3.fromRGB(238, 134, 34), W = 60 },
+	{ Label = "Turret", Type = "Turret", Id = "Turret_1", Col = Color3.fromRGB(112, 92, 244), W = 72 },
+}
+for i, qt in ipairs(quickTargets) do
+	local tb = Instance.new("TextButton")
+	tb.Name = "TargetTab_" .. qt.Label
+	tb.Size = UDim2.fromOffset(qt.W, 28)
+	tb.LayoutOrder = i
+	tb.Text = qt.Label
+	tb.TextColor3 = Color3.new(1, 1, 1)
+	tb.TextSize = 13
+	tb.ZIndex = 7
+	tb.Parent = targetStrip
+	TacticalUIKit.ApplyGlossyPill(tb, qt.Col, 2.2, 7)
+	TacticalUIKit.StyleText(tb, 1.8, Color3.new(1, 1, 1))
+	tb.MouseButton1Click:Connect(function()
+		activeTargetType = qt.Type
+		activeTargetId = qt.Id
+		activePromptParent = nil
+		renderPanel()
+	end)
+end
+
 localPlayer:GetAttributeChangedSignal("DefenseUIOpen"):Connect(function()
-	if localPlayer:GetAttribute("DefenseUIOpen") ~= true and backdrop.Visible then
+	local wantsOpen = localPlayer:GetAttribute("DefenseUIOpen") == true
+	if wantsOpen and not backdrop.Visible then
+		openPanel(activeTargetType or "Core", activeTargetId or "MainCore", nil)
+	elseif not wantsOpen and backdrop.Visible then
 		closePanel()
 	end
 end)
@@ -952,4 +1019,8 @@ localPlayer:GetAttributeChangedSignal("EquippedUITheme"):Connect(function()
 	if typeof(tid) == "string" and tid ~= "" then applyDefenseTheme(tid) end
 end)
 local initDefTheme = localPlayer:GetAttribute("EquippedUITheme")
-if typeof(initDefTheme) == "string" and initDefTheme ~= "" then applyDefenseTheme(initDefTheme) end
+if typeof(initDefTheme) == "string" and initDefTheme ~= "" then
+	applyDefenseTheme(initDefTheme)
+else
+	applyDefenseTheme("EmeraldArcade")
+end
