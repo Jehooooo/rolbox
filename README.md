@@ -1,8 +1,8 @@
 # Last Light: Zombie Courtyard (Roblox Survival Wave Defense)
 
-A complete, server-authoritative **35-Wave Campaign (7 Apocalypse Stages) + Endless Overdrive Zombie Survival & Fortress Evolution** game built natively in Roblox Studio Luau — featuring **7 multi-phase campaign bosses** (through **Wave 35: The Abyssal Sovereign**), **20 distinct 3D weapons** (10 Armory/Town + 10 Black Market Mythicals), **26 realistic 3D Weapon Finishes** with a **live 3D rotating Skin Showcase**, **20 Authentic Matte Military Hardware UI Themes** (ZERO neon slop — machined beveled steel, corner hex-rivets, recessed segmented gauges, MIL-STD stencils, and a live **Machined Azimuth Bearing Compass** across **100% of all 8 ScreenGuis** via `TacticalUIKit`), **8 physical Compound Perk Machines**, **9 glowing Field Power-Up drops**, **60 Roguelike 3-Choice Upgrades**, **Lv.6 Aegis Phalanx CIWS 6-barrel Sentry Turrets**, **12 Campaign Milestones (Waves 3–40)**, **28 persistent Tactical Contracts**, a **5-level physically evolving military fortress**, a wave-locked **1,100 × 1,100 post-apocalyptic outer town**, an **Underground Wave 10 Black Market**, and **9 dynamic World Events**.
+A complete, server-authoritative **35-Wave Campaign (7 Apocalypse Stages) + Endless Overdrive Zombie Survival & Fortress Evolution** game built natively in Roblox Studio Luau — featuring a **Vibrant Chunky Cartoon-Glossy Roblox UI Overhaul** (2-column Checkered Left Action Dock with 7 3D icons, glossy emerald currency pills & `Upgrade` button, bold `FredokaOne` pure-black outlined typography, chunky neon-green/red overhead `[Level X] [Rank Y]` & `(Lvl. X)` HP bars, **20-Archetype 3D Zombie Codex Bestiary**, **Playtime Gifts & Milestones Rewards Hub**, **3D Boss Entrance Splash**, and **24 switchable Arcade & Military UI Themes** via `TacticalUIKit` + `IconArtFactory` — 100% native Roblox UI/3D parts with ZERO AI images), **7 multi-phase campaign bosses** (through **Wave 35: The Abyssal Sovereign**), **20 distinct 3D weapons**, **30 3D Weapon Skins**, **8 Compound Perk Machines**, **9 Field Power-Up drops**, **60 Roguelike 3-Choice Upgrades**, **Lv.6 Aegis Phalanx CIWS Turrets**, **12 Campaign Milestones (Waves 3–40)**, **6 timed Playtime Gift Chests**, **32 persistent Tactical Contracts**, a **5-level physically evolving military fortress**, a wave-locked **1,100 × 1,100 post-apocalyptic outer town**, an **Underground Wave 10 Black Market**, and **9 dynamic World Events**.
 
-**Latest Verified Roblox Cloud Version:** **Version 90** (`placeId: 85693706531366`, 100% synced & live-playtested with 0 console errors)
+**Latest Verified Roblox Cloud Version:** **Version 95** (`placeId: 85693706531366`, 100% synced & live-playtested with 0 console errors)
 
 ---
 
@@ -18,13 +18,14 @@ A complete, server-authoritative **35-Wave Campaign (7 Apocalypse Stages) + Endl
 - **Stage 7 — Omega Horizon (Waves 31–35):** Scorched eclipse campaign (Ashfall Siege, Ironclad Vanguard, Wave 33 Omega Echo, Horizon Collapse) culminating in **Wave 35 Boss: The Abyssal Sovereign** (`Boss_AbyssalSovereign`, forged obsidian-steel siege colossus with shoulder artillery pods, 30-stud Tectonic Collapse slam, Armored Vanguard Rift summons & 50% Ironclad Overdrive)!
 - **Endless Overdrive (Wave 36+):** Infinite scaling waves with rotating bosses every 3 waves and Abyssal Sovereign milestones every 5 waves (incl. **Wave 40 Ironclad Legend Milestone**).
 
-### 2. 20 Weapons, 26 Realistic 3D Weapon Skins & 20 Matte Military Hardware UI Themes
-- **10 Standard & Town Firearms (Slots `[1]`–`[9]` & `[-]`):** `M9 Tactical`, `MP5 Striker`, `M870 Breacher`, `AK-X Vanguard`, `M110 Tactical DMR` (Town Scavenge), `Viper-45 Tactical PDW`, `SPAS-12 Havoc`, `M249 SAW Bastion`, **`MK17 SCAR-H Battle Rifle` (`ScarHeavy`, `$840`, suppressed 7.62mm NATO w/ ACOG optic)**, and **`M82A1 .50 BMG Anti-Materiel` (`BarrettM82`, `$1,280`, 65% armor shred + 2-target collateral pierce)**.
-- **10 Black Market Mythical Weapons (Slot `[0]` Cycle):** `Void Reaper`, `Hellfire Minigun`, `Thunderstrike`, `Shadow Executioner`, `Apocalypse Launcher`, `Hyperion X-9 Railcannon`, `Cryo-X Frostbite Cannon`, `Solaris Plasma Lance`, **`Nemesis M99 Gauss Cannon` (`NemesisGauss`, `170 BC`, 5-target straight-line pierce + 85% armor shred + shockwave)**, and **`M134 Vulcan Valkyrie` (`AegisValkyrie`, `190 BC`, 140-round 6-barrel titanium rotary autocannon w/ incendiary ricochet)**.
-- **26 Physical 3D Weapon Skins + Live 3D Rotating Showcase:** Physically reskins equipped 3D weapon parts & materials — including realistic matte finishes (*Parkerized M16 Phosphate*, *Burnt Bronze Cerakote*, *Alpine Winter Multicam*, *Forged Damascus Gunmetal*, *SOCOM Anodized FDE & Black*, *H-237 Tungsten Cerakote*, *M81 Woodland Field Wrap*, *Brushed Nickel & Walnut*).
-- **20 Authentic Matte Military Hardware UI Themes (`TacticalUIKit`, ZERO Neon Slop):**
-  - Powered by `src/shared/TacticalUIKit.luau`: directional brushed anodized steel gradients, 3D recessed inner bevels, top aluminum catchlights, 4 machined corner hex-rivets, etched plate seams, recessed hardware status diodes, stamped MIL-STD stencils, recessed segmented gauges (`ApplyRecessedBar`), ballistic spec bars (`DMG`, `RPM`, `MAG`), machined push-switches (`ApplyTacticalButton`), and a **live 60Hz Machined Azimuth Bearing Compass (`TacticalCompass`)** mounted flush above `GunInfoPanel`.
-  - Restyles **100% of all 8 ScreenGuis** live (`WaveDefenseHUD`, `ArmoryShopGui`, `DefenseUpgradeGui`, `BlackMarketAndGearUI`, `InventoryLoadoutUI`, `UpgradeChoiceUI`, `MilestoneAndEventUI`, and `TacticalRadarGui`).
+### 2. Vibrant Chunky Cartoon UI, 20 Weapons, 30 3D Skins & 24 UI Themes
+- **Left-Side 2-Column Checkered Icon Dock (`LeftActionDock`):** 7 bold black-outlined checkered square tiles with real 3D `ViewportFrame` icons (`Guns`, `Store`, `Gears`, `Tasks`, `Zombies`, `Rewards`, `Inventory`), live claimable notification badges, and bouncy spring hover/click animations + SFX.
+- **Overhead Bold Nameplates & Vivid Green/Red HP Bars:** Players display `DisplayName [Level X] [Rank Y]` and zombies display `Walker (Lvl. 1)` / `Boss [BOSS Lv.X]` directly above chunky neon-green (`#1CE82B`) over vivid red (`#E82222`) health bars framed in thick pure black.
+- **20-Archetype 3D Zombie Codex (`ZombiesIndexUI`, `[Z]`):** Interactive bestiary with 3D zombie portrait heads, debut waves, stats, live kill counts, and 1-click Discovery Coin + Black Coin payouts.
+- **Playtime Gifts & Milestones Hub (`RewardsHubUI`, `[J]`):** 6 live countdown Survival Gift Chests (1m–25m) plus all 12 Wave Milestones (Waves 3–40).
+- **10 Standard & Town Firearms (Slots `[1]`–`[9]` & `[-]`):** `M9 Tactical`, `MP5 Striker`, `M870 Breacher`, `AK-X Vanguard`, `M110 Tactical DMR` (Town Scavenge), `Viper-45 Tactical PDW`, `SPAS-12 Havoc`, `M249 SAW Bastion`, **`MK17 SCAR-H Battle Rifle` (`ScarHeavy`)**, and **`M82A1 .50 BMG Anti-Materiel` (`BarrettM82`)**.
+- **10 Black Market Mythical Weapons (Slot `[0]` Cycle):** `Void Reaper`, `Hellfire Minigun`, `Thunderstrike`, `Shadow Executioner`, `Apocalypse Launcher`, `Hyperion X-9 Railcannon`, `Cryo-X Frostbite Cannon`, `Solaris Plasma Lance`, `Nemesis M99 Gauss Cannon`, and `M134 Vulcan Valkyrie`.
+- **30 Physical 3D Weapon Skins + 24 Switchable UI Themes (54 Cosmetics):** Defaults to the glossy **`EmeraldArcade`** cartoon theme (`EmeraldArcade`, `RoyalTycoonGold`, `CandyPopSimulator`, `OceanCobaltArcade` + 20 matte military themes) and includes 4 glossy arcade weapon finishes (`EmeraldArcadeGloss`, `BubblegumPop`, `ToxicSlimeOutline`, `GoldenCrownTycoon`).
 
 ### 3. 8 Compound Perk Stations & 9 Field Power-Up Drops (`PowerupService`)
 - **8 Symmetrical Compound Perk Machines** around the Power Core:
@@ -54,8 +55,10 @@ A complete, server-authoritative **35-Wave Campaign (7 Apocalypse Stages) + Endl
 | `Left Click` / `R` | Fire weapon / Reload |
 | `1` – `9`, `-` | Equip 10 Standard/Town Weapons (`M9`, `MP5`, `M870`, `AK-X`, `M110`, `Viper-45`, `SPAS-12`, `M249`, `SCAR-H`, `M82 .50`) |
 | `0` | Equip / Cycle owned **Mythical Weapons** (all 10 Black Market guns) |
-| `B` | Open Tactical Supply Shop (with realistic DMG/RPM/MAG ballistic bars) |
-| `I` | Open Loadout: **Arsenal (20)**, **Tactical Contracts (28)** & **Skins & UI Themes (46)** w/ Live 3D Showcase |
+| `B` | Open Guns & Store Shop (with checkered weapon icons & Black Market jump) |
+| `I` | Open Inventory: **Arsenal (20)**, **Tasks / Contracts (32)** & **Skins & UI Themes (54)** |
+| `Z` | Open **Zombie Codex** (20 3D Zombie & Boss Archetypes + Discovery Rewards) |
+| `J` | Open **Rewards Hub** (6 timed Playtime Gift Chests + 12 Wave Milestones) |
 | `M` | Toggle Top-Right Tactical Minimap Radar |
 | `E` | Interact (8 Perk Machines, Defense Terminals, Loot Crates, Bunker Hatch, Generator, Resupply) |
 | `Q` / `V` / `F` | Black Market Equipment (`Emergency Injector` / `Tactical Scanner` / `Guardian Shield`) |
@@ -64,19 +67,19 @@ A complete, server-authoritative **35-Wave Campaign (7 Apocalypse Stages) + Endl
 
 ---
 
-## Project Structure (33 Luau Scripts, 39 Remotes)
+## Project Structure (37 Luau Scripts, 41 Remotes)
 
 ```text
 RobloxWaveDefense/
-├── build_place.py              # Compiles all 33 .luau scripts + 39 Remotes + OuterWorld + Bunker -> ZombieWaveDefense.rbxlx
-├── verify_project.py           # 101-check static & XML verifier (Luau syntax, remotes, catalog parity, regressions & XML)
+├── build_place.py              # Compiles all 37 .luau scripts + 41 Remotes + OuterWorld + Bunker -> ZombieWaveDefense.rbxlx
+├── verify_project.py           # 115-check static & XML verifier (Luau syntax, remotes, catalog parity, regressions & XML)
 ├── simulate_balance.py         # Wave 1-40 Solo/Duo/Squad Monte Carlo economy, Black Coin & Boss TTK simulator
-├── STUDIO_SYNC_MANIFEST.json   # Mapping of local scripts -> Roblox Studio Cloud Explorer paths (Cloud v90)
-├── ZombieWaveDefense.rbxlx     # Generated ready-to-open Roblox Studio XML place file (~1.88 MB)
+├── STUDIO_SYNC_MANIFEST.json   # Mapping of local scripts -> Roblox Studio Cloud Explorer paths (Cloud v95)
+├── ZombieWaveDefense.rbxlx     # Generated ready-to-open Roblox Studio XML place file (~2.00 MB)
 └── src/
-    ├── shared/                 # ReplicatedStorage/Shared (3 ModuleScripts: GameConfig, TacticalUIKit, WeaponIconFactory)
-    ├── server/                 # ServerScriptService (16 ModuleScripts + GameManager Script)
-    └── client/                 # StarterPlayerScripts (12 LocalScripts) + WeaponAudio -> ReplicatedStorage/Shared
+    ├── shared/                 # ReplicatedStorage/Shared (4 ModuleScripts: GameConfig, IconArtFactory, TacticalUIKit, WeaponIconFactory)
+    ├── server/                 # ServerScriptService (17 ModuleScripts + GameManager Script)
+    └── client/                 # StarterPlayerScripts (14 LocalScripts) + WeaponAudio -> ReplicatedStorage/Shared
 ```
 
 ---
