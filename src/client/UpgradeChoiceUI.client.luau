@@ -196,36 +196,36 @@ containerScale.Scale = 1
 containerScale.Parent = container
 
 local headerTag = Instance.new("TextLabel")
-headerTag.Position = UDim2.new(0, 24, 0, 14)
-headerTag.Size = UDim2.new(1, -48, 0, 16)
+headerTag.Position = UDim2.new(0, 24, 0, 10)
+headerTag.Size = UDim2.new(1, -48, 0, 18)
 headerTag.BackgroundTransparency = 1
-headerTag.Font = Enum.Font.GothamBold
 headerTag.Text = "TACTICAL EVOLUTION DRAFT • EVERY 2 WAVES"
-headerTag.TextColor3 = Color3.fromRGB(242, 194, 78)
-headerTag.TextSize = 11
+headerTag.TextColor3 = Color3.fromRGB(255, 224, 72)
+headerTag.TextSize = 13
 headerTag.Parent = container
+TacticalUIKit.StyleText(headerTag, 2.0, Color3.fromRGB(255, 224, 72))
 
 local headerTitle = Instance.new("TextLabel")
 headerTitle.Name = "Title"
-headerTitle.Position = UDim2.new(0, 24, 0, 30)
-headerTitle.Size = UDim2.new(1, -48, 0, 32)
+headerTitle.Position = UDim2.new(0, 24, 0, 28)
+headerTitle.Size = UDim2.new(1, -48, 0, 34)
 headerTitle.BackgroundTransparency = 1
-headerTitle.Font = Enum.Font.GothamBlack
 headerTitle.Text = "CHOOSE YOUR UPGRADE"
-headerTitle.TextColor3 = Color3.fromRGB(248, 250, 255)
-headerTitle.TextSize = 24
+headerTitle.TextColor3 = Color3.new(1, 1, 1)
+headerTitle.TextSize = 28
 headerTitle.Parent = container
+TacticalUIKit.StyleText(headerTitle, 3.0, Color3.new(1, 1, 1))
 
 local timerLabel = Instance.new("TextLabel")
 timerLabel.Name = "TimerLabel"
 timerLabel.Position = UDim2.new(0, 24, 0, 62)
-timerLabel.Size = UDim2.new(1, -48, 0, 16)
+timerLabel.Size = UDim2.new(1, -48, 0, 18)
 timerLabel.BackgroundTransparency = 1
-timerLabel.Font = Enum.Font.GothamBold
 timerLabel.Text = "Auto-selecting in 25s"
-timerLabel.TextColor3 = Color3.fromRGB(172, 182, 196)
-timerLabel.TextSize = 12
+timerLabel.TextColor3 = Color3.fromRGB(238, 250, 244)
+timerLabel.TextSize = 14
 timerLabel.Parent = container
+TacticalUIKit.StyleText(timerLabel, 2.0, Color3.fromRGB(238, 250, 244))
 
 local timerBarBg = Instance.new("Frame")
 timerBarBg.Position = UDim2.new(0, 28, 0, 82)
@@ -347,15 +347,16 @@ local function openDraft(payload: any)
 
 		-- Top Rarity Banner
 		local topBar = Instance.new("TextLabel")
-		topBar.Size = UDim2.new(1, 0, 0, 26)
+		topBar.Size = UDim2.new(1, 0, 0, 28)
 		topBar.BackgroundColor3 = accent
 		topBar.BorderSizePixel = 0
-		topBar.Font = Enum.Font.GothamBlack
 		topBar.Text = string.upper(rarity)
-		topBar.TextColor3 = Color3.fromRGB(16, 18, 22)
-		topBar.TextSize = 11
+		topBar.TextColor3 = Color3.new(1, 1, 1)
+		topBar.TextSize = 14
 		topBar.Parent = btn
 		addCorner(topBar, 8)
+		TacticalUIKit.StyleText(topBar, 2.2, Color3.new(1, 1, 1))
+		TacticalUIKit.AttachButtonJuice(btn, true)
 
 		-- Category + Stack Badge
 		local catLbl = Instance.new("TextLabel")
@@ -389,12 +390,12 @@ local function openDraft(payload: any)
 		nameLbl.Position = UDim2.new(0, 14, 0, 148)
 		nameLbl.Size = UDim2.new(1, -28, 0, 36)
 		nameLbl.BackgroundTransparency = 1
-		nameLbl.Font = Enum.Font.GothamBlack
 		nameLbl.Text = tostring(card.Name or card.Id)
-		nameLbl.TextColor3 = Color3.fromRGB(246, 248, 252)
-		nameLbl.TextSize = 16
+		nameLbl.TextColor3 = Color3.new(1, 1, 1)
+		nameLbl.TextSize = 18
 		nameLbl.TextWrapped = true
 		nameLbl.Parent = btn
+		TacticalUIKit.StyleText(nameLbl, 2.2, Color3.new(1, 1, 1))
 
 		-- Stat Delta Pill
 		local deltaLbl = Instance.new("TextLabel")
@@ -476,6 +477,8 @@ local function openDraft(payload: any)
 	localPlayer:SetAttribute("LoadoutOpen", false)
 	localPlayer:SetAttribute("BlackMarketOpen", false)
 	localPlayer:SetAttribute("DefenseUIOpen", false)
+	localPlayer:SetAttribute("ZombieCodexOpen", false)
+	localPlayer:SetAttribute("RewardsHubOpen", false)
 	localPlayer:SetAttribute("UpgradeDraftOpen", true)
 	containerScale.Scale = 0.86
 	screenGui.Enabled = true
@@ -540,5 +543,7 @@ end)
 local initDraftTheme = localPlayer:GetAttribute("EquippedUITheme")
 if typeof(initDraftTheme) == "string" and initDraftTheme ~= "" then
 	applyDraftUITheme(initDraftTheme)
+else
+	applyDraftUITheme("EmeraldArcade")
 end
 
